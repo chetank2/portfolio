@@ -2137,6 +2137,22 @@ html.dark .project-card-art .project-card-image--dark {
   text-decoration-color: var(--color-text-primary);
 }
 
+.minimal-page .contact-email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.contact-mailbox {
+  width: clamp(6.5rem, 24vw, 9rem);
+  height: auto;
+  flex: 0 0 auto;
+  color: var(--color-text-primary);
+  stroke-width: 2.5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-section-reveal-ready="true"] {
     opacity: 1;
