@@ -2149,8 +2149,13 @@ html.dark .project-card-art .project-card-image--dark {
   width: clamp(6.5rem, 24vw, 9rem);
   height: auto;
   flex: 0 0 auto;
-  color: var(--color-text-primary);
-  stroke-width: 2.5;
+  mix-blend-mode: multiply;
+}
+
+html.theme-dark .contact-mailbox,
+html.dark .contact-mailbox {
+  filter: invert(1);
+  mix-blend-mode: screen;
 }
 
 @media (prefers-reduced-motion: reduce) {
