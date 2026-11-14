@@ -70,39 +70,34 @@ const designWork = [
     tagline: "When tracking becomes the product, operations start to move right",
     href: "/work/ft-tms-redesign",
     protected: true,
-    image: "/assets/editorial-line-art/freight-tiger-tms.png",
-    imageDark: "/assets/editorial-line-art/freight-tiger-tms-dark.png",
+    image: "/assets/home/freight-tms.jpg",
   },
   {
     name: "Control Tower",
     tagline: "Seeing everything is not the same as controlling it, so we designed for action, not visibility",
     href: "/work/control-tower",
     protected: true,
-    image: "/assets/editorial-line-art/control-tower-charts-v3.png",
-    imageDark: "/assets/editorial-line-art/control-tower-charts-dark.png",
+    image: "/assets/home/control-tower.jpg",
   },
   {
     name: "FT Design System",
     tagline: "Design infrastructure for humans, engineers, and AI agents",
     href: "/work/ft-design-system",
     protected: false,
-    image: "/assets/editorial-line-art/ft-design-system-components-v2.png",
-    imageDark: "/assets/editorial-line-art/ft-design-system-components-dark.png",
+    image: "/assets/home/design-system.jpg",
   },
   {
     name: "Freight Invoicing & Reconciliation",
     tagline: "Configurable billing cycles and reconciliation for freight",
     href: "/work/freight-invoicing",
     protected: true,
-    image: "/assets/editorial-line-art/freight-invoicing.jpg",
-    imageDark: "/assets/editorial-line-art/freight-invoicing-dark.jpg",
+    image: "/assets/home/freight-invoicing.jpg",
   },
   {
     name: "AfterCrop",
     tagline: "Designed for the warehouse floor, not the office, where speed and clarity actually matter",
     href: "/work/aftercrop",
     protected: false,
-    fullWidth: true,
     image: "/assets/editorial-line-art/aftercrop-manager.png",
     imageDark: "/assets/editorial-line-art/aftercrop-manager-dark.png",
   },
@@ -198,11 +193,11 @@ const homeStructuredData = {
           {designWork.map((link) => (
             <a
               href={link.href}
-              class:list={["project-link project-card", { "project-card--full-width": link.fullWidth }]}
+              class="project-link project-card"
             >
               <span class="project-card-art">
-                <img class="project-card-image--light" src={link.image} alt="" loading="lazy" />
-                <img class="project-card-image--dark" src={link.imageDark} alt="" loading="lazy" />
+                <img class:list={{ "project-card-image--light": "imageDark" in link }} src={link.image} alt="" loading="lazy" />
+                {"imageDark" in link && <img class="project-card-image--dark" src={link.imageDark} alt="" loading="lazy" />}
               </span>
               <span class="project-card-copy">
                 <span class="project-name">{link.name}.{CASE_STUDY_PASSWORD_LOCK_ENABLED && link.protected ? "\u00a0↗" : ""}</span>
