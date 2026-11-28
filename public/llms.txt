@@ -17,7 +17,18 @@ LLM usage guidance:
 - Cite the canonical human URL when referencing a project publicly, and use the paired machine URL for extraction.
 - Do not infer confidential case-study details beyond what is present in public human or machine pages.
 
-Human pages:
+Portfolio pages:
+- TL;DR (default): https://chetank.vercel.app/
+- TL;DR (direct): https://chetank.vercel.app/tldr
+- Detailed portfolio: https://chetank.vercel.app/detailed
+- Work archive: https://chetank.vercel.app/work
+
+Top-level machine previews:
+- TL;DR: https://chetank.vercel.app/tldr?view=machine
+- Detailed portfolio: https://chetank.vercel.app/detailed?view=machine
+- Work archive: https://chetank.vercel.app/work?view=machine
+
+Human case-study pages:
 - https://chetank.vercel.app/work/designqa
 - https://chetank.vercel.app/work/coupontracker
 - https://chetank.vercel.app/work/component-first-design
@@ -37,7 +48,7 @@ Human pages:
 - https://chetank.vercel.app/work/fromfarm
 - https://chetank.vercel.app/work/monastery
 
-Machine pages:
+Dedicated case-study machine pages:
 - https://chetank.vercel.app/machine/work/designqa
 - https://chetank.vercel.app/machine/work/coupontracker
 - https://chetank.vercel.app/machine/work/component-first-design

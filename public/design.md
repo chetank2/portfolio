@@ -119,6 +119,24 @@ layout:
   wideCaseStudy:
     maxWidth: "900px"
     readingWidth: "600px"
+navigation:
+  portfolioVersion:
+    placement: "Header, immediately before the theme toggle"
+    options:
+      tldr: "/"
+      detailed: "/detailed"
+    activeState: "1px underline using currentColor"
+pageVariants:
+  tldr:
+    route: "/"
+    directRoute: "/tldr"
+    purpose: "Fast hiring-manager scan with concise profile, selected work, evidence points, experience, and contact links."
+  detailed:
+    route: "/detailed"
+    purpose: "Long-form editorial biography, broader project index, writing, and supporting work."
+  machine:
+    query: "?view=machine"
+    purpose: "Deterministic text view for agents, crawlers, copying, and retrieval."
 motion:
   sectionReveal:
     initialOpacity: 0.72
@@ -144,6 +162,20 @@ components:
     typography: "body, 1.1rem, 1.7 line-height"
     padding: "0.6rem 0"
     border: "1px solid color-mix(in srgb, textPrimary 8%, transparent)"
+  tldrProjectSummary:
+    artwork: "Borderless image with 8px radius"
+    spacing: "1rem from artwork to copy; 0.5rem between evidence points"
+    content: "Italic project title, supporting description, three labeled evidence points, and an underlined case-study link"
+    divider: "Hairline rule between projects"
+  caseStudyBrief:
+    label: "At a glance"
+    content: "Status plus Problem, My contribution, Key solution, and Evidence groups"
+    desktopLayout: "Four equal columns"
+    mobileLayout: "Single-column labeled lists"
+    placement: "After case-study metadata and before the contents or long-form body"
+  machinePage:
+    content: "Plain deterministic text with page, resume, email, X, LinkedIn, and contextual links"
+    controls: "Fixed human/machine toggle; copy action inside the machine toolbar"
 ---
 
 # Chetan Portfolio Design System
@@ -169,6 +201,24 @@ Use monospace only for code, technical labels, and machine-readable phrases.
 ## Layout
 
 The primary reading container is 600px wide. Case studies can use wider image blocks, but longform text should return to the reading width. Avoid nested cards, heavy panels, or decorative containers that interrupt the editorial rhythm.
+
+## Navigation and page variants
+
+The header places `TL;DR` and `Detailed` beside the theme control. The active version uses a quiet underline instead of a filled tab or button. `/` is the default TL;DR route, `/tldr` is its direct route, and `/detailed` contains the long-form portfolio.
+
+TL;DR is designed for a rapid hiring-manager scan. It keeps the profile, selected work, evidence, experience, and contact information on one editorial page. Detailed preserves the slower biography, broader project index, writing, and supporting work. Both variants can expose the same warm-graphite machine view through `?view=machine`.
+
+## Project summaries
+
+TL;DR project summaries keep artwork separate from the copy. The image has rounded corners but no enclosing card border. Beneath it, use an italic title, one supporting sentence, and three labeled points that communicate the challenge, approach, and most important change or evidence. End with a restrained underlined case-study link and separate projects with a hairline rule.
+
+Avoid paragraph-length project explanations on TL;DR. The points should be independently understandable and should not claim outcomes that the case study does not support.
+
+## Case-study brief
+
+Every primary case study can include an `At a glance` section immediately after its title metadata. The brief contains status plus four groups: Problem, My contribution, Key solution, and Evidence. Use concise bullets, four columns on wider screens, and a labeled single-column sequence on mobile.
+
+The same brief must be serialized before the full body in machine mode and dedicated machine-text routes. Human and machine views should therefore present the same summary before the long-form narrative.
 
 ## Motion
 

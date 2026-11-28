@@ -142,6 +142,7 @@ function normalizeMarkdownCaseStudy(raw, protectedSlugs, protectionEnabled) {
     protected: inferredProtected,
     origin: "markdown",
     contentFile: typeof raw.contentFile === "string" ? raw.contentFile : undefined,
+    brief: raw.brief && typeof raw.brief === "object" ? raw.brief : undefined,
     content: undefined,
     bodyIsSerialized: false,
   };

@@ -2,6 +2,28 @@ function normalizeContent(content) {
   return content.trim().replace(/\n{3,}/g, "\n\n");
 }
 
+function serializeBrief(brief) {
+  if (!brief) return [];
+
+  const sections = [
+    ["Problem", brief.problem],
+    ["My contribution", brief.contribution],
+    ["Key solution", brief.solution],
+    [brief.evidenceLabel ?? "Evidence", brief.evidence],
+  ];
+
+  return [
+    "## At a glance",
+    "",
+    ...(brief.status ? [`- Status: ${brief.status}`, ""] : []),
+    ...sections.flatMap(([label, items]) =>
+      Array.isArray(items) && items.length
+        ? [`### ${label}`, "", ...items.map((item) => `- ${item}`), ""]
+        : [],
+    ),
+  ];
+}
+
 export function serializeMachineCaseStudy(caseStudy, content) {
   if (caseStudy.bodyIsSerialized) {
     return `${normalizeContent(content)}\n`;
@@ -19,6 +41,7 @@ export function serializeMachineCaseStudy(caseStudy, content) {
     "",
     ...meta,
     meta.length ? "" : null,
+    ...serializeBrief(caseStudy.brief),
     "Content",
     "",
     normalizeContent(content),
@@ -54,10 +77,21 @@ export function serializeMachineCaseStudyCollection(caseStudies, { siteHref = ""
     "- Cite the canonical human URL when referencing a project publicly, and use the paired machine URL for extraction.",
     "- Do not infer confidential case-study details beyond what is present in public human or machine pages.",
     "",
-    "Human pages:",
+    "Portfolio pages:",
+    `- TL;DR (default): ${formatRoute("/", siteHref)}`,
+    `- TL;DR (direct): ${formatRoute("/tldr", siteHref)}`,
+    `- Detailed portfolio: ${formatRoute("/detailed", siteHref)}`,
+    `- Work archive: ${formatRoute("/work", siteHref)}`,
+    "",
+    "Top-level machine previews:",
+    `- TL;DR: ${formatRoute("/tldr?view=machine", siteHref)}`,
+    `- Detailed portfolio: ${formatRoute("/detailed?view=machine", siteHref)}`,
+    `- Work archive: ${formatRoute("/work?view=machine", siteHref)}`,
+    "",
+    "Human case-study pages:",
     ...caseStudies.map((caseStudy) => `- ${formatRoute(`/work/${caseStudy.slug}`, siteHref)}`),
     "",
-    "Machine pages:",
+    "Dedicated case-study machine pages:",
     ...caseStudies.map((caseStudy) => `- ${formatRoute(`/machine/work/${caseStudy.slug}`, siteHref)}`),
     "",
     "Rules:",
