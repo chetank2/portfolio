@@ -1,6 +1,6 @@
 ## Overview
 
-TigerSight is Freight Tiger's AI-powered logistics control tower, built on top of the TMS to help operations teams monitor live movement, detect disruptions early, understand network impact, and act faster.
+TigerSight is Freight Tiger’s AI-powered logistics control tower, built on top of the TMS to help operations teams monitor live movement, detect disruptions early, understand network impact, and act faster.
 
 This was never intended to be another reporting dashboard. The goal was to create an operational layer that turns fragmented transport signals into awareness, prioritization, and action support.
 
@@ -17,7 +17,7 @@ That shift changed the product from passive visibility into a control surface fo
 
 ## Product Context
 
-Freight Tiger's TMS already contained trips, milestones, alerts, and transport events. But users still had to piece together what mattered.
+Freight Tiger’s TMS already contained trips, milestones, alerts, and transport events. But users still had to piece together what mattered.
 
 Journey state might be visible in one part of the system, exception alerts in another, branch or lane patterns elsewhere, and escalation decisions often happened outside the product entirely.
 
@@ -167,14 +167,14 @@ It also creates a better space for PTL-aware visibility. TigerSight remains stro
 
 ## AI and Agentic Direction
 
-TigerSight's AI direction became strongest when it behaved like workflow support rather than novelty.
+TigerSight’s AI direction became strongest when it behaved like workflow support rather than novelty.
 
 The most valuable outputs were not generic "AI insights," but structured operational artifacts:
 
 - trip intelligence
 - key findings
-- what's happening
-- what's next
+- what’s happening
+- what’s next
 - actions required
 
 These outputs worked because they fit how operators already think and act.
@@ -221,7 +221,7 @@ TigerSight is the **awareness and triage layer**. It helps users understand what
 
 My Journeys is the **execution layer**. It is where users go deeper into the operational object itself: the journey, its loads, tracking details, escalation context, and execution workflow.
 
-This connection is important because it explains Freight Tiger's broader product strategy. The system no longer throws every user into a flat list. Instead, it first helps them orient, then routes them into execution with the right context already narrowed.
+This connection is important because it explains Freight Tiger’s broader product strategy. The system no longer throws every user into a flat list. Instead, it first helps them orient, then routes them into execution with the right context already narrowed.
 
 That relationship is what makes the older TMS redesign story still important. My Journeys solved the structural execution problem. TigerSight added the awareness and control-tower layer above it.
 
@@ -229,7 +229,7 @@ That relationship is what makes the older TMS redesign story still important. My
 
 ## Strengths
 
-TigerSight's biggest strengths come from how deliberately it organizes operational work.
+TigerSight’s biggest strengths come from how deliberately it organizes operational work.
 
 It has an intent-led architecture instead of an entity-led one. It has a strong wedge in exception-driven operations. It uses a map-first interaction model that fits logistics workflows. It separates monitoring, triage, network intelligence, and summary views more clearly than most enterprise systems do. It presents AI as workflow support rather than novelty. And importantly, it pushed design work beyond concept into production-facing product development.
 
@@ -245,7 +245,7 @@ Surface maturity is still uneven in places, which creates trust pressure. Produc
 
 ## Outcome
 
-TigerSight represents a meaningful shift in Freight Tiger's product direction.
+TigerSight represents a meaningful shift in Freight Tiger’s product direction.
 
 It moves the system from monitoring and reporting toward command-center decision support.
 
@@ -263,4 +263,4 @@ TigerSight reinforced that strong B2B products are not built by polishing isolat
 
 It also reinforced that code-driven design is only valuable when anchored in product thinking. Used carelessly, it creates shallow novelty. Used well, it helps turn ambitious concepts into real product systems.
 
-TigerSight was one of the clearest examples I've had of that happening in practice.
+TigerSight was one of the clearest examples I’ve had of that happening in practice.

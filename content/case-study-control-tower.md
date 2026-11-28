@@ -4,7 +4,7 @@
 
 ## 1. Overview
 
-Freight Tiger's Transportation Management System helps enterprises manage shipments throughout their operational lifecycle, from planning and vehicle movement to delivery and invoicing.
+Freight Tiger’s Transportation Management System helps enterprises manage shipments throughout their operational lifecycle, from planning and vehicle movement to delivery and invoicing.
 
 Every day, these operations generate thousands of exceptions: long stoppages, route deviations, transit delays, detention, and SLA breaches.
 
@@ -22,7 +22,7 @@ This case study focuses on the later evolution of Control Tower, including custo
 
 ### Foundation: Reporting automation
 
-Generating and sending reports was a daily responsibility for Freight Tiger's operations teams. Operators spent roughly **one-third of their working day** creating reports and distributing them to customers—time they could otherwise spend investigating and resolving tickets.
+Generating and sending reports was a daily responsibility for Freight Tiger’s operations teams. Operators spent roughly **one-third of their working day** creating reports and distributing them to customers—time they could otherwise spend investigating and resolving tickets.
 
 We built the Reporting Module to **automate both report generation and delivery**. Scheduled reports reduced the need to prepare and send the same information manually each day, while self-serve and on-demand reporting supported additional requests. Standardized templates and audit-ready logs supported consistent reporting.
 
@@ -91,13 +91,13 @@ There was no sufficiently unified experience connecting visibility, priority, as
 
 ---
 
-## 3. Why the Existing Approach Wasn't Enough
+## 3. Why the Existing Approach Wasn’t Enough
 
 As the product evolved, we identified three major opportunities.
 
 ### Problem 1: Alert volume did not reflect alert importance
 
-A long stoppage and a route deviation could appear as separate tickets, but their operational importance depended on the customer's business.
+A long stoppage and a route deviation could appear as separate tickets, but their operational importance depended on the customer’s business.
 
 For one customer, a route deviation might be critical because the vehicle was carrying sensitive cargo.
 
@@ -113,7 +113,7 @@ Operators performed repetitive tasks such as calling drivers, collecting explana
 
 This reduced the time available for complex problems that genuinely required human judgment.
 
-The challenge was not to eliminate the operator's role.
+The challenge was not to eliminate the operator’s role.
 
 It was to reduce unnecessary manual intervention so operators could focus on situations with greater operational impact.
 
@@ -205,7 +205,7 @@ Two additional categories—**On Hold** and **Expired**—represent workflow sta
 
 This separation is important.
 
-An alert's priority describes its urgency, while its workflow state describes what is happening to it.
+An alert’s priority describes its urgency, while its workflow state describes what is happening to it.
 
 ### Why customer configuration matters
 
@@ -215,11 +215,11 @@ Priority is not determined solely by the type of alert.
 
 A customer may define route deviations as critical, while another may be more concerned about long stoppages or delays affecting specific facilities.
 
-Rules can consider the customer's operational needs, SLA thresholds, shipment context, and other available signals.
+Rules can consider the customer’s operational needs, SLA thresholds, shipment context, and other available signals.
 
 **The design needed to support consistent prioritization while allowing the underlying rules to reflect different businesses.**
 
-An alert's priority could also change as its conditions changed.
+An alert’s priority could also change as its conditions changed.
 
 This meant priority was part of the alert lifecycle, not simply a permanent label assigned when the alert was created.
 
@@ -287,7 +287,7 @@ The table contains the operational information needed to identify and investigat
 - Alert duration
 - Available actions
 
-This arrangement separates relatively stable information about the journey from dynamic information about the ticket's resolution.
+This arrangement separates relatively stable information about the journey from dynamic information about the ticket’s resolution.
 
 ### Layer 3: Understand urgency and ownership
 
@@ -319,7 +319,7 @@ Grouping helps preserve the relationship between issues rather than presenting t
 
 ### Design rationale
 
-**The table wasn't meant to display every available data point. It was meant to help an operator decide which ticket to investigate next.**
+**The table wasn’t meant to display every available data point. It was meant to help an operator decide which ticket to investigate next.**
 
 ---
 
@@ -439,7 +439,7 @@ The timeline provides continuity across AI and human involvement.
 
 Without a clear history, an operator taking over might repeat an unsuccessful driver call or lose time reconstructing previous activity.
 
-With a chronological view, the operator can understand the issue's progression before acting.
+With a chronological view, the operator can understand the issue’s progression before acting.
 
 **The alert becomes a shared operational record rather than an isolated notification.**
 
@@ -459,7 +459,7 @@ However, introducing AI created new design questions.
 
 How does the operator know what the agent is doing?
 
-What happens if the driver doesn't answer?
+What happens if the driver doesn’t answer?
 
 What if the agent misunderstands the response?
 
@@ -479,7 +479,7 @@ We did not want AI automation to operate without appropriate restrictions.
 
 The approach combined **client-provided SOPs, ticket priority, and AI confidence** to decide which tickets AI agents could take.
 
-**AI agents took lower-priority tickets only when the client's SOP permitted automated handling and AI confidence was high.** Lower priority alone was not sufficient, and high confidence did not override the client's SOP.
+**AI agents took lower-priority tickets only when the client’s SOP permitted automated handling and AI confidence was high.** Lower priority alone was not sufficient, and high confidence did not override the client’s SOP.
 
 ![Human operator resolving an alert with a confirmation dialog and resolution note](/assets/control-tower/human-resolution.png)
 

@@ -1,8 +1,8 @@
 ## 1. The Frustration
 
-At Freight Tiger, I work on multiple projects at any given time. After design handoff, the small things start slipping — a color off by a shade, padding wrong by 4px, font weight not matching. These aren't dramatic failures. They're death-by-a-thousand-cuts quality problems.
+At Freight Tiger, I work on multiple projects at any given time. After design handoff, the small things start slipping — a color off by a shade, padding wrong by 4px, font weight not matching. These aren’t dramatic failures. They’re death-by-a-thousand-cuts quality problems.
 
-I can check flows and logic quickly. But sitting with Figma and production open side-by-side, comparing every color, every spacing value, every text style across multiple projects — that takes real time. And when those small discrepancies don't get caught, they compound into a negative quality impression over time.
+I can check flows and logic quickly. But sitting with Figma and production open side-by-side, comparing every color, every spacing value, every text style across multiple projects — that takes real time. And when those small discrepancies don’t get caught, they compound into a negative quality impression over time.
 
 The feedback loop made it worse: spot an issue during design UAT, document it, communicate back to the developer, wait for the fix, re-check. Multiply that across several projects running in parallel, and the cost adds up fast.
 
@@ -10,7 +10,7 @@ The feedback loop made it worse: spot an issue during design UAT, document it, c
 
 ## 2. What I Built
 
-DesignQA is a tool that extracts design specs from Figma files, extracts implementation data from live web pages, and compares the two — surfacing every visual discrepancy so I don't have to find them manually.
+Design QA is a tool that extracts design specs from Figma files, extracts implementation data from live web pages, and compares the two — surfacing every visual discrepancy so I don’t have to find them manually.
 
 GitHub: [https://github.com/chetank2/designqa](https://github.com/chetank2/designqa)
 
@@ -32,7 +32,7 @@ The output is practical: it shows all discrepancies and generates a readable HTM
 
 The most sophisticated work I have done with AI was not generating designs. It was redesigning the design workflow itself.
 
-DesignQA was built for a recurring enterprise problem: production screens drift from Figma designs after handoff. Colors, typography, spacing, sizing, layout, and component usage slowly diverge, and designers end up spending hours doing manual side-by-side checks.
+Design QA was built for a recurring enterprise problem: production screens drift from Figma designs after handoff. Colors, typography, spacing, sizing, layout, and component usage slowly diverge, and designers end up spending hours doing manual side-by-side checks.
 
 In many enterprise environments, sending production screens, customer data, or internal Figma files to external LLMs is restricted. So the product was designed as an LLM-free quality gate: it compares design intent against implementation using structured extraction, visual inspection, and deterministic mismatch reporting rather than relying on a language model to judge the UI.
 
@@ -42,7 +42,7 @@ This turned design review from a manual, subjective process into an automated qu
 
 The tool started as an Electron app for my MacBook — built for my own use during design UAT.
 
-Then other people wanted to try it, so I built a web version on Vercel that anyone could access. Then teammates on Windows needed it, so I added Windows support. I also tried building a Chrome extension, but couldn't get that working successfully.
+Then other people wanted to try it, so I built a web version on Vercel that anyone could access. Then teammates on Windows needed it, so I added Windows support. I also tried building a Chrome extension, but couldn’t get that working successfully.
 
 Each step was driven by a real need, not planned architecture. The tool expanded because people wanted to use it in different contexts.
 
@@ -50,7 +50,7 @@ Each step was driven by a real need, not planned architecture. The tool expanded
 
 I built this using Claude, Cursor, and Codex as pair programmers. My role was product vision, design decisions, and quality judgment. AI handled the code generation, implementation, and debugging.
 
-This is a pattern across my projects: I don't write code from scratch. I design the product, make the architectural choices, and use AI tools to execute. The judgment about what to build and why is mine. The code generation is AI-assisted.
+This is a pattern across my projects: I don’t write code from scratch. I design the product, make the architectural choices, and use AI tools to execute. The judgment about what to build and why is mine. The code generation is AI-assisted.
 
 There are two separate AI stories here:
 
@@ -65,7 +65,7 @@ The tool needed to work offline on desktop (SQLite, no infrastructure needed) an
 
 ### Figma integration via MCP
 
-The tool communicates with Figma's desktop application through the Model Context Protocol, extracting design tokens, colors, and typography in real-time. If MCP isn't available, it falls back to the Figma REST API. This graceful degradation means the tool works in both desktop and cloud contexts.
+The tool communicates with Figma’s desktop application through the Model Context Protocol, extracting design tokens, colors, and typography in real-time. If MCP isn’t available, it falls back to the Figma REST API. This graceful degradation means the tool works in both desktop and cloud contexts.
 
 ### Cross-platform from one codebase
 
@@ -73,17 +73,17 @@ The same codebase runs across Electron (macOS/Windows), web browser, and Docker.
 
 ### Local-first privacy
 
-The desktop app is designed to run locally. Figma links, website links, extracted data, and generated reports stay on the user's machine unless they choose to share them. This matters in enterprise contexts where design review data cannot casually leave the organization.
+The desktop app is designed to run locally. Figma links, website links, extracted data, and generated reports stay on the user’s machine unless they choose to share them. This matters in enterprise contexts where design review data cannot casually leave the organization.
 
 ## 7. Integration Attempts
 
-I tried connecting directly with Linear and DevRev to push issues automatically instead of going through Excel export. I couldn't complete those integrations, but the intent was to shorten the feedback loop even further — from "export sheet, upload to tracker" to "push issues directly from the tool."
+I tried connecting directly with Linear and DevRev to push issues automatically instead of going through Excel export. I couldn’t complete those integrations, but the intent was to shorten the feedback loop even further — from "export sheet, upload to tracker" to "push issues directly from the tool."
 
 ## 8. What Happened Next
 
-After I built DesignQA, Claude and Cursor released Figma integration — users could paste production screens and make changes directly. That partially solved the design UAT challenge I had been working on.
+After I built Design QA, Claude and Cursor released Figma integration — users could paste production screens and make changes directly. That partially solved the design UAT challenge I had been working on.
 
-But it also revealed a deeper problem that DesignQA wasn't designed to solve, and that led to my next project: Component-first Design.
+But it also revealed a deeper problem that Design QA wasn’t designed to solve, and that led to my next project: Component-first Design.
 
 ## 9. Results
 
@@ -98,4 +98,4 @@ But it also revealed a deeper problem that DesignQA wasn't designed to solve, an
 
 > The goal is not to detect design gaps better. It is to make the gap between design and implementation small enough that it stops costing teams time.
 
-The biggest lesson was that AI's highest leverage is not generating screens. It is building systems that let entire teams operate with higher quality, autonomy, and judgment.
+The biggest lesson was that AI’s highest leverage is not generating screens. It is building systems that let entire teams operate with higher quality, autonomy, and judgment.

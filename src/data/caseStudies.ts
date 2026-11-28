@@ -125,7 +125,7 @@ export const caseStudies: CaseStudyPage[] = [
   },
   {
     slug: "ft-tms-redesign",
-    title: "Redesigning Freight Tiger's TMS",
+    title: "Redesigning Freight Tiger’s TMS",
     tagline: "From a broken trip list to TigerSight + My Journeys — awareness and execution redesigned together",
     role: "Senior Product Designer",
     company: "Freight Tiger",
@@ -265,7 +265,7 @@ export const caseStudies: CaseStudyPage[] = [
   },
   {
     slug: "ft-design-system",
-    title: "FT Design System",
+    title: "Freight Tiger Design System",
     tagline: "Design infrastructure for humans, engineers, and AI agents",
     role: "Design System Architect & Sole Developer",
     company: "Freight Tiger",

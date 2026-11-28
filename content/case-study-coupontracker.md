@@ -14,11 +14,11 @@ There are now free, capable models that can run entirely on a phone. The traject
 
 So I made a deliberate choice: build CouponTracker as an on-device-first product.
 
-- **No server costs** — the user's phone does the work, no cloud billing to maintain
+- **No server costs** — the user’s phone does the work, no cloud billing to maintain
 - **No API latency** — extraction happens instantly, not after a network round-trip
 - **No internet required** — the app works fully offline, which matters in real-world usage
-- **No data leaving the device** — coupon screenshots stay on the user's phone, which is both a privacy and trust advantage
-- **No dependency on someone else's model tokens** — no rate limits, no pricing changes, no third-party shutdown risk
+- **No data leaving the device** — coupon screenshots stay on the user’s phone, which is both a privacy and trust advantage
+- **No dependency on someone else’s model tokens** — no rate limits, no pricing changes, no third-party shutdown risk
 
 This was not a technical optimization. It was a product philosophy: if the intelligence can live on the device, it should.
 

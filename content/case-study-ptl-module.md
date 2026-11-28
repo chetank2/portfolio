@@ -18,7 +18,7 @@ There was no single system that spanned the full lifecycle: order to allocation 
 
 ## 3. What the Product Needed to Become
 
-Freight Tiger's TMS was built around FTL assumptions — one vehicle, one journey, linear tracking. PTL broke every one of those assumptions. A single order could be split across couriers. A single courier could carry shipments from multiple shippers. Tracking milestones differed by partner. Billing structures ranged from simple per-kg rates to multi-dimensional slab models.
+Freight Tiger’s TMS was built around FTL assumptions — one vehicle, one journey, linear tracking. PTL broke every one of those assumptions. A single order could be split across couriers. A single courier could carry shipments from multiple shippers. Tracking milestones differed by partner. Billing structures ranged from simple per-kg rates to multi-dimensional slab models.
 
 The challenge was not to bolt PTL onto the existing system. It was to design a module that modeled PTL as its own operational reality while remaining coherent within the broader TMS.
 
@@ -56,7 +56,7 @@ The Ready to Ship view isolates orders that have been created but not yet dispat
 
 ![Active Shipments — Live shipment tracking with courier, status, SLA, and delivery filters](/assets/ptl/active-shipments.png)
 
-The active shipments surface consolidates tracking across all couriers into a single, normalized view. Every courier's tracking language is mapped to a consistent set of milestones — Booked, Picked Up, In Transit, Out for Delivery, Delivered. SLA indicators, EDD dates, and status filters let logistics managers monitor execution at scale without switching between courier portals.
+The active shipments surface consolidates tracking across all couriers into a single, normalized view. Every courier’s tracking language is mapped to a consistent set of milestones — Booked, Picked Up, In Transit, Out for Delivery, Delivered. SLA indicators, EDD dates, and status filters let logistics managers monitor execution at scale without switching between courier portals.
 
 ![Shipment Details — Individual shipment view with delivery proof, tracking timeline, and consignment details](/assets/ptl/shipment-details.png)
 
@@ -74,7 +74,7 @@ Filtering to overcharged invoices isolates the invoices where the courier charge
 
 ### Normalized tracking language
 
-Every courier reports status differently. Some use detailed milestone codes, others return sparse updates. I designed a normalized status model that mapped all courier-specific statuses into a single, consistent tracking language within FT. This made SLA monitoring, delay detection, and cross-courier comparison possible without requiring operations teams to learn each courier's conventions.
+Every courier reports status differently. Some use detailed milestone codes, others return sparse updates. I designed a normalized status model that mapped all courier-specific statuses into a single, consistent tracking language within FT. This made SLA monitoring, delay detection, and cross-courier comparison possible without requiring operations teams to learn each courier’s conventions.
 
 ### Reconciliation before payment, not after
 
@@ -100,7 +100,7 @@ Finance teams do not think in invoice totals. They think in terms of specific ch
 
 **Getting reconciliation right.** Freight reconciliation involves matching courier invoices against contracted rates across multiple charge dimensions — weight slabs, distance, mode, accessorials. Edge cases are the norm: weight mismatches, partial deliveries, rate card exceptions. The reconciliation engine had to be accurate enough to be trusted and flexible enough to handle the exceptions that every billing cycle produces.
 
-**Designing for different literacy levels.** Branch operations teams, logistics managers, and finance teams have different mental models, different vocabularies, and different definitions of what "done" means. The same underlying data had to be presented through surfaces that matched each user's decision-making context.
+**Designing for different literacy levels.** Branch operations teams, logistics managers, and finance teams have different mental models, different vocabularies, and different definitions of what "done" means. The same underlying data had to be presented through surfaces that matched each user’s decision-making context.
 
 ## 8. Impact
 
@@ -114,7 +114,7 @@ The module consolidated what previously required multiple courier portals, sprea
 
 ## 9. What Connects to What
 
-The PTL Module is part of a broader redesign of Freight Tiger's TMS:
+The PTL Module is part of a broader redesign of Freight Tiger’s TMS:
 
 - **My Journeys** handles full-truckload tracking, lifecycle management, and operational decision-making
 - **Control Tower** sits above all modules as an orchestration layer, pulling exceptions and coordinating resolution

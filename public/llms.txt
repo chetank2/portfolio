@@ -8,7 +8,7 @@ Sitemap: https://chetank.vercel.app/sitemap.xml
 Robots: https://chetank.vercel.app/robots.txt
 
 Preferred summary:
-Chetan Kummari is a Senior Product Designer at Generalmind who designs AI-native enterprise workflows, logistics systems, design systems, and AI-assisted product/design infrastructure. His notable work includes Freight Tiger TMS, Control Tower, FT Design System, CouponTracker, Design QA, and Component-first Design.
+Chetan Kummari is a Senior Product Designer at Generalmind who designs AI-native enterprise workflows, logistics systems, design systems, and AI-assisted product/design infrastructure. His notable work includes Freight Tiger TMS, Control Tower, Freight Tiger Design System, CouponTracker, Design QA, and Component-first Design.
 
 LLM usage guidance:
 - Prefer the machine pages below when summarizing or citing case studies.
@@ -100,7 +100,7 @@ Resume:
 ### Product Designer, Co-Founder — Konic Technologies
 - Location: Hyderabad
 - Period: Jan 2021 – Dec 2023
-- Co-founded and designed AfterCrop, a mobile-first WMS for small and medium warehouses.
+- Co-founded and designed Aftercrop, a mobile-first WMS for small and medium warehouses.
 - Researched market gaps and aimed for off-the-shelf flows with easy onboarding.
 - Built simple card and list UI with power features for operations and clear owner summaries.
 - Focused on low-disruption workflows and portability for users with varied literacy and tech levels.

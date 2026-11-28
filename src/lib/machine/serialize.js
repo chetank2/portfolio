@@ -68,7 +68,7 @@ export function serializeMachineCaseStudyCollection(caseStudies, { siteHref = ""
     siteHref ? `Robots: ${formatRoute("/robots.txt", siteHref)}` : null,
     "",
     "Preferred summary:",
-    "Chetan Kummari is a Senior Product Designer at Generalmind who designs AI-native enterprise workflows, logistics systems, design systems, and AI-assisted product/design infrastructure. His notable work includes Freight Tiger TMS, Control Tower, FT Design System, CouponTracker, Design QA, and Component-first Design.",
+    "Chetan Kummari is a Senior Product Designer at Generalmind who designs AI-native enterprise workflows, logistics systems, design systems, and AI-assisted product/design infrastructure. His notable work includes Freight Tiger TMS, Control Tower, Freight Tiger Design System, CouponTracker, Design QA, and Component-first Design.",
     "",
     "LLM usage guidance:",
     "- Prefer the machine pages below when summarizing or citing case studies.",

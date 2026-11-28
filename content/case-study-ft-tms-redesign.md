@@ -39,39 +39,39 @@ The most actionable research findings were operational, not cosmetic:
 
 - **Help users prioritize which trips need attention first.** Teams were monitoring hundreds of vehicles and could not tell which delays or alerts mattered most without excessive filtering.
 
-  > "I need to know what is burning."
+  > “I need to know what is burning.”
 
-  > "I have 100s of trips running daily, and we are just two managers. We cannot handle 50 alerts a day."
+  > “I have 100s of trips running daily, and we are just two managers. We cannot handle 50 alerts a day.”
 
-  > "My dispatch manager was pissed at me because he had to pay the contracted labourers, and the truck was delayed by a day."
+  > “My dispatch manager was pissed at me because he had to pay the contracted labourers, and the truck was delayed by a day.”
 
 - **Provide an overview from pickup to drop.** Users needed a clear operational picture before drilling into individual journeys.
 
-  > "I don't know where to start and what to look for."
+  > “I don’t know where to start and what to look for.”
 
-  > "I want to know where the vehicles are stuck so that I can call the right people and alert them in advance."
+  > “I want to know where the vehicles are stuck so that I can call the right people and alert them in advance.”
 
 - **Make trip status and delay risk explicit.** Users were unsure whether a trip was on track or likely to miss plan.
 
-  > "How do I find out if the trip is delayed?"
+  > “How do I find out if the trip is delayed?”
 
-  > "When my customer complains about a delay, I check the ETA to inform them of the arrival time."
+  > “When my customer complains about a delay, I check the ETA to inform them of the arrival time.”
 
 - **Remove tracking health as a primary concept.** Users did not understand tracking health, did not discover it on their own, and did not respond to it as a meaningful workflow tool.
 
-  > "Just tell me the tracking method."
+  > “Just tell me the tracking method.”
 
 - **Remove creation time as a key identifier.** Consignors were not using trip creation time to identify journeys. They relied on business identifiers like SAP IDs, sales order references, and invoice-linked numbers.
 
 - **Support the IDs users actually search by.** Search behavior was consistently tied to operational identifiers rather than internal system metadata, and the product had to stay configurable for customer-specific metadata like invoice IDs, SAP IDs, container identifiers, and temperature data.
 
-  > "When my customer enquires about an invoice, I search by the invoice number."
+  > “When my customer enquires about an invoice, I search by the invoice number.”
 
-  > "I search SAP unique feed ID, or sales order number on the Trip list to track the sales order."
+  > “I search SAP unique feed ID, or sales order number on the Trip list to track the sales order.”
 
 ## 4. Approach
 
-The work started as a usability and actionability effort, initially focused on pin-able filters and making the trip list easier to use. But direct research, support-call observation, and workflow analysis made it clear that the issue was not just filtering. The product's model and the interface were both wrong.
+The work started as a usability and actionability effort, initially focused on pin-able filters and making the trip list easier to use. But direct research, support-call observation, and workflow analysis made it clear that the issue was not just filtering. The product’s model and the interface were both wrong.
 
 I reframed the design problem around a core principle: operational products should be organized around decisions, not raw records.
 
@@ -90,7 +90,7 @@ This was not a UI refresh. It was a redesign of product structure, decision flow
 
 Instead of sending every user into a flat list, I designed `TigerSight` as the new landing experience. It surfaces delayed shipments, long stoppages, route deviations, detained trucks, SLA health, and other exception-led signals.
 
-This changed the user's starting point from scrolling and filtering to recognition. Users could see what mattered first, then move into execution with the right context already narrowed.
+This changed the user’s starting point from scrolling and filtering to recognition. Users could see what mattered first, then move into execution with the right context already narrowed.
 
 ### 2. Redesign My Trips into My Journeys
 
@@ -120,7 +120,7 @@ I introduced dedicated journey detail pages with tracking, loads, escalations, m
 
 I designed custom views where users could choose the columns and data points they wanted to see in the listing page, and add those directly to the table from a larger set of available fields.
 
-This solved a major operations problem: different users depended on different identifiers and metadata, so the table needed to adapt to each person's workflow instead of forcing one fixed structure on everyone.
+This solved a major operations problem: different users depended on different identifiers and metadata, so the table needed to adapt to each person’s workflow instead of forcing one fixed structure on everyone.
 
 ## 6. Solution
 
@@ -188,7 +188,7 @@ The most important outcome was that the product became more usable for the actua
 - the system moved away from low-value signals like tracking health and creation time, and toward the identifiers and operational data users actually relied on
 - custom views made the listing page more relevant across different customers and workflows, because users could choose the columns and data points they needed most
 - users reached details through a dedicated structure rather than cramped inline frames
-- managers shifted from asking `what's happening?` to asking `why is this delayed?`
+- managers shifted from asking `what’s happening?` to asking `why is this delayed?`
 
 At a product level, the system became more trustworthy, more actionable, and better aligned with how logistics teams actually work.
 

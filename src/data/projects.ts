@@ -17,7 +17,7 @@ export const portfolioMachineLinks = {
 export const deepProjects: Project[] = [
   {
     slug: "ft-tms-redesign",
-    title: "Redesigning Freight Tiger's TMS",
+    title: "Redesigning Freight Tiger’s TMS",
     tagline: "From a broken trip list to an operational system that changed how users work",
     description:
       "Designed TigerSight (awareness) and My Journeys (execution) as one connected system — fixing broken architecture, changing user behavior, and influencing how the backend was built.",
@@ -47,10 +47,10 @@ export const deepProjects: Project[] = [
   },
   {
     slug: "ft-design-system",
-    title: "FT Design System",
+    title: "Freight Tiger Design System",
     tagline: "AI-native design infrastructure for teams and agents",
     description:
-      "Built Freight Tiger's design system as production infrastructure: Figma foundations, npm components, AI-ready prompts, machine-readable docs, and an AI protection layer that kept generated prototypes aligned with production standards.",
+      "Built Freight Tiger’s design system as production infrastructure: Figma foundations, npm components, AI-ready prompts, machine-readable docs, and an AI protection layer that kept generated prototypes aligned with production standards.",
     tags: ["Design System", "AI Infrastructure", "AI Protection", "Freight Tiger"],
     type: "deep",
     cardImageLight: "/assets/home/ft-design-system-light.png",
@@ -92,7 +92,7 @@ export const supportingProjects: Project[] = [
     title: "Freight Invoicing & Reconciliation System",
     tagline: "Configurable billing cycles and reconciliation for freight",
     description:
-      "Designed freight billing around each client's billing cycle and reconciliation policy, from journey-level charges to invoices, adjustments, and settlement.",
+      "Designed freight billing around each client’s billing cycle and reconciliation policy, from journey-level charges to invoices, adjustments, and settlement.",
     tags: ["System Design", "B2B SaaS", "Freight Tiger"],
     type: "supporting",
     protected: true,
@@ -297,7 +297,7 @@ export const experience: Experience[] = [
     location: "Hyderabad",
     period: "Jan 2021 – Dec 2023",
     highlights: [
-      "Co-founded and designed AfterCrop, a mobile-first WMS for small and medium warehouses.",
+      "Co-founded and designed Aftercrop, a mobile-first WMS for small and medium warehouses.",
       "Researched market gaps and aimed for off-the-shelf flows with easy onboarding.",
       "Built simple card and list UI with power features for operations and clear owner summaries.",
       "Focused on low-disruption workflows and portability for users with varied literacy and tech levels.",
@@ -364,7 +364,7 @@ export const tools = [
 ];
 
 export const article: Article = {
-  title: "Tables Aren't the Problem. Your Mental Model of Tables Is.",
+  title: "Tables Aren’t the Problem. Your Mental Model of Tables Is.",
   date: "February 2026",
   categories: ["UX", "Product Design", "Design Systems"],
   summary:

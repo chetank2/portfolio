@@ -639,7 +639,7 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
             src: "/assets/freight-invoicing/workflow-building-blocks.jpg",
             alt: "Seven LEGO-style bricks representing trip checks and ePOD, billing cycles, pro-forma, reconciliation, invoice generation, credit and debit notes, and dispute management.",
             title: "Freight billing building blocks",
-            description: "The same seven blocks can be combined according to a client's billing and reconciliation rules.",
+            description: "The same seven blocks can be combined according to a client’s billing and reconciliation rules.",
             imageClass: "case-study-ink-art",
           }),
           {
@@ -664,7 +664,7 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
           },
           bullets([
             { title: "Trip completion and ePOD", text: "Confirm that the trip ended, then track whether delivery proof was received, accepted, or rejected." },
-            { title: "Billing cycle", text: "Group eligible journeys or invoices according to the client's time or count rule, with links back to vehicles and charges." },
+            { title: "Billing cycle", text: "Group eligible journeys or invoices according to the client’s time or count rule, with links back to vehicles and charges." },
             { title: "Pro-forma", text: "Roll up the proposed charges so both parties can see what would be billed and drill into individual journeys." },
             { title: "Reconciliation", text: "Compare contracted and submitted amounts, show the variance, and record a decision on each charge." },
             { title: "Invoice generation", text: "Issue the invoice from the eligible charges and retain the links to the underlying journeys and pro-forma where used." },
@@ -996,11 +996,11 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
               },
               {
                 title: "Adaptability",
-                text: "Every product tried to introduce new workflows that warehouses are not familiar with, causing too much disruption. We interviewed customers who built in-house solutions only to end up with staff unable to adapt because of interface complexity. There's a strong need for a solution that even unskilled staff can pick up quickly because it fits their existing workflow.",
+                text: "Every product tried to introduce new workflows that warehouses are not familiar with, causing too much disruption. We interviewed customers who built in-house solutions only to end up with staff unable to adapt because of interface complexity. There’s a strong need for a solution that even unskilled staff can pick up quickly because it fits their existing workflow.",
               },
               {
                 title: "Affordability",
-                text: "Large warehouses use enterprise products like SAP because they can afford a team to set it up. But mid to small-sized businesses can't afford expensive customisable products and a team to configure them. There's scope for an off-the-shelf product that just works for 90% of use cases.",
+                text: "Large warehouses use enterprise products like SAP because they can afford a team to set it up. But mid to small-sized businesses can’t afford expensive customisable products and a team to configure them. There’s scope for an off-the-shelf product that just works for 90% of use cases.",
               },
               {
                 title: "Availability & Security",
@@ -1021,7 +1021,7 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
             [
               {
                 title: "Owners / Power Users",
-                text: "Comfortable with phones and computers. Need dashboard-like pages with summaries and reports across different time intervals. When owners aren't experts, they usually hire an accountant who passes along the summary.",
+                text: "Comfortable with phones and computers. Need dashboard-like pages with summaries and reports across different time intervals. When owners aren’t experts, they usually hire an accountant who passes along the summary.",
               },
               {
                 title: "Managers",
@@ -1029,7 +1029,7 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
               },
               {
                 title: "Staff / Workers",
-                text: "Own a phone but can't do more than input minimal information. Pages for them have to be very simple and extremely easy to use. Usually not disruptive if built with the required simplicity.",
+                text: "Own a phone but can’t do more than input minimal information. Pages for them have to be very simple and extremely easy to use. Usually not disruptive if built with the required simplicity.",
               },
             ],
             true,
@@ -1417,7 +1417,7 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
         title: "The Task",
         blocks: [
           paragraphs(
-            "Regular Swiggy users don't have time when they actually want to order food. The challenge was to build a feature that allows users to schedule orders and create weekly or monthly meal subscriptions.",
+            "Regular Swiggy users don’t have time when they actually want to order food. The challenge was to build a feature that allows users to schedule orders and create weekly or monthly meal subscriptions.",
           ),
         ],
       },
@@ -1524,7 +1524,7 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
           bullets([
             {
               title: "Only one CTA button",
-              text: "Following Swiggy's existing pattern — no deviations when performing a task",
+              text: "Following Swiggy’s existing pattern — no deviations when performing a task",
             },
             {
               title: "Mimicked existing ordering flow",
@@ -1545,7 +1545,7 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
         title: "Constraints & Edge Cases",
         blocks: [
           bullets([
-            "Food items can only be from one restaurant per subscription — Swiggy's system prohibits multi-restaurant orders",
+            "Food items can only be from one restaurant per subscription — Swiggy’s system prohibits multi-restaurant orders",
             "No modifications allowed after a subscription period starts — avoids billing complications and user confusion",
             "Average delivery charge based on past orders is built into the subscription fee — Swiggy may incur losses with this approach",
             "System notifies users if a restaurant is closed on a scheduled day and cancels that order",
@@ -1627,7 +1627,7 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
       {
         title: "Solution — User Story (Ravi)",
         blocks: [
-          paragraphs("Ravi's 11-step user journey illustrates the complete experience:"),
+          paragraphs("Ravi’s 11-step user journey illustrates the complete experience:"),
           chips([
             "Download app",
             "Board flight",
@@ -1672,7 +1672,7 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
         blocks: [
           paragraphs(
             "In this 21st century, everyone is so busy that they often forget small household tasks like calling a friend, getting milk, or following up on a personal errand. At the same time, many people also miss important work meetings or commitments.",
-            "Working in corporate offices needs your undivided attention during working hours, and missing any event can lead to a loss of your colleague's time and company revenue.",
+            "Working in corporate offices needs your undivided attention during working hours, and missing any event can lead to a loss of your colleague’s time and company revenue.",
             "Life is all about balancing work life and personal life. If you focus too much on one, you miss out on the other and ruin that balance.",
             "People use generic to-do lists and reminders to manage day-to-day tasks, but the question I wanted to explore was whether those generic tools actually work for the current era of people working from home.",
           ),
@@ -1718,8 +1718,8 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
           ),
           bullets(
             [
-              "Work tasks and personal tasks would be in different accounts or linked to different email accounts. Both tasks can't be seen in one account or a single app, and finding conflicting tasks is hard.",
-              "Some to-do apps don't work cross-platform or don't sync to multiple devices.",
+              "Work tasks and personal tasks would be in different accounts or linked to different email accounts. Both tasks can’t be seen in one account or a single app, and finding conflicting tasks is hard.",
+              "Some to-do apps don’t work cross-platform or don’t sync to multiple devices.",
               "Many apps in the market show the number of tasks left. That number can create anxiety when tasks start piling up.",
               "Existing to-do apps provide simple read-only widgets. Users need to open the app to do anything else.",
               "In many current apps, adding new tasks is tedious and requires a lot of input. Most apps also do not integrate voice assistants like Siri, Google Assistant, and Alexa.",
@@ -1766,11 +1766,11 @@ export const standaloneCaseStudies: Record<string, StandaloneCaseStudy> = {
               },
               {
                 title: "Smart postponing",
-                text: "Allow low-priority recurring tasks to be postponed intelligently based on the user's schedule.",
+                text: "Allow low-priority recurring tasks to be postponed intelligently based on the user’s schedule.",
               },
               {
                 title: "Useful widgets",
-                text: "Create simpler, more useful widgets for things like what's next and free time for the day.",
+                text: "Create simpler, more useful widgets for things like what’s next and free time for the day.",
               },
               {
                 title: "Family sharing",

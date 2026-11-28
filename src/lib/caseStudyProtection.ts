@@ -35,7 +35,7 @@ export function buildPasswordRequestMessage(caseStudyTitle: string): string {
   return [
     "Hey Chetan,",
     "",
-    `I'd like to view your protected case study: ${caseStudyTitle}.`,
+    `I’d like to view your protected case study: ${caseStudyTitle}.`,
     "Could you please share the password?",
   ].join("\n");
 }
@@ -74,7 +74,7 @@ export function canRevealProtectedContent(): boolean {
 }
 
 /**
- * Convenience: true when the given slug's full content should be rendered into
+ * Convenience: true when the given slug’s full content should be rendered into
  * the static output.
  */
 export function shouldRenderProtectedBody(slug: string): boolean {
