@@ -1,0 +1,303 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navigation from "../components/astro/Navigation.astro";
+import MachinePageShell from "../components/astro/MachinePageShell.astro";
+import ViewModeToggle from "../components/astro/ViewModeToggle.astro";
+import Footer from "../components/astro/Footer.astro";
+import {
+  deepProjects,
+  aiProjects,
+  experience,
+  article,
+  findProjectBySlug,
+  portfolioMachineLinks,
+} from "../data/projects";
+import { CASE_STUDY_PASSWORD_LOCK_ENABLED } from "../lib/caseStudyProtection";
+
+function formatProjectLine(project: (typeof deepProjects)[number] | (typeof aiProjects)[number]) {
+  const href = project.caseStudyUrl ?? "#";
+  if (CASE_STUDY_PASSWORD_LOCK_ENABLED && project.protected) {
+    const summary = project.machineSummary ?? project.tagline;
+    return `- ${project.title} (protected) — ${summary} (${href})`;
+  }
+  if (project.caseStudyUrl?.startsWith("/work/")) {
+    return `- ${project.title} — ${project.tagline} (${project.caseStudyUrl}, /machine${project.caseStudyUrl})`;
+  }
+  return `- ${project.title} — ${project.tagline} (${href})`;
+}
+
+const freightInvoicing = findProjectBySlug("freight-invoicing");
+const homeProjects = deepProjects.flatMap((project) =>
+  project.slug === "ft-design-system" && freightInvoicing
+    ? [project, freightInvoicing]
+    : [project],
+);
+
+const homeMachineText = [
+  "# Chetan Kummari",
+  "> Senior Product Designer at Generalmind focused on AI-native enterprise workflows, complex B2B systems, design systems, and AI-assisted product building.",
+  "",
+  "## Work",
+  ...homeProjects.map(formatProjectLine),
+  "",
+  "## Built with AI",
+  ...aiProjects.map(formatProjectLine),
+  "",
+  "[More work](/work) — A collection of smaller systems, experiments, and ideas that shipped.",
+  "",
+  "## Experience",
+  ...experience.flatMap((exp) => [
+    `### ${exp.role} — ${exp.company}`,
+    `- Location: ${exp.location}`,
+    `- Period: ${exp.period}`,
+    ...exp.highlights.map((highlight) => `- ${highlight}`),
+    "",
+  ]),
+  "## Writing",
+  `- ${article.title} — ${article.summary} (${article.url})`,
+  "",
+  "## Contact",
+  "- Resume: https://drive.google.com/file/d/1MziOF5_Z-4TJYemIieFI9lmJK8n5CpCL/view?usp=sharing",
+  "- Email: mailto:mymailchetan25@gmail.com",
+  "- X: https://x.com/kchetank19",
+  "- LinkedIn: https://linkedin.com/in/chetan-kumar25/",
+  "- GitHub: https://github.com/chetank2",
+].join("\n");
+
+const designWork = [
+  {
+    name: "Freight Tiger TMS",
+    tagline: "When tracking becomes the product, operations start to move right",
+    href: "/work/ft-tms-redesign",
+    protected: true,
+    image: "/assets/home/freight-tms.jpg",
+  },
+  {
+    name: "Control Tower",
+    tagline: "Seeing everything is not the same as controlling it, so we designed for action, not visibility",
+    href: "/work/control-tower",
+    protected: true,
+    image: "/assets/home/control-tower.jpg",
+  },
+  {
+    name: "FT Design System",
+    tagline: "Design infrastructure for humans, engineers, and AI agents",
+    href: "/work/ft-design-system",
+    protected: false,
+    image: "/assets/home/design-system.jpg",
+  },
+  {
+    name: "Freight Invoicing & Reconciliation",
+    tagline: "Configurable billing cycles and reconciliation for freight",
+    href: "/work/freight-invoicing",
+    protected: true,
+    image: "/assets/home/freight-invoicing.jpg",
+  },
+  {
+    name: "AfterCrop",
+    tagline: "Designed for the warehouse floor, not the office, where speed and clarity actually matter",
+    href: "/work/aftercrop",
+    protected: false,
+    image: "/assets/editorial-line-art/aftercrop-manager.png",
+    imageDark: "/assets/editorial-line-art/aftercrop-manager-dark.png",
+  },
+];
+
+const builtWithAI = [
+  {
+    name: "CouponTracker",
+    tagline: "Turning scattered screenshots into a system people can actually use and trust",
+    href: "/work/coupontracker",
+  },
+  {
+    name: "Design QA",
+    tagline: "An LLM-free quality gate that catches design-to-code drift before release",
+    href: "/work/designqa",
+  },
+  {
+    name: "Component-first Design",
+    tagline: "Moving from static screens to systems that behave closer to real products",
+    href: "/work/component-first-design",
+  },
+];
+
+const siteHref = portfolioMachineLinks.siteHref.replace(/\/$/, "");
+const homeStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${siteHref}/#profile`,
+  url: siteHref,
+  name: "Chetan Kummari — Product Designer",
+  headline: "Senior Product Designer focused on AI-native enterprise workflows and design systems",
+  description:
+    "Portfolio of Chetan Kummari, a Senior Product Designer at Generalmind working on AI-native enterprise workflows, complex B2B systems, logistics operations, design systems, and AI-assisted product building.",
+  about: {
+    "@id": `${siteHref}/#person`,
+  },
+  mainEntity: {
+    "@id": `${siteHref}/#person`,
+  },
+  hasPart: [...homeProjects, ...aiProjects]
+    .filter((project) => project.caseStudyUrl)
+    .map((project) => ({
+      "@type": "CreativeWork",
+      name: project.title,
+      description: project.description,
+      url: `${siteHref}${project.caseStudyUrl}`,
+      keywords: project.tags,
+      author: {
+        "@id": `${siteHref}/#person`,
+      },
+    })),
+};
+---
+
+<BaseLayout structuredData={homeStructuredData}>
+  <div data-view-panel="human">
+    <Navigation minimal>
+      <nav slot="header-actions" class="flex items-center gap-4 min-small" aria-label="Portfolio version">
+        <a href="/">TL;DR</a>
+        <span aria-current="page" style="border-bottom: 1px solid currentColor;">Detailed</span>
+      </nav>
+    </Navigation>
+  </div>
+
+  <main id="main">
+    <div data-view-panel="machine" hidden class="bg-bg-deep min-h-screen">
+      <MachinePageShell
+        title="Chetan Kummari"
+        pageHref="/"
+        pageLabel="portfolio page"
+        extraLinks={[{ label: "More work", href: "/work" }]}
+        text={homeMachineText}
+      />
+    </div>
+
+    <div data-view-panel="human">
+      <div class="minimal-page">
+        <!-- Greeting -->
+        <section class="section-reveal">
+          <p class="intro-line" style="margin-bottom: 2.5rem;">
+            Hey, I'm Chetan.
+          </p>
+
+          <!-- Bio with drop cap -->
+          <p class="drop-cap">
+            I'm a product designer with six years of experience building across industries. I love to build things and learn from the making of them, and lately I've been exploring what AI means for the craft of design. Currently I design at Generalmind, where I build AI-assisted enterprise workflows and operational systems for autonomous task execution. Before that I designed logistics systems at Freight Tiger, and earlier worked with Konic Technologies, Versatile Mobitech, and others.
+          </p>
+
+          <p>
+            I help teams build systems that scale, bring clarity to complex operations, and make enterprise software feel human. My work lives in AI-native enterprise workflows, B2B platforms, design systems, and operational tools, places where the challenge is less about visual polish and more about clarity under complexity. Those experiences shaped me to be more <em>systematic</em>, <em>collaborative</em>, and <em>empathetic</em>. Here are some projects that reflect that journey:
+          </p>
+        </section>
+
+        <!-- Design work -->
+        <section class="section-gap project-grid" aria-label="Design work">
+          {designWork.map((link) => (
+            <a
+              href={link.href}
+              class="project-link project-card"
+            >
+              <span class="project-card-art">
+                <img class:list={{ "project-card-image--light": "imageDark" in link }} src={link.image} alt="" loading="lazy" />
+                {"imageDark" in link && <img class="project-card-image--dark" src={link.imageDark} alt="" loading="lazy" />}
+              </span>
+              <span class="project-card-copy">
+                <span class="project-name">{link.name}.{CASE_STUDY_PASSWORD_LOCK_ENABLED && link.protected ? "\u00a0↗" : ""}</span>
+                <span class="project-card-description">{link.tagline}</span>
+              </span>
+            </a>
+          ))}
+        </section>
+
+        <!-- Built with AI -->
+        <section class="section-reveal" style="margin-top: 3rem;">
+          <p class="min-small" style="font-style: italic; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem;">Built with AI</p>
+          <p style="margin-bottom: 1.5rem;">
+            The strongest AI work here is not screen generation. It is design workflow infrastructure: tools that automate QA, protect design-system fidelity, and help teams move from manual execution to higher-quality orchestration.
+          </p>
+
+          {builtWithAI.map((link) => (
+            <a
+              href={link.href}
+              class="project-link"
+            >
+              <span class="project-name">{link.name}.</span> {link.tagline}
+            </a>
+          ))}
+        </section>
+
+        <!-- More work -->
+        <section class="section-reveal" style="margin-top: 1.5rem;">
+          <a
+            href="/work"
+            class="project-link"
+            style="color: var(--color-text-tertiary);"
+          >
+            <span class="project-name">More work.</span> A collection of smaller systems, experiments, and ideas that shipped
+          </a>
+        </section>
+
+        <section class="writing-section section-reveal" aria-labelledby="writing-heading">
+          <h2 id="writing-heading">Writing</h2>
+          <a href={article.url} target="_blank" rel="noopener noreferrer" class="project-link project-card writing-card">
+            <span class="project-card-art">
+              <svg viewBox="0 0 296 128" role="img" aria-label="Before, city and state have separate columns. After, the From column stacks city over state.">
+                <g fill="none" stroke="currentColor" stroke-opacity=".32">
+                  <rect x="12" y="35" width="116" height="78" rx="5" />
+                  <rect x="168" y="35" width="116" height="78" rx="5" />
+                  <path d="M12 55h116m-116 29h116M81 35v78M168 55h116m-116 29h116M246 35v78" />
+                </g>
+                <path d="M169 56h76v27h-76z" fill="currentColor" fill-opacity=".08" />
+                <path d="M138 74h19m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                <g fill="currentColor" font-size="9">
+                  <g font-size="10" font-weight="600">
+                    <text x="12" y="24">Before</text>
+                    <text x="168" y="24">After</text>
+                  </g>
+                  <g opacity=".8">
+                    <text x="19" y="48">City</text>
+                    <text x="87" y="48">State</text>
+                    <text x="175" y="48">From</text>
+                    <text x="252" y="48">Stops</text>
+                    <text x="175" y="80" font-size="8">Gujarat</text>
+                    <text x="175" y="109" font-size="8">Maharashtra</text>
+                  </g>
+                  <text x="19" y="73">Surat</text>
+                  <text x="87" y="73">GJ</text>
+                  <text x="19" y="102">Pune</text>
+                  <text x="87" y="102">MH</text>
+                  <text x="175" y="69" font-weight="600">Surat</text>
+                  <text x="175" y="98" font-weight="600">Pune</text>
+                  <text x="262" y="73">2</text>
+                  <text x="262" y="102">1</text>
+                </g>
+              </svg>
+            </span>
+            <span class="project-card-copy">
+              <span class="project-name">{article.title}</span>
+              <span class="project-card-description">How we redesigned data tables across six logistics products.</span>
+              <span class="writing-card-link">Read on Medium <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+        </section>
+
+        <!-- Closing -->
+        <section class="closing-section section-reveal">
+          <p>
+            Good design begins with curiosity. Outside of work, I build side projects on <a href="https://github.com/chetank2" target="_blank" rel="noopener noreferrer">GitHub</a> and share my work on <a href="https://x.com/kchetank19" target="_blank" rel="noopener noreferrer">X</a> and <a href="https://linkedin.com/in/chetan-kumar25/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+          </p>
+          <p class="contact-email-row">
+            <a href="mailto:mymailchetan25@gmail.com">mymailchetan25@gmail.com</a>
+            <img class="contact-mailbox" src="/assets/home/mailbox.png" alt="" loading="lazy" />
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <ViewModeToggle />
+  <div data-view-panel="human">
+    <Footer minimal />
+  </div>
+</BaseLayout>
