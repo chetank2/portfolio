@@ -1,5 +1,10 @@
-import { loadMachineCaseStudyBySlug, loadMachineCaseStudyContent, loadMachineCaseStudySlugs, serializeMachineCaseStudy } from "../../../lib/machine/index.js";
-import { portfolioMachineLinks } from "../../../data/projects";
+import {
+  loadMachineCaseStudyBySlug,
+  loadMachineCaseStudyContent,
+  loadMachineCaseStudySlugs,
+  serializeMachineCaseStudy,
+} from "../../../../lib/machine/index.js";
+import { portfolioMachineLinks } from "../../../../data/projects";
 
 export const prerender = true;
 
@@ -30,7 +35,7 @@ export async function GET({ params }) {
   return new Response(serializeMachineCaseStudy(caseStudy, content), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Link": `<${siteHref}/work/${caseStudy.slug}>; rel="canonical", <${siteHref}/llms.txt>; rel="alternate"; type="text/plain"`,
+      Link: `<${siteHref}/work/${caseStudy.slug}>; rel="canonical", <${siteHref}/llms.txt>; rel="alternate"; type="text/plain"`,
       "X-Robots-Tag": "index, follow",
     },
   });

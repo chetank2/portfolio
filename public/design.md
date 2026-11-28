@@ -135,8 +135,8 @@ pageVariants:
     route: "/detailed"
     purpose: "Long-form editorial biography, broader project index, writing, and supporting work."
   machine:
-    query: "?view=machine"
-    purpose: "Deterministic text view for agents, crawlers, copying, and retrieval."
+    routes: "/machine/tldr, /machine/detailed, /machine/archive, and /machine/work/:slug"
+    purpose: "Separate deterministic plain-text pages for agents, crawlers, copying, and retrieval."
 motion:
   sectionReveal:
     initialOpacity: 0.72
@@ -174,8 +174,8 @@ components:
     mobileLayout: "Single-column labeled lists"
     placement: "After case-study metadata and before the contents or long-form body"
   machinePage:
-    content: "Plain deterministic text with page, resume, email, X, LinkedIn, and contextual links"
-    controls: "Fixed human/machine toggle; copy action inside the machine toolbar"
+    content: "Plain deterministic text with canonical human-page links and contextual machine-page links"
+    controls: "The fixed human/machine control navigates between separate routes; machine content is never hidden in human-page HTML"
 ---
 
 # Chetan Portfolio Design System
@@ -206,7 +206,9 @@ The primary reading container is 600px wide. Case studies can use wider image bl
 
 The header places `TL;DR` and `Detailed` beside the theme control. The active version uses a quiet underline instead of a filled tab or button. `/` is the default TL;DR route, `/tldr` is its direct route, and `/detailed` contains the long-form portfolio.
 
-TL;DR is designed for a rapid hiring-manager scan. It keeps the profile, selected work, evidence, experience, and contact information on one editorial page. Detailed preserves the slower biography, broader project index, writing, and supporting work. Both variants can expose the same warm-graphite machine view through `?view=machine`.
+TL;DR is designed for a rapid hiring-manager scan. It keeps the profile, selected work, evidence, experience, and contact information on one editorial page. Detailed preserves the slower biography, broader project index, writing, and supporting work. Their machine equivalents live at `/machine/tldr` and `/machine/detailed` as separate plain-text resources.
+
+Never embed the machine summary as a hidden panel in a human page. The fixed human/machine control navigates between canonical human pages and dedicated machine routes so text extractors receive one representation at a time.
 
 ## Project summaries
 

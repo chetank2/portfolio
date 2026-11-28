@@ -2,7 +2,6 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Navigation from "../../components/astro/Navigation.astro";
 import Footer from "../../components/astro/Footer.astro";
-import MachinePageShell from "../../components/astro/MachinePageShell.astro";
 import ViewModeToggle from "../../components/astro/ViewModeToggle.astro";
 import CaseStudyRelatedLinks from "../../components/astro/CaseStudyRelatedLinks.astro";
 import CaseStudyContents from "../../components/astro/CaseStudyContents.astro";
@@ -16,8 +15,6 @@ import {
   isProtectedCaseStudy,
   shouldRenderProtectedBody,
 } from "../../lib/caseStudyProtection";
-import { loadMachineCaseStudyContent } from "../../lib/machine/content.js";
-import { serializeMachineCaseStudy } from "../../lib/machine/serialize.js";
 
 const contentModules = import.meta.glob<import("astro").MarkdownInstance<Record<string, unknown>>>("../../../content/case-study-*.md");
 
@@ -41,7 +38,6 @@ const revealBody = shouldRenderProtectedBody(caseStudy.slug);
 
 let Content: any = null;
 let headings: { slug: string; text: string }[] = [];
-let machinePageText = "";
 let relatedLinks: ReturnType<typeof getProjectLinksBySlug> = [];
 let prevStudy: (typeof caseStudies)[number] | null = null;
 let nextStudy: (typeof caseStudies)[number] | null = null;
@@ -56,50 +52,10 @@ if (revealBody) {
   Content = contentModule.default;
   headings = contentModule.getHeadings().filter((heading) => heading.depth === 2);
 
-  const machineText = await loadMachineCaseStudyContent(caseStudy).then((content) =>
-    serializeMachineCaseStudy({ ...caseStudy, origin: "markdown" }, content),
-  );
   relatedLinks = getProjectLinksBySlug(caseStudy.slug);
-  const machineRelatedLinksText = relatedLinks.length
-    ? [
-        "",
-        "## Related Links",
-        ...relatedLinks.map((link) => `- ${link.title}: ${link.href}`),
-      ].join("\n")
-    : "";
-
   const currentIndex = caseStudies.findIndex((cs) => cs.slug === caseStudy.slug);
   prevStudy = currentIndex > 0 ? caseStudies[currentIndex - 1] : null;
   nextStudy = currentIndex < caseStudies.length - 1 ? caseStudies[currentIndex + 1] : null;
-  const siteHref = portfolioMachineLinks.siteHref.replace(/\/$/, "");
-  const machineNavigationText =
-    prevStudy || nextStudy
-      ? [
-          "",
-          "## Navigation",
-          prevStudy ? `- Previous: ${prevStudy.title} (${siteHref}/work/${prevStudy.slug})` : "",
-          nextStudy ? `- Next: ${nextStudy.title} (${siteHref}/work/${nextStudy.slug})` : "",
-        ]
-          .filter(Boolean)
-          .join("\n")
-      : "";
-  machinePageText = `${machineText}${machineRelatedLinksText}${machineNavigationText}`;
-} else {
-  // Build a machine-safe summary for protected slugs. Only public data from
-  // projects.ts is included — no markdown body, no asset references.
-  const lines = [
-    `# ${caseStudy.title}`,
-    `> ${caseStudy.tagline}`,
-    "",
-    `- Role: ${caseStudy.role}`,
-    `- Company: ${caseStudy.company}`,
-    `- Timeline: ${caseStudy.timeline}`,
-    `- Status: Protected — full case study available on request`,
-  ];
-  if (protectedSummary) {
-    lines.push("", "## Summary", protectedSummary);
-  }
-  machinePageText = lines.join("\n");
 }
 
 const siteHref = portfolioMachineLinks.siteHref.replace(/\/$/, "");
@@ -274,30 +230,11 @@ const caseStudyStructuredData = {
         )}
       </div>
     </div>
-    <div data-view-panel="machine" hidden class="bg-bg-deep min-h-screen">
-      {requiresProtection ? (
-        <ProtectedCaseStudy
-          client:load
-          password={SHARED_CASE_STUDY_PASSWORD}
-          storageKey={`case-study:${caseStudy.slug}`}
-          title={caseStudy.title}
-        >
-          <MachinePageShell
-            title={caseStudy.title}
-            pageHref={`/work/${caseStudy.slug}`}
-            text={machinePageText}
-          />
-        </ProtectedCaseStudy>
-      ) : (
-        <MachinePageShell
-          title={caseStudy.title}
-          pageHref={`/work/${caseStudy.slug}`}
-          text={machinePageText}
-        />
-      )}
-    </div>
   </main>
-  <ViewModeToggle />
+  <ViewModeToggle
+    humanHref={`/work/${caseStudy.slug}`}
+    machineHref={`/machine/work/${caseStudy.slug}`}
+  />
   <div data-view-panel="human">
     <Footer minimal />
   </div>

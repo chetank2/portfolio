@@ -4,12 +4,8 @@ import Navigation from "../../components/astro/Navigation.astro";
 import Footer from "../../components/astro/Footer.astro";
 import ProtectedCaseStudy from "../../components/react/ProtectedCaseStudy.tsx";
 import CaseStudyView from "../../components/astro/CaseStudyView.astro";
-import MachinePageShell from "../../components/astro/MachinePageShell.astro";
 import ViewModeToggle from "../../components/astro/ViewModeToggle.astro";
-import {
-  standaloneCaseStudies,
-  standaloneCaseStudyMachineText,
-} from "../../data/standaloneCaseStudies";
+import { standaloneCaseStudies } from "../../data/standaloneCaseStudies";
 import { findProjectBySlug } from "../../data/projects";
 import {
   SHARED_CASE_STUDY_PASSWORD,
@@ -21,15 +17,6 @@ const projectMeta = findProjectBySlug(study.slug);
 const protectedTagline = projectMeta?.tagline ?? study.tagline;
 const protectedSummary = projectMeta?.machineSummary;
 const revealBody = shouldRenderProtectedBody(study.slug);
-const machinePageText = revealBody
-  ? standaloneCaseStudyMachineText[study.slug]
-  : [
-      `# ${study.title}`,
-      `> ${protectedTagline}`,
-      "",
-      `- Status: Protected — full case study available on request`,
-      ...(protectedSummary ? ["", "## Summary", protectedSummary] : []),
-    ].join("\n");
 ---
 
 <BaseLayout title={`${study.title} — Chetan Kummari`}>
@@ -53,19 +40,8 @@ const machinePageText = revealBody
         </ProtectedCaseStudy>
       </div>
     </div>
-    <div data-view-panel="machine" hidden class="bg-bg-deep min-h-screen">
-      <ProtectedCaseStudy
-        client:load
-        password={SHARED_CASE_STUDY_PASSWORD}
-        storageKey={`case-study:${study.slug}`}
-        title={study.title}
-        tagline={protectedTagline}
-        summary={protectedSummary}
-      >
-        <MachinePageShell title={study.title} pageHref={`/work/${study.slug}`} text={machinePageText} />
-    </div>
   </main>
-  <ViewModeToggle />
+  <ViewModeToggle humanHref={`/work/${study.slug}`} machineHref={`/machine/work/${study.slug}`} />
   <div data-view-panel="human">
     <Footer minimal />
   </div>

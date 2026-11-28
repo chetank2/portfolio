@@ -1,90 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/astro/Navigation.astro";
-import MachinePageShell from "../components/astro/MachinePageShell.astro";
 import ViewModeToggle from "../components/astro/ViewModeToggle.astro";
 import Footer from "../components/astro/Footer.astro";
-import { portfolioMachineLinks } from "../data/projects";
+import { resumeHref, tldrProjects } from "../data/machinePages";
 
-const resume = "https://drive.google.com/file/d/1MziOF5_Z-4TJYemIieFI9lmJK8n5CpCL/view?usp=sharing";
-const projects = [
-  {
-    name: "Freight Tiger TMS", title: "Helping logistics teams decide what needs attention.",
-    points: [
-      { label: "Challenge", text: "Hundreds of trips were squeezed into a cluttered list with unreliable counts." },
-      { label: "Approach", text: "TigerSight surfaced problems; My Journeys made them actionable." },
-      { label: "Key change", text: "One journey per row, nested loads, and dedicated detail pages." },
-    ],
-    href: "/work/ft-tms-redesign",
-    image: "/assets/home/freight-tms.jpg", alt: "Freight Tiger TMS editorial illustration",
-  },
-  {
-    name: "Control Tower", title: "Coordinating exceptions between people and AI.",
-    points: [
-      { label: "Challenge", text: "60,000+ daily alerts made priority, ownership, and progress hard to track." },
-      { label: "Approach", text: "A prioritised queue, focused ticket details, and a shared action history." },
-      { label: "Control", text: "Automation followed client SOPs while people could intervene when needed." },
-    ],
-    href: "/work/control-tower",
-    image: "/assets/home/control-tower.jpg", alt: "Control Tower editorial illustration",
-  },
-  {
-    name: "Freight Tiger Design System", title: "A shared foundation for product teams.",
-    points: [
-      { label: "Challenge", text: "Products needed shared foundations across screens and workflows." },
-      { label: "Approach", text: "Reusable components paired with consistent interface patterns." },
-      { label: "Goal", text: "Help teams design and build Freight Tiger products consistently." },
-    ],
-    href: "/work/ft-design-system",
-    image: "/assets/home/design-system.jpg", alt: "A preview of the Freight Tiger design system",
-  },
-  {
-    name: "Freight Invoicing & Reconciliation", title: "Making freight charges traceable from trip to payment.",
-    points: [
-      { label: "Challenge", text: "Clients grouped, checked, and reconciled freight in different ways." },
-      { label: "Approach", text: "Reusable workflow blocks for trip checks, billing cycles, reconciliation, and invoicing." },
-      { label: "Key change", text: "Every amount stayed linked to its journey, charge, and evidence." },
-    ],
-    href: "/work/freight-invoicing",
-    image: "/assets/home/freight-invoicing.jpg", alt: "Freight invoicing and reconciliation workflow",
-  },
-];
-
-const tldrMachineText = [
-  "# Chetan Kummari — TL;DR",
-  "> Senior product designer with six years of experience.",
-  "",
-  "## Profile",
-  "- Most of my work is in complex enterprise software, operational tools, and design systems.",
-  "- Currently at Generalmind, designing AI-assisted enterprise workflows.",
-  "- Previously at Freight Tiger, designing logistics products.",
-  "",
-  "## Selected work",
-  ...projects.flatMap((project) => [
-    `### ${project.name}`,
-    `> ${project.title}`,
-    ...project.points.map((point) => `- ${point.label}: ${point.text}`),
-    `- Case study: ${project.href}`,
-    "",
-  ]),
-  "## Things I build",
-  "- CouponTracker: Turning coupon screenshots into structured information, with review and correction built into the extraction workflow. (/work/coupontracker)",
-  "- Design QA: Checking design-to-code differences without an LLM, to help catch interface drift before release. (/work/designqa)",
-  "",
-  "## How I approach the work",
-  "I look for the problem beneath the screen, then work through structure and interactions with engineers. I make deliberate tradeoffs about what to simplify and what users need to control.",
-  "",
-  "## Experience",
-  "- Generalmind: AI-assisted enterprise workflows and operational systems.",
-  "- Freight Tiger: Transportation management, exception handling, and design systems.",
-  "- Previously: Konic Technologies and Versatile Mobitech.",
-  "",
-  "## Contact",
-  `- Resume: ${resume}`,
-  `- Email: ${portfolioMachineLinks.emailHref}`,
-  `- LinkedIn: ${portfolioMachineLinks.linkedInHref}`,
-  "- Detailed portfolio: /detailed",
-].join("\n");
+const resume = resumeHref;
+const projects = tldrProjects;
 ---
 
 <BaseLayout title="Chetan Kummari — Portfolio, TL;DR" description="A quick look at Chetan’s product design work: complex B2B systems, logistics workflows, design systems, and AI-assisted products.">
@@ -96,14 +18,6 @@ const tldrMachineText = [
     </Navigation>
   </div>
   <main id="main">
-    <div data-view-panel="machine" hidden class="bg-bg-deep min-h-screen">
-      <MachinePageShell
-        title="Chetan Kummari — TL;DR"
-        pageHref="/"
-        extraLinks={[{ label: "Detailed", href: "/detailed" }]}
-        text={tldrMachineText}
-      />
-    </div>
     <div data-view-panel="human">
       <div class="minimal-page brief">
     <header class="intro">
@@ -167,7 +81,7 @@ const tldrMachineText = [
       </div>
     </div>
   </main>
-  <ViewModeToggle />
+  <ViewModeToggle humanHref="/" machineHref="/machine/tldr" />
   <div data-view-panel="human">
     <Footer minimal />
   </div>

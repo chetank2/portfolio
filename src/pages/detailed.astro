@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/astro/Navigation.astro";
-import MachinePageShell from "../components/astro/MachinePageShell.astro";
 import ViewModeToggle from "../components/astro/ViewModeToggle.astro";
 import Footer from "../components/astro/Footer.astro";
 import {
@@ -14,55 +13,12 @@ import {
 } from "../data/projects";
 import { CASE_STUDY_PASSWORD_LOCK_ENABLED } from "../lib/caseStudyProtection";
 
-function formatProjectLine(project: (typeof deepProjects)[number] | (typeof aiProjects)[number]) {
-  const href = project.caseStudyUrl ?? "#";
-  if (CASE_STUDY_PASSWORD_LOCK_ENABLED && project.protected) {
-    const summary = project.machineSummary ?? project.tagline;
-    return `- ${project.title} (protected) — ${summary} (${href})`;
-  }
-  if (project.caseStudyUrl?.startsWith("/work/")) {
-    return `- ${project.title} — ${project.tagline} (${project.caseStudyUrl}, /machine${project.caseStudyUrl})`;
-  }
-  return `- ${project.title} — ${project.tagline} (${href})`;
-}
-
 const freightInvoicing = findProjectBySlug("freight-invoicing");
 const homeProjects = deepProjects.flatMap((project) =>
   project.slug === "ft-design-system" && freightInvoicing
     ? [project, freightInvoicing]
     : [project],
 );
-
-const homeMachineText = [
-  "# Chetan Kummari",
-  "> Senior Product Designer at Generalmind focused on AI-native enterprise workflows, complex B2B systems, design systems, and AI-assisted product building.",
-  "",
-  "## Work",
-  ...homeProjects.map(formatProjectLine),
-  "",
-  "## Built with AI",
-  ...aiProjects.map(formatProjectLine),
-  "",
-  "[More work](/work) — A collection of smaller systems, experiments, and ideas that shipped.",
-  "",
-  "## Experience",
-  ...experience.flatMap((exp) => [
-    `### ${exp.role} — ${exp.company}`,
-    `- Location: ${exp.location}`,
-    `- Period: ${exp.period}`,
-    ...exp.highlights.map((highlight) => `- ${highlight}`),
-    "",
-  ]),
-  "## Writing",
-  `- ${article.title} — ${article.summary} (${article.url})`,
-  "",
-  "## Contact",
-  "- Resume: https://drive.google.com/file/d/1MziOF5_Z-4TJYemIieFI9lmJK8n5CpCL/view?usp=sharing",
-  "- Email: mailto:mymailchetan25@gmail.com",
-  "- X: https://x.com/kchetank19",
-  "- LinkedIn: https://linkedin.com/in/chetan-kumar25/",
-  "- GitHub: https://github.com/chetank2",
-].join("\n");
 
 const designWork = [
   {
@@ -163,16 +119,6 @@ const homeStructuredData = {
   </div>
 
   <main id="main">
-    <div data-view-panel="machine" hidden class="bg-bg-deep min-h-screen">
-      <MachinePageShell
-        title="Chetan Kummari"
-        pageHref="/detailed"
-        pageLabel="portfolio page"
-        extraLinks={[{ label: "More work", href: "/work" }]}
-        text={homeMachineText}
-      />
-    </div>
-
     <div data-view-panel="human">
       <div class="minimal-page">
         <!-- Greeting -->
@@ -296,7 +242,7 @@ const homeStructuredData = {
     </div>
   </main>
 
-  <ViewModeToggle />
+  <ViewModeToggle humanHref="/detailed" machineHref="/machine/detailed" />
   <div data-view-panel="human">
     <Footer minimal />
   </div>

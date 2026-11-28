@@ -84,9 +84,9 @@ export function serializeMachineCaseStudyCollection(caseStudies, { siteHref = ""
     `- Work archive: ${formatRoute("/work", siteHref)}`,
     "",
     "Top-level machine previews:",
-    `- TL;DR: ${formatRoute("/tldr?view=machine", siteHref)}`,
-    `- Detailed portfolio: ${formatRoute("/detailed?view=machine", siteHref)}`,
-    `- Work archive: ${formatRoute("/work?view=machine", siteHref)}`,
+    `- TL;DR: ${formatRoute("/machine/tldr", siteHref)}`,
+    `- Detailed portfolio: ${formatRoute("/machine/detailed", siteHref)}`,
+    `- Work archive: ${formatRoute("/machine/archive", siteHref)}`,
     "",
     "Human case-study pages:",
     ...caseStudies.map((caseStudy) => `- ${formatRoute(`/work/${caseStudy.slug}`, siteHref)}`),
@@ -98,7 +98,7 @@ export function serializeMachineCaseStudyCollection(caseStudies, { siteHref = ""
     "- Human pages are the visual portfolio experience.",
     "- Machine pages are plain-text, deterministic versions for LLMs and crawlers.",
     "- Protected case studies are excluded from this file and from dedicated /machine routes.",
-    "- Use `?view=machine` on supported human routes for in-browser preview.",
+    "- Human pages link to separate machine routes so hidden duplicate content is never embedded in visual-page HTML.",
     "",
   ].filter((line) => line !== null);
 
