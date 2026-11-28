@@ -41,7 +41,10 @@ const links = [
     </a>
 
     {minimal ? (
-      <ThemeToggle client:load />
+      <div class="flex items-center gap-4 sm:gap-6">
+        <slot name="header-actions" />
+        <ThemeToggle client:load />
+      </div>
     ) : (
       <>
         {/* Desktop nav */}

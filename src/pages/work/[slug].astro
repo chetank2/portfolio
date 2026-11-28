@@ -6,6 +6,7 @@ import MachinePageShell from "../../components/astro/MachinePageShell.astro";
 import ViewModeToggle from "../../components/astro/ViewModeToggle.astro";
 import CaseStudyRelatedLinks from "../../components/astro/CaseStudyRelatedLinks.astro";
 import CaseStudyContents from "../../components/astro/CaseStudyContents.astro";
+import CaseStudyBrief from "../../components/astro/CaseStudyBrief.astro";
 import ProtectedCaseStudy from "../../components/react/ProtectedCaseStudy.tsx";
 import { caseStudies } from "../../data/caseStudies";
 import { findProjectBySlug, getProjectLinksBySlug, portfolioMachineLinks } from "../../data/projects";
@@ -200,6 +201,8 @@ const caseStudyStructuredData = {
                   </div>
                 </header>
 
+                <CaseStudyBrief brief={caseStudy.brief} />
+
                 <CaseStudyContents headings={headings} />
                 <article class="longform-content case-study-content mb-20">
                   <Content />
@@ -241,6 +244,8 @@ const caseStudyStructuredData = {
                   <span>{caseStudy.timeline}</span>
                 </div>
               </header>
+
+            <CaseStudyBrief brief={caseStudy.brief} />
 
             <CaseStudyContents headings={headings} />
             <article class="longform-content case-study-content mb-20">

@@ -154,7 +154,12 @@ const homeStructuredData = {
 
 <BaseLayout structuredData={homeStructuredData}>
   <div data-view-panel="human">
-    <Navigation minimal />
+    <Navigation minimal>
+      <nav slot="header-actions" class="flex items-center gap-4 min-small" aria-label="Portfolio version">
+        <a href="/tldr">TL;DR</a>
+        <span aria-current="page" style="border-bottom: 1px solid currentColor;">Detailed</span>
+      </nav>
+    </Navigation>
   </div>
 
   <main id="main">
@@ -172,11 +177,9 @@ const homeStructuredData = {
       <div class="minimal-page">
         <!-- Greeting -->
         <section class="section-reveal">
-          <p class="intro-line">
+          <p class="intro-line" style="margin-bottom: 2.5rem;">
             Hey, I'm Chetan.
           </p>
-
-          <hr class="editorial-rule" />
 
           <!-- Bio with drop cap -->
           <p class="drop-cap">

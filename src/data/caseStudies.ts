@@ -1,3 +1,12 @@
+export interface CaseStudyBrief {
+  status: string;
+  problem: string[];
+  contribution: string[];
+  solution: string[];
+  evidence: string[];
+  evidenceLabel?: string;
+}
+
 export interface CaseStudyPage {
   slug: string;
   title: string;
@@ -8,6 +17,7 @@ export interface CaseStudyPage {
   backHref: string;
   contentFile: string;
   protected?: boolean;
+  brief?: CaseStudyBrief;
 }
 
 export const caseStudies: CaseStudyPage[] = [
@@ -20,6 +30,30 @@ export const caseStudies: CaseStudyPage[] = [
     timeline: "2025 - 2026",
     backHref: "/#ai",
     contentFile: "case-study-designqa.md",
+    brief: {
+      status: "Independent build · Released desktop and web tool · 2025–2026",
+      problem: [
+        "Small visual errors slipped through after handoff",
+        "Manual Figma-to-production checks took too long",
+        "Reporting and rechecking slowed the feedback loop",
+      ],
+      contribution: [
+        "Defined the product and review workflow",
+        "Set the architecture and quality bar",
+        "Built it with AI pair-programming tools",
+      ],
+      solution: [
+        "Extract design specs from Figma",
+        "Compare them with live implementation data",
+        "Export actionable HTML and spreadsheet reports",
+      ],
+      evidenceLabel: "Evidence",
+      evidence: [
+        "Released for macOS, Windows, web, and Docker",
+        "62+ React components",
+        "838 components extracted from one Figma file",
+      ],
+    },
   },
   {
     slug: "coupontracker",
@@ -30,6 +64,30 @@ export const caseStudies: CaseStudyPage[] = [
     timeline: "2025 - 2026",
     backHref: "/#ai",
     contentFile: "case-study-coupontracker.md",
+    brief: {
+      status: "Independent build · Multi-surface product · 2025–2026",
+      problem: [
+        "Coupon details were trapped in screenshots",
+        "Offers were difficult to compare and retrieve",
+        "Expired coupons created avoidable clutter",
+      ],
+      contribution: [
+        "Defined the on-device product strategy",
+        "Designed review-before-save and multi-coupon flows",
+        "Built the product with AI-assisted development",
+      ],
+      solution: [
+        "Layered on-device coupon extraction",
+        "Preview and correction before saving",
+        "Annotation, evaluation, training, and deployment tools",
+      ],
+      evidenceLabel: "Current state",
+      evidence: [
+        "Working Android application",
+        "Web training interface and offline annotation PWA",
+        "Evaluation, model registry, and deployment pipeline",
+      ],
+    },
   },
   {
     slug: "component-first-design",
@@ -40,6 +98,30 @@ export const caseStudies: CaseStudyPage[] = [
     timeline: "2026",
     backHref: "/#ai",
     contentFile: "case-study-component-first-design.md",
+    brief: {
+      status: "Independent · Working prototype · 2026",
+      problem: [
+        "Production screens show only one component state",
+        "Hidden variants and edge cases stay invisible",
+        "Design files drift from implemented reality",
+      ],
+      contribution: [
+        "Turned my variant workflow into a product concept",
+        "Defined extraction and confidence models",
+        "Built the prototype with AI assistance",
+      ],
+      solution: [
+        "Scan components directly from the codebase",
+        "Display variants on a Figma-like canvas",
+        "Turn visual edits into implementation prompts",
+      ],
+      evidenceLabel: "Prototype status",
+      evidence: [
+        "Working extraction pipeline",
+        "Rendered component canvas",
+        "Usable prompt generation; not production-ready",
+      ],
+    },
   },
   {
     slug: "ft-tms-redesign",
@@ -51,6 +133,30 @@ export const caseStudies: CaseStudyPage[] = [
     backHref: "/#work",
     contentFile: "case-study-ft-tms-redesign.md",
     protected: true,
+    brief: {
+      status: "Freight Tiger · Product redesign · 2024–2026",
+      problem: [
+        "Hundreds of trips in one cluttered list",
+        "Unreliable counts and broken trip hierarchy",
+        "No clear way to prioritise attention",
+      ],
+      contribution: [
+        "Reframed the underlying product model",
+        "Designed TigerSight and My Journeys",
+        "Defined tables, views, and detail workflows",
+      ],
+      solution: [
+        "Awareness layer for spotting operational risk",
+        "Execution layer for journey-level action",
+        "One journey per row, with loads nested inside",
+      ],
+      evidenceLabel: "Outcome",
+      evidence: [
+        "Clearer journey hierarchy and counts",
+        "Exception-led signals guide attention",
+        "Dedicated details replaced cramped inline panels",
+      ],
+    },
   },
   {
     slug: "control-tower",
@@ -62,6 +168,30 @@ export const caseStudies: CaseStudyPage[] = [
     backHref: "/#work",
     contentFile: "case-study-control-tower.md",
     protected: true,
+    brief: {
+      status: "Freight Tiger · Product design · 2024–2025",
+      problem: [
+        "More than 60,000 alerts at peak scale",
+        "Repetitive manual investigation",
+        "Fragmented ownership and resolution history",
+      ],
+      contribution: [
+        "Designed customer-specific prioritisation",
+        "Redesigned the alert queue and details",
+        "Defined human–AI handoffs and controls",
+      ],
+      solution: [
+        "Prioritised operational work queue",
+        "Context and actions visible together",
+        "Shared timeline for AI and human activity",
+      ],
+      evidenceLabel: "Status",
+      evidence: [
+        "Customer SOPs shape alert priority",
+        "AI activity remains visible to operators",
+        "Quantitative product impact is not claimed",
+      ],
+    },
   },
   {
     slug: "tigersight",
@@ -73,6 +203,30 @@ export const caseStudies: CaseStudyPage[] = [
     backHref: "/#work",
     contentFile: "case-study-tigersight.md",
     protected: true,
+    brief: {
+      status: "Freight Tiger · Production-facing product direction · 2025–2026",
+      problem: [
+        "Transport signals lived across disconnected surfaces",
+        "Risk and priority required manual interpretation",
+        "Actions often happened outside the product",
+      ],
+      contribution: [
+        "Shaped the operational information architecture",
+        "Designed map-first and exception-led workflows",
+        "Refined production-facing interactions in code",
+      ],
+      solution: [
+        "Live View for fleet monitoring",
+        "Exceptions for triage and action",
+        "Network and summaries for structural insight",
+      ],
+      evidenceLabel: "Current state",
+      evidence: [
+        "Moved beyond proof of concept",
+        "Iterated inside the working product",
+        "Production-hardened; no measured outcome claimed",
+      ],
+    },
   },
   {
     slug: "ptl-module-design",
@@ -84,6 +238,30 @@ export const caseStudies: CaseStudyPage[] = [
     backHref: "/#work",
     contentFile: "case-study-ptl-module.md",
     protected: true,
+    brief: {
+      status: "Freight Tiger · End-to-end module design · 2024–2025",
+      problem: [
+        "Work split across portals, WhatsApp, and spreadsheets",
+        "Couriers used inconsistent tracking and billing models",
+        "No shared order-to-reconciliation lifecycle",
+      ],
+      contribution: [
+        "Modelled PTL as its own operational system",
+        "Designed the complete seven-stage lifecycle",
+        "Balanced automation with manual override",
+      ],
+      solution: [
+        "Normalised courier tracking language",
+        "Automated allocation and freight billing",
+        "Reconciled invoices before payment",
+      ],
+      evidenceLabel: "Reported impact",
+      evidence: [
+        "50–70% faster PTL operations",
+        "Billing without manual computation",
+        "Up to 90% fewer invoice disputes",
+      ],
+    },
   },
   {
     slug: "ft-design-system",
@@ -94,5 +272,29 @@ export const caseStudies: CaseStudyPage[] = [
     timeline: "2025 - 2026",
     backHref: "/#work",
     contentFile: "case-study-ft-design-system.md",
+    brief: {
+      status: "Freight Tiger · Published design system · 2025–2026",
+      problem: [
+        "Patterns drifted between design and production",
+        "Developers needed reusable implementation guidance",
+        "AI prototypes ignored the existing product language",
+      ],
+      contribution: [
+        "Created the Figma foundations",
+        "Published the React library and documentation",
+        "Built AI prompts and a component registry",
+      ],
+      solution: [
+        "Shared design and code components",
+        "Installable package with usage examples",
+        "Machine-readable metadata for AI tools",
+      ],
+      evidenceLabel: "Evidence",
+      evidence: [
+        "134+ React components",
+        "194 custom icons",
+        "Live docs, npm package, prompts, and source",
+      ],
+    },
   },
 ];

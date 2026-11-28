@@ -1,0 +1,139 @@
+---
+import type { CaseStudyBrief as Brief } from "../../data/caseStudies";
+
+interface Props {
+  brief?: Brief;
+}
+
+const { brief } = Astro.props as Props;
+
+const items = brief
+  ? [
+      { label: "Problem", value: brief.problem },
+      { label: "My contribution", value: brief.contribution },
+      { label: "Key solution", value: brief.solution },
+      { label: brief.evidenceLabel ?? "Evidence", value: brief.evidence },
+    ]
+  : [];
+---
+
+{brief ? (
+  <section class="case-study-brief section-reveal" aria-labelledby="case-study-brief-title">
+    <div class="brief-heading">
+      <h2 id="case-study-brief-title">At a glance</h2>
+      <p>{brief.status}</p>
+    </div>
+
+    <dl>
+      {items.map((item) => (
+        <div>
+          <dt>{item.label}</dt>
+          <dd>
+            <ul>
+              {item.value.map((point) => <li>{point}</li>)}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+) : null}
+
+<style>
+  .case-study-brief {
+    margin: -1rem 0 3.5rem;
+    border-block: 1px solid var(--color-border);
+  }
+
+  .brief-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  h2,
+  dt {
+    font: 400 0.75rem/1.5 var(--font-body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h2,
+  .brief-heading p,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  .brief-heading p {
+    color: var(--color-text-secondary);
+    font: 400 0.8rem/1.5 var(--font-body);
+    text-align: right;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.32fr) 1fr;
+    gap: 1.25rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  dl > div:last-child {
+    border-bottom: 0;
+  }
+
+  dt {
+    color: var(--color-text-secondary);
+  }
+
+  dd {
+    color: var(--color-text-primary);
+    font: 400 1rem/1.5 var(--font-body);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    top: 0.68em;
+    left: 0;
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  @media (max-width: 520px) {
+    .brief-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .brief-heading p {
+      text-align: left;
+    }
+
+    dl > div {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+  }
+</style>

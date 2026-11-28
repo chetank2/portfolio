@@ -1,0 +1,159 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navigation from "../components/astro/Navigation.astro";
+import Footer from "../components/astro/Footer.astro";
+
+const resume = "https://drive.google.com/file/d/1MziOF5_Z-4TJYemIieFI9lmJK8n5CpCL/view?usp=sharing";
+const projects = [
+  {
+    name: "Freight Tiger TMS", title: "Helping logistics teams decide what needs attention.",
+    points: [
+      { label: "Challenge", text: "Hundreds of trips were squeezed into a cluttered list with unreliable counts." },
+      { label: "Approach", text: "TigerSight surfaced problems; My Journeys made them actionable." },
+      { label: "Key change", text: "One journey per row, nested loads, and dedicated detail pages." },
+    ],
+    href: "/work/ft-tms-redesign",
+    image: "/assets/home/freight-tms.jpg", alt: "Freight Tiger TMS editorial illustration",
+  },
+  {
+    name: "Control Tower", title: "Coordinating exceptions between people and AI.",
+    points: [
+      { label: "Challenge", text: "60,000+ daily alerts made priority, ownership, and progress hard to track." },
+      { label: "Approach", text: "A prioritised queue, focused ticket details, and a shared action history." },
+      { label: "Control", text: "Automation followed client SOPs while people could intervene when needed." },
+    ],
+    href: "/work/control-tower",
+    image: "/assets/home/control-tower.jpg", alt: "Control Tower editorial illustration",
+  },
+  {
+    name: "Freight Tiger Design System", title: "A shared foundation for product teams.",
+    points: [
+      { label: "Challenge", text: "Products needed shared foundations across screens and workflows." },
+      { label: "Approach", text: "Reusable components paired with consistent interface patterns." },
+      { label: "Goal", text: "Help teams design and build Freight Tiger products consistently." },
+    ],
+    href: "/work/ft-design-system",
+    image: "/assets/home/design-system.jpg", alt: "A preview of the Freight Tiger design system",
+  },
+  {
+    name: "Freight Invoicing & Reconciliation", title: "Making freight charges traceable from trip to payment.",
+    points: [
+      { label: "Challenge", text: "Clients grouped, checked, and reconciled freight in different ways." },
+      { label: "Approach", text: "Reusable workflow blocks for trip checks, billing cycles, reconciliation, and invoicing." },
+      { label: "Key change", text: "Every amount stayed linked to its journey, charge, and evidence." },
+    ],
+    href: "/work/freight-invoicing",
+    image: "/assets/home/freight-invoicing.jpg", alt: "Freight invoicing and reconciliation workflow",
+  },
+];
+---
+
+<BaseLayout title="Chetan Kummari — Portfolio, TL;DR" description="A quick look at Chetan’s product design work: complex B2B systems, logistics workflows, design systems, and AI-assisted products.">
+  <Navigation minimal>
+    <nav slot="header-actions" class="edition min-small" aria-label="Portfolio version">
+      <span aria-current="page">TL;DR</span><a href="/">Detailed</a>
+    </nav>
+  </Navigation>
+  <main id="main" class="minimal-page brief">
+    <header class="intro">
+      <h1 class="intro-line">Hey, I’m Chetan.</h1>
+      <div class="intro-statements">
+        <span>Senior product designer with six years of experience.</span>
+        <span>Most of my work is in complex enterprise software, operational tools, and design systems.</span>
+        <span>Currently at Generalmind, designing AI-assisted enterprise workflows.</span>
+        <span>Previously at Freight Tiger, designing logistics products.</span>
+      </div>
+      <nav class="contact-links" aria-label="Contact and resume">
+        <a href={resume} target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="mailto:mymailchetan25@gmail.com">Email me</a>
+        <a href="https://linkedin.com/in/chetan-kumar25/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="selected-work">
+      <h2 id="selected-work">Selected work</h2>
+      {projects.map((project) => (
+        <article class="project">
+          <a class="project-visual" href={project.href} aria-label={`View the ${project.name} case study`}>
+            <span class="project-card-art"><img src={project.image} alt={project.alt} loading="lazy" /></span>
+          </a>
+          <div class="project-summary">
+            <a class="project-heading" href={project.href}>
+              <span class="project-name">{project.name}.</span>
+              <span class="project-card-description">{project.title}</span>
+            </a>
+            <ul class="project-points">
+              {project.points.map((point) => <li><strong>{point.label}:</strong> {point.text}</li>)}
+            </ul>
+            <a class="detail-link" href={project.href}>Read the full case study</a>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="section" aria-labelledby="builds">
+      <h2 id="builds">Things I build</h2>
+      <p>I also build tools to explore how design decisions hold up in working software.</p>
+      <div class="builds">
+        <a href="/work/coupontracker"><h3>CouponTracker</h3><p>Turning coupon screenshots into structured information, with review and correction built into the extraction workflow.</p></a>
+        <a href="/work/designqa"><h3>Design QA</h3><p>Checking design-to-code differences without an LLM, to help catch interface drift before release.</p></a>
+      </div>
+    </section>
+    <section class="section approach" aria-labelledby="approach">
+      <h2 id="approach">How I approach the work</h2>
+      <p>I look for the problem beneath the screen: an unclear product model, competing priorities, or missing context. Then I work through the structure and interactions with engineers, making deliberate tradeoffs about what to simplify and what users need to control.</p>
+    </section>
+    <section class="section" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <dl class="experience"><div><dt>Generalmind</dt><dd>AI-assisted enterprise workflows and operational systems.</dd></div><div><dt>Freight Tiger</dt><dd>Transportation management, exception handling, and design systems.</dd></div><div><dt>Previously</dt><dd>Konic Technologies and Versatile Mobitech.</dd></div></dl>
+    </section>
+    <section class="closing-section" aria-labelledby="contact">
+      <h2 id="contact">Let’s build something useful.</h2>
+      <p>If your team needs a designer who can work through complex workflows and turn them into clear product experiences, let’s talk.</p>
+      <p class="contact-email-row"><a class="email" href="mailto:mymailchetan25@gmail.com">mymailchetan25@gmail.com</a><img class="contact-mailbox" src="/assets/home/mailbox.png" alt="" loading="lazy" /></p>
+      <a class="detail-link" href="/">Explore the detailed portfolio</a>
+    </section>
+  </main>
+  <Footer minimal />
+</BaseLayout>
+
+<style>
+  a { text-underline-offset: 5px; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+  .edition { display: flex; align-items: center; gap: 1rem; white-space: nowrap; }
+  .edition > span { border-bottom: 1px solid currentColor; }
+  .intro { margin-bottom: 3rem; }
+  .intro-statements { display: grid; gap: .5rem; margin: 2rem 0; font-size: 1.15rem; line-height: 1.85; letter-spacing: .005em; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .9rem; font-style: italic; }
+  h2 { font: italic 400 .85rem/1.5 var(--font-body); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 1rem; }
+  .project { margin: 0 0 2.5rem; }
+  .intro, .project, .section { padding-bottom: 2.5rem; border-bottom: 1px solid color-mix(in srgb, var(--color-text-primary) 15%, transparent); }
+  .project-visual { display: block; overflow: hidden; border-radius: 8px; text-decoration: none; }
+  .project-card-art { display: block; }
+  .project-card-art img { display: block; width: 100%; height: auto; }
+  .project-summary { padding-top: 1rem; }
+  .minimal-page a.project-heading { display: flex; flex-direction: column; gap: .25rem; text-decoration: none; }
+  .project-heading:hover .project-name { text-decoration: underline; }
+  .project-name { font-size: 1.15rem; line-height: 1.4; font-style: italic; }
+  .project-card-description, .project-points { font-size: 1rem; line-height: 1.6; }
+  .project-card-description { color: var(--color-text-secondary); }
+  .project-points { display: grid; gap: .5rem; margin: 1rem 0; padding: 0; list-style: none; }
+  .project-points li { position: relative; margin: 0; padding-left: 1rem; }
+  .project-points li::before { content: ""; position: absolute; left: 0; top: .8em; width: .3rem; height: .3rem; border-radius: 50%; background: currentColor; opacity: .65; transform: translateY(-50%); }
+  .project-points strong { font-weight: 600; }
+  .detail-link { font-size: .9rem; font-style: italic; text-decoration: underline; }
+  .section { margin-top: 3rem; }
+  .builds a { display: block; padding: 1rem 0; border-bottom: 1px solid var(--color-border); text-decoration: none; }
+  .builds a:hover h3 { text-decoration: underline; }
+  .builds a:last-child { border-bottom: 0; padding-bottom: 0; }
+  .builds h3 { font: italic 400 1.1rem/1.5 var(--font-body); margin: 0 0 .5rem; }
+  .builds p { margin-bottom: 0; }
+  .experience { margin: 0; }
+  .experience > div { margin-top: 1rem; }
+  dt { font-size: 1.1rem; font-style: italic; }
+  dd { font-size: 1.05rem; line-height: 1.85; color: var(--color-text-secondary); margin: 0; }
+  .email { overflow-wrap: anywhere; min-width: 0; }
+  @media (max-width: 380px) {
+    .contact-email-row { flex-wrap: wrap; }
+  }
+</style>
