@@ -24,6 +24,10 @@ export const tldrProjects = [
       { label: "Delivery", text: "I deployed TigerSight to enterprise clients." },
     ],
     href: "/work/tigersight",
+    image: CASE_STUDY_PASSWORD_LOCK_ENABLED
+      ? undefined
+      : "/assets/ft-tms-redesign/New%20images/Replace%20the%20landing%20trip%20list%20with%20an%20awareness%20layer.png",
+    alt: "TigerSight Exceptions view with delay categories, branch breakdowns, and a journey map",
   },
   {
     name: "Freight Tiger TMS",
