@@ -16,6 +16,16 @@ export const resumeHref =
 
 export const tldrProjects = [
   {
+    name: "TigerSight",
+    title: "I built and shipped an AI-powered logistics control tower.",
+    points: [
+      { label: "Challenge", text: "Operators pieced together tracking, alerts, and journey status across screens." },
+      { label: "Build", text: "I used AI-assisted development to turn four operational workflows into working software." },
+      { label: "Delivery", text: "I deployed TigerSight to enterprise clients." },
+    ],
+    href: "/work/tigersight",
+  },
+  {
     name: "Freight Tiger TMS",
     title: "Helping logistics teams decide what needs attention.",
     points: [
@@ -85,7 +95,7 @@ const detailedProjects = deepProjects.flatMap((project) =>
 
 export const tldrMachineText = [
   "# Chetan Kummari — TL;DR",
-  "> Senior product designer with six years of experience.",
+  "> Senior Product Designer & Design Engineer with six years of experience.",
   "",
   "Human page: /",
   "Detailed portfolio: /detailed",
@@ -124,7 +134,7 @@ export const tldrMachineText = [
 
 export const detailedMachineText = [
   "# Chetan Kummari",
-  "> Senior Product Designer at Generalmind focused on AI-native enterprise workflows, complex B2B systems, design systems, and AI-assisted product building.",
+  "> Senior Product Designer & Design Engineer focused on AI-native enterprise workflows, complex B2B systems, and design systems. Currently at Generalmind.",
   "",
   "Human page: /detailed",
   "TL;DR: /",

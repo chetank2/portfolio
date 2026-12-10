@@ -79,13 +79,13 @@ export const supportingProjects: Project[] = [
     title: "TigerSight",
     tagline: "AI-powered logistics control tower for real-time operations",
     description:
-      "Designed an AI-powered control tower that turns fragmented transport signals into live operational awareness, exception triage, network intelligence, and AI-assisted decision support.",
-    tags: ["Control Tower", "AI", "Operations Design"],
+      "Designed and built Freight Tiger’s AI-powered logistics control tower from scratch using AI-assisted development, then deployed it to enterprise clients.",
+    tags: ["Design Engineering", "Control Tower", "AI", "Freight Tiger"],
     type: "supporting",
     protected: true,
     caseStudyUrl: "/work/tigersight",
     machineSummary:
-      "Aggregated fragmented transport signals into a single awareness layer with exception triage queues, network intelligence, and AI-assisted decision support. Decoupled awareness from execution so the operations team could prioritize action over monitoring.",
+      "Designed and built a client-deployed control tower that connects fleet monitoring, exception triage, network analysis, and execution summaries to Freight Tiger’s TMS.",
   },
   {
     slug: "freight-invoicing",
@@ -280,7 +280,7 @@ export const experience: Experience[] = [
       "Revamped FTL tracking end-to-end, from Add Journey to live tracking, making the flow simpler and faster to use.",
       "Handled platform scale of roughly 1.6 lakh shipments per month, with around 1.5 lakh tracked monthly.",
       "Improved tracking quality from 84% to about 96–97%.",
-      "Designed TigerSight as the operational awareness and control-tower layer for live monitoring, exception handling, and network intelligence.",
+      "Designed and built TigerSight using AI-assisted development and deployed the logistics control tower to enterprise clients.",
       "Designed Freight Invoicing flows to make logistics billing, reconciliation, and operational handoff clearer and more usable.",
       "Designed full PTL flows including order creation, tracking, ePOD, invoicing, reconciliation, dispute management, and courier recommendation.",
       "Built the Planning module for dispatch and capacity planning.",

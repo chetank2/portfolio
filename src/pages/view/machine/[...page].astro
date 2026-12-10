@@ -1,0 +1,45 @@
+---
+import MachinePageShell from "../../../components/astro/MachinePageShell.astro";
+import ViewModeToggle from "../../../components/astro/ViewModeToggle.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { detailedMachineText, tldrMachineText, workMachineText } from "../../../data/machinePages";
+import {
+  loadMachineCaseStudies,
+  loadMachineCaseStudyContent,
+  serializeMachineCaseStudy,
+} from "../../../lib/machine/index.js";
+
+export async function getStaticPaths() {
+  const caseStudies = await loadMachineCaseStudies();
+  const caseStudyPages = await Promise.all(caseStudies.map(async (study) => ({
+    params: { page: `work/${study.slug}` },
+    props: {
+      title: study.title,
+      humanHref: `/work/${study.slug}`,
+      text: serializeMachineCaseStudy(study, await loadMachineCaseStudyContent(study)),
+    },
+  })));
+
+  return [
+    { params: { page: "tldr" }, props: { title: "TL;DR", humanHref: "/", text: tldrMachineText } },
+    { params: { page: "detailed" }, props: { title: "Detailed", humanHref: "/detailed", text: detailedMachineText } },
+    { params: { page: "archive" }, props: { title: "Work", humanHref: "/work", text: workMachineText } },
+    ...caseStudyPages,
+  ];
+}
+
+const { title, humanHref, text } = Astro.props;
+const machineHref = `/machine/${Astro.params.page}`;
+---
+
+<BaseLayout title={`${title} — Machine view`} machineMode>
+  <main id="main">
+    <MachinePageShell
+      title={title}
+      text={text}
+      pageHref={humanHref}
+      extraLinks={[{ label: "plain text", href: machineHref }]}
+    />
+  </main>
+  <ViewModeToggle humanHref={humanHref} machineHref={machineHref} mode="machine" />
+</BaseLayout>

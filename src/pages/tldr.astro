@@ -23,7 +23,7 @@ const projects = tldrProjects;
     <header class="intro">
       <h1 class="intro-line">Hey, I’m Chetan.</h1>
       <div class="intro-statements">
-        <span>Senior product designer with six years of experience.</span>
+        <span>Senior Product Designer &amp; Design Engineer with six years of experience.</span>
         <span>Most of my work is in complex enterprise software, operational tools, and design systems.</span>
         <span>Currently at Generalmind, designing AI-assisted enterprise workflows.</span>
         <span>Previously at Freight Tiger, designing logistics products.</span>
@@ -39,9 +39,11 @@ const projects = tldrProjects;
       <h2 id="selected-work">Selected work</h2>
       {projects.map((project) => (
         <article class="project">
-          <a class="project-visual" href={project.href} aria-label={`View the ${project.name} case study`}>
-            <span class="project-card-art"><img src={project.image} alt={project.alt} loading="lazy" /></span>
-          </a>
+          {project.image && (
+            <a class="project-visual" href={project.href} aria-label={`View the ${project.name} case study`}>
+              <span class="project-card-art"><img src={project.image} alt={project.alt} loading="lazy" /></span>
+            </a>
+          )}
           <div class="project-summary">
             <a class="project-heading" href={project.href}>
               <span class="project-name">{project.name}.</span>

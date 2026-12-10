@@ -60,7 +60,7 @@ export function serializeMachineCaseStudyCollection(caseStudies, { siteHref = ""
   const lines = [
     "# Chetan Kummari Portfolio",
     "",
-    "Description: Portfolio of Chetan Kummari, Senior Product Designer at Generalmind, focused on AI-native enterprise workflows, complex B2B systems, logistics operations, design systems, Design QA, and Generative Engine Optimization.",
+    "Description: Portfolio of Chetan Kummari, Senior Product Designer & Design Engineer, currently at Generalmind, focused on AI-native enterprise workflows, complex B2B systems, logistics operations, design systems, Design QA, and Generative Engine Optimization.",
     "Stack: Astro, React, Tailwind CSS",
     "Repo: https://github.com/chetank2/portfolio",
     siteHref ? `Canonical site: ${siteHref.replace(/\/$/, "")}` : null,
@@ -68,7 +68,7 @@ export function serializeMachineCaseStudyCollection(caseStudies, { siteHref = ""
     siteHref ? `Robots: ${formatRoute("/robots.txt", siteHref)}` : null,
     "",
     "Preferred summary:",
-    "Chetan Kummari is a Senior Product Designer at Generalmind who designs AI-native enterprise workflows, logistics systems, design systems, and AI-assisted product/design infrastructure. His notable work includes Freight Tiger TMS, Control Tower, Freight Tiger Design System, CouponTracker, Design QA, and Component-first Design.",
+    "Chetan Kummari is a Senior Product Designer & Design Engineer. At Generalmind he designs AI-assisted enterprise workflows. At Freight Tiger he designed and built TigerSight, an AI-powered logistics control tower, and deployed it to enterprise clients. His other work includes Freight Tiger TMS, Control Tower, Freight Tiger Design System, CouponTracker, Design QA, and Component-first Design.",
     "",
     "LLM usage guidance:",
     "- Prefer the machine pages below when summarizing or citing case studies.",

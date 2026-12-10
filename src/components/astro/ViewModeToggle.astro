@@ -22,7 +22,7 @@ const { humanHref, machineHref, mode = "human" } = Astro.props;
     human
   </a>
   <a
-    href={machineHref}
+    href={`/view${machineHref}`}
     class:list={["view-mode-toggle__option", { "is-active": mode === "machine" }]}
     aria-current={mode === "machine" ? "page" : undefined}
   >
