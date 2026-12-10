@@ -39,11 +39,9 @@ const projects = tldrProjects;
       <h2 id="selected-work">Selected work</h2>
       {projects.map((project) => (
         <article class="project">
-          {project.image && (
-            <a class="project-visual" href={project.href} aria-label={`View the ${project.name} case study`}>
-              <span class="project-card-art"><img src={project.image} alt={project.alt} loading="lazy" /></span>
-            </a>
-          )}
+          <a class="project-visual" href={project.href} aria-label={`View the ${project.name} case study`}>
+            <span class="project-card-art"><img src={project.image} alt={project.alt} loading="lazy" /></span>
+          </a>
           <div class="project-summary">
             <a class="project-heading" href={project.href}>
               <span class="project-name">{project.name}.</span>
