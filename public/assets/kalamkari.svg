@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="480" viewBox="0 0 480 480" fill="none" stroke="#fffaf0" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .fine { stroke-width: .9; stroke-opacity: .66 }
+    .beads { stroke-width: 2.1; stroke-dasharray: .1 4.5 }
+    .ink { fill: #fffaf0; stroke: none }
+  </style>
+  <defs>
+    <g id="leaf">
+      <path d="M0 0C4-11 2-29 22-40Q39-48 43-59C47-21 35 0 0 0Z"/>
+      <path d="M0 0Q20-16 34-38M8-8Q9-24 18-32M9-8Q25-9 31-18M19-20Q21-34 28-39M19-20Q32-23 36-31" class="fine"/>
+      <path d="M5-12Q9-34 27-40M14-4Q38-9 40-39" class="beads"/>
+    </g>
+    <g id="bud">
+      <path d="M0 0C-16-5-14-21-17-26Q-10-24-7-20Q-7-32 0-42Q7-32 7-20Q10-24 17-26C14-21 16-5 0 0Z"/>
+      <path class="fine" d="M-13-22Q-3-16 0-5Q3-16 13-22M-7-20L0-10L7-20M0-15V-32"/>
+      <path d="M-10-6Q0-1 10-6M0 0Q-4 5-12 1Q-6 9 0 5Q6 9 12 1Q4 5 0 0"/>
+    </g>
+    <g id="petal">
+      <path d="M-5-19C-5-28-16-38-9-49Q-3-56 0-65Q3-56 9-49C16-38 5-28 5-19"/>
+      <path class="fine" d="M-2-23C-2-32-14-41-5-48L0-55L5-48C14-41 2-32 2-23M0-25Q-11-39 0-47Q11-39 0-25Z"/>
+      <path class="beads" d="M0-32V-42"/>
+    </g>
+    <g id="quarter">
+      <use xlink:href="#petal"/>
+      <use xlink:href="#petal" transform="rotate(30)"/>
+      <use xlink:href="#petal" transform="rotate(60)"/>
+      <path class="fine" d="M12-45Q12-61 18-69Q20-57 12-45M34-34Q38-45 50-50Q45-38 34-34M45-12Q61-12 69-18Q57-20 45-12"/>
+    </g>
+    <g id="flower">
+      <use xlink:href="#quarter"/>
+      <use xlink:href="#quarter" transform="rotate(90)"/>
+      <use xlink:href="#quarter" transform="rotate(180)"/>
+      <use xlink:href="#quarter" transform="rotate(270)"/>
+      <circle r="20"/><circle r="15.5" stroke-dasharray=".1 6" stroke-width="5"/>
+      <circle r="11"/><path d="M-6 4C-18-8 7-16 7-2C7 8-6 8-4 0Q-3-4 1-2"/>
+      <circle r="3" class="ink"/>
+    </g>
+    <g id="lotus-half">
+      <path d="M0 0C37 9 59-16 84-19C69-28 49-31 27-21M51-27Q68-43 69-62Q52-59 40-46M15-11Q48-35 39-75Q25-69 18-55M0-5Q44-54 0-93"/>
+      <path class="fine" d="M4-2Q27-22 69-20Q48-8 23-5M23-2Q52-12 56-17M36-25Q55-34 64-55Q47-48 40-37M29-31Q39-54 35-67L21-52M0-18Q29-54 0-82M0-30Q16-56 0-67"/>
+      <path class="beads" d="M0-11Q33-53 0-87M43-36L57-48M16-4Q42-17 63-19"/>
+      <path d="M0 0Q16 5 35 2Q18 17 0 6M0 6Q13 16 23 13Q8 25 0 14"/>
+    </g>
+    <g id="lotus">
+      <use xlink:href="#lotus-half"/><use xlink:href="#lotus-half" transform="scale(-1 1)"/>
+      <path class="beads" d="M0-41V-59"/>
+    </g>
+    <g id="plume">
+      <path d="M0 0C-7-50-54-87-11-112L0-123L11-112C54-87 7-50 0 0Z"/>
+      <path d="M0-27C-1-45-41-87-8-107L0-115L8-107C41-87 1-45 0-27Z" class="fine"/>
+      <path d="M0-35C-2-55-37-85 0-108C37-85 2-55 0-35Z" class="beads"/>
+      <path d="M0-54C-32-92 0-106 11-85Q20-73 0-54Z"/>
+      <path class="fine" d="M0-59C-23-87 2-99 8-82Q14-73 0-59Z"/>
+      <path class="ink" d="M0-66Q-12-77 0-84Q12-77 0-66Z"/>
+    </g>
+    <g id="bird">
+      <!-- Crest, beak and the long curve of the breast -->
+      <path d="M143 90Q157 74 151 58M148 94Q168 83 170 69M135 89Q144 71 135 58"/>
+      <g class="ink"><ellipse cx="134" cy="56" rx="3.6" ry="6"/><ellipse cx="151" cy="56" rx="4" ry="6"/><circle cx="171" cy="67" r="4.5"/></g>
+      <path d="M107 110Q91 109 86 129Q100 119 115 120M88 126Q100 113 110 115"/>
+      <path stroke-width="2.1" d="M107 110C113 80 159 78 160 113C161 140 122 146 137 174C175 142 226 160 267 211C211 212 199 272 131 248C71 226 84 168 114 146Q144 125 115 120Z"/>
+      <path d="M106 110Q122 93 146 100Q136 124 113 116M116 110Q127 98 139 105Q128 118 116 110Z"/>
+      <circle cx="127" cy="107" r="3.8" class="ink"/>
+      <path class="fine" d="M113 102Q134 81 152 103Q158 113 145 122Q136 128 133 139M141 115Q150 115 150 106M95 197C91 155 142 151 130 124M100 200C98 164 132 154 132 147"/>
+      <path d="M106 162Q110 176 137 174M102 168Q110 187 135 181M99 177Q109 194 131 189"/>
+      <path class="beads" d="M103 175Q115 187 132 185M110 157Q118 169 135 169M142 119Q167 102 135 92"/>
+      <path d="M137 174C95 226 151 258 201 226Q223 210 253 207C214 170 173 152 137 174Z"/>
+      <path class="beads" d="M140 178C103 225 152 251 197 223Q222 206 243 205C207 172 172 158 140 178Z"/>
+      <path d="M231 203C196 201 189 231 156 227C116 223 132 173 166 173C190 173 212 186 231 203Z"/>
+      <use xlink:href="#flower" transform="translate(160 201) scale(.34)"/>
+      <path class="fine" d="M167 177Q195 178 220 199Q196 203 175 222M179 181Q196 187 205 198L184 209M185 191L196 197L187 201M99 196Q114 211 124 195M100 204Q112 216 122 204M104 216Q115 222 123 214M114 226Q119 228 126 223M131 240Q167 259 208 229"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 0Q12-38 2-75"/>
+      <use xlink:href="#leaf" transform="translate(5 -22) rotate(19) scale(.65)"/>
+      <use xlink:href="#leaf" transform="translate(6 -44) scale(-.62 .62)"/>
+      <use xlink:href="#bud" transform="translate(2 -75) rotate(-12) scale(.8)"/>
+    </g>
+    <g id="glint" class="ink">
+      <path d="M-7 0Q-1-1 0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0"/>
+      <circle r="3.5" opacity=".32"/><circle r="6" opacity=".12"/>
+      <circle cx="6" cy="-9" r="1"/><circle cx="-11" cy="6" r=".9"/>
+    </g>
+    <g id="dust" stroke-width="1.6" stroke-dasharray=".1 3 0.1 9 .1 2 .1 4 .1 2 .1 11">
+      <path d="M-26 6Q-9-4 16-3M-13 4L25-4"/>
+      <path stroke-width=".9" d="M-23 2L17 5M-16-7L10-2M-8 9L29-8M-11 3L23 4M-28 10L-14 6"/>
+      <path stroke-width="2.8" d="M-2-1h1M10-6h1"/>
+    </g>
+  </defs>
+  <use xlink:href="#bird"/>
+  <use xlink:href="#plume" transform="translate(206 158) rotate(12) scale(.92 1.08)"/>
+  <use xlink:href="#plume" transform="translate(230 172) rotate(32) scale(.93 1.04)"/>
+  <use xlink:href="#plume" transform="translate(252 190) rotate(55) scale(.82 .88)"/>
+  <use xlink:href="#plume" transform="translate(272 208) rotate(79) scale(.65 .82)"/>
+  <use xlink:href="#flower" transform="translate(402 101) rotate(8) scale(.95)"/>
+  <use xlink:href="#lotus" transform="translate(318 397) rotate(-14)"/>
+  <!-- Branches continue into the neighbouring repeats. -->
+  <path d="M0 236C74 209 51 96 89 50Q108 28 132 30Q179 35 191 0M191 480C210 420 299 483 318 397M480 236C389 269 336 202 266 244S182 307 106 282S34 311 0 321M480 321C395 350 458 448 387 480M387 0C350 17 304 15 306 42Q308 66 327 55Q338 47 326 41Q318 38 319 47"/>
+  <path class="fine" d="M0 242C83 208 50 96 94 51Q110 34 134 35Q182 40 196 0M196 480C219 425 306 486 323 398M480 242C395 275 332 210 269 248S183 313 104 287S36 317 0 326M480 326C402 352 461 456 396 480M396 0C353 24 310 20 311 42Q312 54 323 52"/>
+  <use xlink:href="#sprig" transform="translate(23 221) rotate(-6) scale(.61)"/>
+  <use xlink:href="#leaf" transform="translate(69 94) scale(-1.04 1.04)"/>
+  <use xlink:href="#leaf" transform="translate(77 77) rotate(22) scale(.63)"/>
+  <use xlink:href="#leaf" transform="translate(57 181) rotate(-13) scale(.85)"/>
+  <use xlink:href="#leaf" transform="translate(156 33) rotate(80) scale(.68)"/>
+  <use xlink:href="#leaf" transform="translate(42 286) rotate(-62) scale(.72)"/>
+  <use xlink:href="#bud" transform="translate(79 268) rotate(-18) scale(.9)"/>
+  <use xlink:href="#leaf" transform="translate(158 295) rotate(-66) scale(.6)"/>
+  <use xlink:href="#flower" transform="translate(57 372) scale(.7)"/>
+  <use xlink:href="#leaf" transform="translate(256 247) rotate(-10) scale(.41)"/>
+  <use xlink:href="#leaf" transform="translate(357 235) rotate(-17) scale(.66)"/>
+  <use xlink:href="#bud" transform="translate(395 225) rotate(10) scale(1.23)"/>
+  <use xlink:href="#leaf" transform="translate(414 245) rotate(5) scale(1.19)"/>
+  <use xlink:href="#leaf" transform="translate(428 392) rotate(-66) scale(.82)"/>
+  <use xlink:href="#sprig" transform="translate(452 341) rotate(-38) scale(.81)"/>
+  <use xlink:href="#leaf" transform="translate(320 425) rotate(37) scale(.8)"/>
+  <use xlink:href="#leaf" transform="translate(421 438) rotate(-138) scale(.87)"/>
+  <use xlink:href="#flower" transform="translate(302 272) scale(.4)"/>
+  <use xlink:href="#leaf" transform="translate(255 257) rotate(155) scale(.83)"/>
+  <use xlink:href="#leaf" transform="translate(230 451) rotate(-22) scale(.76)"/>
+  <use xlink:href="#bud" transform="translate(195 452) rotate(11) scale(.96)"/>
+  <!-- Curled mango motif -->
+  <path stroke-width="2" d="M108 320C164 261 251 327 204 400C178 439 111 425 112 377C113 351 150 338 151 365C151 377 131 381 134 366C121 381 159 393 160 360Q159 318 108 320Z"/>
+  <path d="M120 316C177 270 243 339 198 398C168 433 109 409 119 371Q127 348 144 360M118 317Q156 311 165 346Q174 383 144 386Q126 386 128 371"/>
+  <path class="beads" d="M134 312C184 283 232 341 195 394Q166 427 130 396Q122 386 124 371"/>
+  <path d="M149 312C191 301 217 348 192 388Q165 416 134 392Q195 388 149 312Z"/>
+  <use xlink:href="#flower" transform="translate(186 359) scale(.225)"/>
+  <path class="fine" d="M160 315Q180 318 188 335Q177 330 173 339Z M151 394Q171 385 175 375Q180 383 190 376Q178 400 151 394Z"/>
+  <use xlink:href="#sprig" transform="translate(184 451) rotate(-104) scale(.79)"/>
+  <use xlink:href="#leaf" transform="translate(73 429) rotate(-154) scale(.91)"/>
+  <g class="fine">
+    <path d="M206 158Q197 151 198 137M230 172Q228 166 231 155M252 190Q245 186 246 175M188 159Q161 135 182 113Q192 101 195 114Q196 125 187 121"/>
+    <path d="M66 105Q41 85 23 104Q12 118 28 121Q38 120 32 112M39 250Q52 242 49 233Q45 222 37 228Q33 234 39 235M103 281Q94 267 104 259Q112 253 117 259Q118 266 111 264"/>
+    <path d="M181 42Q199 59 190 83Q179 96 170 85Q166 77 175 76Q181 76 178 82M233 461Q269 448 291 465Q308 478 340 450Q350 438 338 432Q326 431 332 439M390 244Q396 239 395 230M320 425L313 424M429 392L435 396M79 271L80 275M198 458L196 452M182 450Q191 451 195 460"/>
+    <path d="M219 376C225 343 233 320 247 331Q258 343 245 345Q236 343 243 337M316 239Q340 234 353 264Q361 283 382 283Q400 280 391 267Q384 262 381 270M9 348Q12 323 45 312Q64 303 60 294Q55 288 50 298"/>
+    <path d="M266 211Q303 215 320 231M139 63Q140 69 149 73M283 281L276 289M410 247Q438 253 454 266Q469 275 465 282Q459 289 451 282Q448 275 455 277"/>
+  </g>
+  <path class="beads" opacity=".62" d="M46 47Q54 36 54 16M174 150Q155 126 178 108M331 82Q347 17 421 26M218 307Q222 332 237 310M269 409Q283 427 298 417M322 245Q336 247 352 278M94 439Q106 418 95 403M159 429Q173 434 184 442M443 430Q451 399 473 381"/>
+  <use xlink:href="#glint" x="75" y="118"/>
+  <use xlink:href="#glint" x="268" y="51"/>
+  <use xlink:href="#glint" transform="translate(204 188) scale(.55)"/>
+  <use xlink:href="#glint" x="445" y="168"/>
+  <use xlink:href="#glint" x="126" y="268"/>
+  <use xlink:href="#glint" x="348" y="298"/>
+  <use xlink:href="#glint" x="85" y="428"/>
+  <use xlink:href="#glint" x="227" y="390"/>
+  <use xlink:href="#glint" x="457" y="422"/>
+  <g opacity=".87">
+    <use xlink:href="#dust" transform="translate(148 95) rotate(36)"/>
+    <use xlink:href="#dust" transform="translate(111 237) rotate(40)"/>
+    <use xlink:href="#dust" transform="translate(215 120) rotate(-68)"/>
+    <use xlink:href="#dust" transform="translate(250 200) rotate(35)"/>
+    <use xlink:href="#dust" transform="translate(30 206) rotate(-44)"/>
+    <use xlink:href="#dust" transform="translate(425 151) rotate(-38)"/>
+    <use xlink:href="#dust" transform="translate(380 40) rotate(163)"/>
+    <use xlink:href="#dust" transform="translate(308 235)"/>
+    <use xlink:href="#dust" transform="translate(144 308) rotate(-23)"/>
+    <use xlink:href="#dust" transform="translate(54 370) rotate(48)"/>
+    <use xlink:href="#dust" transform="translate(185 412) rotate(-34)"/>
+    <use xlink:href="#dust" transform="translate(300 321) rotate(80)"/>
+    <use xlink:href="#dust" transform="translate(342 391) rotate(-25)"/>
+    <use xlink:href="#dust" transform="translate(437 382) rotate(-61)"/>
+  </g>
+</svg>
