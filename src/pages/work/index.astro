@@ -22,29 +22,29 @@ const archivedCaseStudies = supportingProjects.filter((project) => project.slug 
         <a href="/" class="back-link mb-10">Back</a>
 
         <!-- Case Studies section -->
-        <h2 class="min-subsection-title mb-2">Case Studies</h2>
+        <h2 class="min-section-title mb-2">Case Studies</h2>
         {archivedCaseStudies.map((project) => (
           <a href={project.caseStudyUrl || "#"} class="project-link">
-            {project.title} — {project.tagline}{CASE_STUDY_PASSWORD_LOCK_ENABLED && project.protected ? " ↗" : ""}
+            <span class="project-name">{project.title}</span> — {project.tagline}{CASE_STUDY_PASSWORD_LOCK_ENABLED && project.protected ? " ↗" : ""}
           </a>
         ))}
 
         <!-- App Designs section -->
         <div style="margin-top: 3rem;">
-          <h2 class="min-subsection-title mb-2">App Designs</h2>
+          <h2 class="min-section-title mb-2">App Designs</h2>
           {appProjects.map((project) => (
             <a href={project.caseStudyUrl || "#"} class="project-link">
-              {project.title} — {project.tagline}
+              <span class="project-name">{project.title}</span> — {project.tagline}
             </a>
           ))}
         </div>
 
         <!-- Web Designs section -->
         <div style="margin-top: 3rem;">
-          <h2 class="min-subsection-title mb-2">Web Projects</h2>
+          <h2 class="min-section-title mb-2">Web Projects</h2>
           {websiteProjects.map((project) => (
             <a href={project.liveUrl || "#"} class="project-link" target="_blank" rel="noopener noreferrer">
-              {project.title} — {project.tagline}
+              <span class="project-name">{project.title}</span> — {project.tagline}
             </a>
           ))}
         </div>

@@ -67,40 +67,33 @@ typography:
     use: "Inline technical terms, code, and machine-readable labels."
 typeScale:
   title:
-    size: "1.65rem"
-    lineHeight: 1.3
+    size: "1.875–2.375rem"
+    lineHeight: 1.2
     weight: 400
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.025em"
   sectionTitle:
-    size: "1.35rem"
+    size: "1.375–1.625rem"
     lineHeight: 1.35
     weight: 400
   subsectionTitle:
-    size: "1.1rem"
-    lineHeight: 1.5
-    weight: 500
-    style: italic
+    size: "1.25–1.375rem"
+    lineHeight: 1.3
+    weight: 600
   body:
-    size: "1.15rem"
-    lineHeight: 1.85
+    size: "1.125–1.1875rem"
+    lineHeight: 1.6
+    weight: 400
+  supporting:
+    size: "1.0625rem"
   meta:
-    size: "0.9rem"
-    lineHeight: 1.5
-    letterSpacing: "0.01em"
+    size: "0.9375rem"
+    weight: 500
   small:
-    size: "0.8rem"
-    lineHeight: 1.5
-    letterSpacing: "0.02em"
-  caseStudySection:
-    size: "1.75rem"
-    md: "2rem"
-    xl2: "2.25rem"
-    weight: 700
-  caseStudySubsection:
-    size: "1.125rem"
-    md: "1.25rem"
-    xl2: "1.375rem"
-    weight: 700
+    size: "0.875rem"
+    weight: 500
+  sectionLabel:
+    size: "0.875rem"
+    weight: 600
 radii:
   base: "0.625rem"
   sm: "0.375rem"
@@ -159,7 +152,7 @@ components:
     backdropFilter: "blur(16px)"
     padding: "0.85rem max(1.5rem, 50vw - 300px)"
   projectLink:
-    typography: "body, 1.1rem, 1.7 line-height"
+    typography: "body, 1.125–1.1875rem, 1.6 line-height"
     padding: "0.6rem 0"
     border: "1px solid color-mix(in srgb, textPrimary 8%, transparent)"
   tldrProjectSummary:
@@ -212,7 +205,7 @@ Never embed the machine summary as a hidden panel in a human page. The fixed hum
 
 ## Project summaries
 
-TL;DR project summaries keep artwork separate from the copy. The image has rounded corners but no enclosing card border. Beneath it, use an italic title, one supporting sentence, and three labeled points that communicate the challenge, approach, and most important change or evidence. End with a restrained underlined case-study link and separate projects with a hairline rule.
+TL;DR project summaries keep artwork separate from the copy. The image has rounded corners but no enclosing card border. Beneath it, use a semibold title, one supporting sentence, and three labeled points that communicate the challenge, approach, and most important change or evidence. End with a restrained underlined case-study link and separate projects with a hairline rule.
 
 Avoid paragraph-length project explanations on TL;DR. The points should be independently understandable and should not claim outcomes that the case study does not support.
 
