@@ -5,7 +5,7 @@
     display: none;
   }
 
-  @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     /* Place the illustration above the body background, below all content. */
     :global(body:has(> .kalamkari)) {
       isolation: isolate;
@@ -14,6 +14,7 @@
     .kalamkari {
       --radius: 230px;
       --strength: .32;
+      --column-mask: #0005;
       --left: calc(var(--x) - var(--radius));
       --top: calc(var(--y) - var(--radius));
       --column-center: calc(50vw - var(--left));
@@ -30,7 +31,8 @@
       mask-image:
         radial-gradient(closest-side, #000, #0009 26%, #0003 56%, transparent),
         linear-gradient(to right, #000 calc(var(--column-center) - 390px),
-          #0005 calc(var(--column-center) - 300px), #0005 calc(var(--column-center) + 300px),
+          var(--column-mask) calc(var(--column-center) - 300px),
+          var(--column-mask) calc(var(--column-center) + 300px),
           #000 calc(var(--column-center) + 390px)),
         linear-gradient(transparent calc(4rem - var(--top)), black calc(8rem - var(--top)));
       mask-composite: intersect;
@@ -49,23 +51,61 @@
       opacity: var(--strength);
       transition-duration: 140ms;
     }
+
+    .kalamkari.touch {
+      --radius: clamp(135px, 40vw, 185px);
+      --column-mask: #0008;
+    }
+
+    .kalamkari.touch.visible {
+      transition-duration: 70ms;
+    }
   }
 </style>
 
 <script>
   const pattern = document.querySelector<HTMLElement>(".kalamkari");
   if (pattern) {
-    const hide = () => pattern.classList.remove("visible");
+    let touching = false;
+
+    const show = (x: number, y: number) => {
+      pattern.style.setProperty("--x", Math.round(x) + "px");
+      pattern.style.setProperty("--y", Math.round(y) + "px");
+      pattern.classList.add("visible");
+    };
+
+    const hide = () => {
+      touching = false;
+      pattern.classList.remove("visible");
+    };
 
     window.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch") return hide();
+      if (touching || event.pointerType === "touch") return;
+      pattern.classList.remove("touch");
+      show(event.clientX, event.clientY);
+    }, { passive: true });
 
-      pattern.style.setProperty("--x", Math.round(event.clientX) + "px");
-      pattern.style.setProperty("--y", Math.round(event.clientY) + "px");
-      pattern.classList.add("visible");
+    document.documentElement.addEventListener("pointerleave", () => {
+      if (!touching) hide();
     });
 
-    document.documentElement.addEventListener("pointerleave", hide);
+    // Passive touch events keep reporting finger movement during native scrolling.
+    window.addEventListener("touchstart", (event) => {
+      const touch = event.touches.item(0);
+      if (event.touches.length !== 1 || !touch) return hide();
+
+      touching = true;
+      pattern.classList.add("touch");
+      show(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+    window.addEventListener("touchmove", (event) => {
+      const touch = event.touches.item(0);
+      if (touching && touch) show(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+    window.addEventListener("touchend", hide, { passive: true });
+    window.addEventListener("touchcancel", hide, { passive: true });
     window.addEventListener("blur", hide);
   }
 </script>
