@@ -1,0 +1,163 @@
+---
+const apk = "https://github.com/chetank2/coupontracker/releases/download/v1.1.30/CouponTracker-1.1.30-10130-Indus-16KB-universal.apk";
+---
+<nav class="ct-links min-meta" aria-label="CouponTracker resources">
+  <a href="https://github.com/chetank2/coupontracker">GitHub repo</a>
+  <a href="https://chetank2.github.io/coupontracker/">Website</a>
+  <a href="https://github.com/chetank2/coupontracker/releases/tag/v1.1.30">GitHub Release</a>
+  <a href={apk}>Download APK · 1.1.30</a>
+</nav>
+<figure class="ct-stage">
+  <div class="ct-device ct-light">
+    <img src="/assets/coupontracker/vault-light.png" alt="CouponTracker in light mode with two active offers" width="1080" height="2400" />
+  </div>
+  <div class="ct-device ct-dark">
+    <img src="/assets/coupontracker/vault-still.png" data-motion="/assets/coupontracker/vault.gif" alt="Dark mode walkthrough from Vault to a coffee coupon and its expiry reminder options" width="468" height="1040" />
+  </div>
+</figure>
+
+<style is:global>
+  .ct-history summary { cursor: pointer; padding-block: .75rem; text-decoration: underline; text-underline-offset: .2em; }
+  .ct-history li + li { margin-top: .75rem; }
+  .ct-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.3rem;
+    margin-block: 1.25rem 1.75rem;
+  }
+  .ct-links a {
+    color: var(--color-text-primary);
+    text-decoration: underline;
+    text-underline-offset: .24em;
+  }
+  .ct-links a:hover { color: var(--color-text-secondary); }
+  .ct-stage, .ct-demo {
+    position: relative;
+    container-type: inline-size;
+    isolation: isolate;
+  }
+  .ct-stage {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 6 / 5;
+    background: radial-gradient(ellipse at 40% 24%, #fffdf8, #eeeae2 65%, #dad5cc);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .theme-dark .ct-stage, html.dark .ct-stage {
+    background: radial-gradient(ellipse at 40% 24%, #55524e, #312f2c 65%, #242320);
+  }
+  .ct-device {
+    position: relative;
+    min-width: 0;
+    padding: 3.4%;
+    aspect-ratio: 1 / 2.14;
+    border-radius: 15% / 7%;
+    background: linear-gradient(120deg,#aaa 0%,#242424 12%,#777 26%,#141414 50%,#777 72%,#151515 88%,#888);
+    box-shadow: inset 0 0 0 1px #0007, 0 2px 3px #0002, 0 12px 20px -10px #0005;
+    align-self: start;
+  }
+  .ct-device::before {
+    content: "";
+    position: absolute;
+    inset: 0.55% 1.1%;
+    border-radius: 14.5% / 6.8%;
+    background: #090909;
+  }
+  .ct-device::after {
+    content: "";
+    position: absolute;
+    top: 2.35%;
+    left: 48.35%;
+    width: 3.3%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle, #242a33, #050509 55%);
+    border-radius: 50%;
+  }
+  .ct-device > img, .case-study-content .ct-device > img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-radius: 12.5% / 5.625%;
+  }
+  .ct-stage .ct-device {
+    grid-area: 1 / 1;
+    align-self: center;
+    width: 33%;
+    padding: 1.12%;
+    box-shadow: 0 2px 4px #0004, 0 22px 34px -15px #17120b80;
+  }
+  .ct-light { transform: translate(-49%, -2%) rotate(-7deg) scale(.94); }
+  .ct-dark { transform: translate(43%, 1%) rotate(5deg); }
+  .ct-demo .ct-device {
+    width: min(68%, 270px);
+    padding: min(2.312%, 9.18px);
+    margin-inline: auto;
+  }
+  .ct-demo figcaption { text-align: center; }
+  .ct-motion {
+    position: absolute;
+    right: .55rem;
+    bottom: .55rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: var(--color-text-primary);
+    background: var(--color-bg-deep);
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+  }
+  .ct-motion::before {
+    content: "";
+    width: 10px;
+    height: 12px;
+    border-inline: 3px solid currentColor;
+  }
+  .ct-motion[data-stopped]::before {
+    width: 0;
+    border: 6px solid transparent;
+    border-right: none;
+    border-left: 10px solid currentColor;
+  }
+  .ct-demo .ct-motion { top: 0; right: 0; }
+  @media (max-width: 480px) {
+    .ct-stage { aspect-ratio: 1 / 1; }
+    .ct-stage .ct-device { width: 38%; padding: 1.29%; }
+    .ct-motion { bottom: .25rem; right: .25rem; }
+  }
+</style>
+
+<script>
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  for (const img of document.querySelectorAll<HTMLImageElement>(".ct-device img[data-motion]")) {
+    const frame = img.closest("figure");
+    if (!frame) continue;
+    const poster = img.src;
+    const motion = img.dataset.motion!;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ct-motion";
+    frame.append(button);
+    let enabled = !reduced.matches;
+    let visible = false;
+    function update() {
+      const src = visible && enabled ? motion : poster;
+      if (img.getAttribute("src") !== src) img.src = src;
+      button.toggleAttribute("data-stopped", !enabled);
+      const action = enabled ? "Stop" : "Play";
+      button.setAttribute("aria-label", action + " animation. " + img.alt);
+      button.title = action + " animation";
+    }
+    button.addEventListener("click", () => { enabled = !enabled; update(); });
+    reduced.addEventListener("change", () => { enabled = !reduced.matches; update(); });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(img);
+    update();
+  }
+</script>

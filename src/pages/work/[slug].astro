@@ -1,4 +1,5 @@
 ---
+import CouponTrackerHero from "../../components/astro/CouponTrackerHero.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Navigation from "../../components/astro/Navigation.astro";
 import Footer from "../../components/astro/Footer.astro";
@@ -59,7 +60,7 @@ if (revealBody) {
 }
 
 const siteHref = portfolioMachineLinks.siteHref.replace(/\/$/, "");
-const caseStudyDescription = projectMeta?.description ?? caseStudy.tagline;
+const caseStudyDescription = caseStudy.description ?? projectMeta?.description ?? caseStudy.tagline;
 const caseStudyStructuredData = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
@@ -199,6 +200,7 @@ const caseStudyStructuredData = {
                   <span>{caseStudy.company}</span>
                   <span>{caseStudy.timeline}</span>
                 </div>
+                {caseStudy.slug === "coupontracker" && <CouponTrackerHero />}
               </header>
 
             <CaseStudyBrief brief={caseStudy.brief} />

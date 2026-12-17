@@ -1,170 +1,162 @@
-## 1. Overview
+## Could My Phone Read My Coupons?
 
-CouponTracker began as a practical attempt to solve a messy everyday problem: coupon details were trapped inside screenshots, difficult to compare, and easy to forget once they expired. What started as a screenshot-based coupon extraction idea has now evolved into a much broader system — a production-oriented coupon recognition platform with an Android app, web-based ML training interfaces, a mobile PWA for offline annotation, and a full model training and deployment pipeline.
+At checkout I kept doing work I thought I’d already done. I’d saved a coupon, but all I had was a screenshot. I still had to find it, zoom in and figure out whether I could use it.
 
-But the project is not just about coupons. It is built on a thesis about where consumer AI is heading — and what that means for how products should be designed.
+My first idea was to send the screenshot to a chat and ask later, “Do I have a coffee coupon?” Then I looked at what else I’d be sending. The same screen could show a balance, a notification or another code. Why should a server see all that to help me buy coffee?
 
-## 2. The Thesis
+**Could I run a language model on an Android phone and put that intelligence in my hand?** I wanted the screenshot to stay on the device, with no API bill for each scan. In 2025, getting a small model to return even four reliable fields was a challenge. I decided to build the wallet and find out how much of the reading I could trust to the phone.
 
-In early 2025, something shifted. AI tools became accessible enough that anyone could build an app. Cloud APIs made it easy to call a model, get a result, and ship a feature. But I started asking a different question:
+## From a Chat to a Wallet
 
-**Why should the model live in the cloud at all?**
+In April 2025 I started with optical character recognition and a local database. A list sorted by expiry answered “What can I use today?” as soon as I opened it. That made the chat box easy to give up.
 
-There are now free, capable models that can run entirely on a phone. The trajectory is clear — models are becoming a pseudo-operating-system layer on your device. If that is where things are heading, then designing products around cloud inference is designing for a dependency that will not age well.
+<figure class="case-study-media">
+  <div class="grid grid-cols-3 gap-2 sm:gap-4">
+    <div class="ct-device"><img src="/assets/coupontracker/07-Dark.png" alt="Dark Vault with three saved offers, visible codes and expiry labels" width="1080" height="2400"></div>
+    <div class="ct-device"><img src="/assets/coupontracker/03-Details.png" alt="Fold Studio coupon with the code and copy action directly below the offer" width="1080" height="2400"></div>
+    <div class="ct-device"><img src="/assets/coupontracker/05-Reminder.png" alt="Corner Cafe reminder with a choice of dates before expiry" width="1080" height="2400"></div>
+  </div>
+  <figcaption class="case-study-image-caption">Vault, coupon details and a reminder. These Android screens use sample offers.</figcaption>
+</figure>
 
-So I made a deliberate choice: build CouponTracker as an on-device-first product.
+I separated two moments. When I save an offer, I have time to check a questionable digit. At checkout, I want the store, the offer and a code I can copy.
 
-- **No server costs** — the user’s phone does the work, no cloud billing to maintain
-- **No API latency** — extraction happens instantly, not after a network round-trip
-- **No internet required** — the app works fully offline, which matters in real-world usage
-- **No data leaving the device** — coupon screenshots stay on the user’s phone, which is both a privacy and trust advantage
-- **No dependency on someone else’s model tokens** — no rate limits, no pricing changes, no third-party shutdown risk
+That distinction shaped the ticket in Vault. I kept the type size consistent across coupons, gave the code its own compact strip and left it visible in the list. The same layout works for a short percentage discount and a longer offer with a minimum spend. A subtle shadow separates each ticket from the background in both themes.
 
-This was not a technical optimization. It was a product philosophy: if the intelligence can live on the device, it should.
+<figure class="case-study-media ct-demo">
+  <div class="ct-device">
+    <img src="/assets/coupontracker/save-still.png" data-motion="/assets/coupontracker/save.gif" alt="A sample coffee offer is saved, opened from Vault and copied to the Android clipboard" width="396" height="880" loading="lazy">
+  </div>
+  <figcaption class="case-study-image-caption">Save, find and copy. Recorded on the signed Android build with sample data.</figcaption>
+</figure>
 
-## 3. Why This Matters for My Role
+### Four Fields Were Harder Than They Looked
 
-I am a designer and builder, not a traditional developer. I do not write Kotlin or Python from scratch — I use AI tools like Claude, Cursor, and Codex to build. That is part of the point.
+In September I tried MiniCPM on Android. In October I moved from Qwen2 to Qwen2.5 to get a more consistent answer for the store, offer, code and expiry. A tidy response could still put the minimum spend where the discount belonged. I needed a way to trace each answer back to the image.
 
-If someone like me can design and ship a multi-surface AI product without deep coding knowledge, then the barrier to building is already lower than most people think. The remaining challenge is not code. It is product judgment — knowing what to build, why, and how the pieces fit together.
+I tried structuring each screenshot as a record. That fell apart as soon as one screenshot contained several offers. I built annotation tools to mark coupon boundaries and compare readings. Working through those examples changed two decisions in the app.
 
-CouponTracker is proof that design thinking, AI-assisted building, and strong product instincts can produce real systems, not just prototypes.
+- **One card per offer.** A single image can produce several records. Each needs its own store, amount, code and expiry, even when two offers share a brand.
+- **A queue for unfinished work.** An upload can take time or need a decision. I removed the separate attention banner and put pending uploads in one place. The person can leave the screen and return to the same work.
 
-## 4. How It Started
+### How the Vault Decides Where a Coupon Goes
 
-The original product problem came from repeated friction in handling coupon screenshots:
+Saving creates a record in the local database. An unused coupon stays in Active until it expires. A missing date leaves it in Active. Marking it used moves it to History immediately. An unfinished upload stays in the queue, where it can be retried or removed.
 
-- coupon codes were buried inside image-based offers
-- cashback and expiry data appeared inconsistently
-- there was no clean way to consolidate offers across apps
-- users needed a fast way to retrieve all coupons or filter them by app
-- expired offers created clutter if they were not lifecycle-managed
+I used a spacing scale in multiples of 4 dp in the Android components. The store and expiry sit together because they answer whether I can use this offer. A divider separates the code because copying it is a different action. I kept that grouping across light and dark themes.
 
-The earliest version of the idea was centered on a conversational workflow: ingest screenshots, extract coupon details, store them in a structured format, and retrieve them on demand.
+## Four Coupons in One Screenshot
 
-That early thinking shaped the product direction, but the solution expanded far beyond a simple OCR utility.
+One screenshot from a rewards app had four complete offers in a grid, fragments of other cards above them and expired vouchers below. The first offer was ₹550 off Times Prime. A reader could transcribe every character correctly and still pair that discount with the code on the next card.
 
-## 5. What It Became
+I made the individual coupon the unit of review. The app outlines the selected region on the original screenshot. Switching coupons changes both the outline and the fields. People can fit the whole image into the preview, switch to full width for small print or expand it. They never have to draw a crop.
 
-CouponTracker is now implemented as a complete coupon recognition system with multiple coordinated surfaces.
+### What I Asked the User to Check
 
-### Android mobile application
+I ran that screenshot through the signed Android build in airplane mode. Here is what it took to save the first coupon.
 
-The Android app is the main end-user experience. It includes:
+- **Store and offer.** The app suggested Times Prime and ₹550 off. I tapped each suggestion to accept it.
+- **Redeem code.** The app flagged a possible mix-up between zero and the letter O at the end of the code. I checked the image and confirmed the zero. Rejecting the suggestion clears the field for typing.
+- **Expiry.** The card showed no date. I left it blank, and Vault displayed “No expiry.” That label can imply the offer lasts forever. I would change it to “Date unknown.”
 
-- on-device MiniCPM-Llama3-V2.5 Vision Model for intelligent coupon extraction
-- two-stage multi-coupon detection using a YOLO-based flow with interactive boundary adjustment
-- a smart fallback chain: LLM-based extraction → model-based extraction → pattern methods → ML Kit OCR with quality validation
-- deferred persistence — users preview extraction results before saving
-- duplicate detection and enhanced UI state handling
-- offline-first architecture with local storage
-- batch processing and smart capture support
-- WhatsApp sharing — because coupons are inherently social, and WhatsApp is where sharing already happens in India
+After I saved, the review screen showed three remaining offers. I restarted the app and found the Times Prime coupon in Vault with the correct amount and code. I saved one of the four detected offers without typing. I still had to make three decisions.
 
-### Web-based training interface
+## Making AI Optional
 
-A web training interface for managing the ML side of the system:
+<figure class="case-study-media">
+  <div class="grid grid-cols-3 gap-2 sm:gap-4">
+    <div class="ct-device"><img src="/assets/coupontracker/02-Add.png" alt="Add coupon sheet offering screenshot upload, camera and manual entry" width="1080" height="2400" loading="lazy"></div>
+    <div class="ct-device"><img src="/assets/coupontracker/04-Manual.png" alt="Manual entry with a store, offer, code and date ready to save" width="1080" height="2400" loading="lazy"></div>
+    <div class="ct-device"><img src="/assets/coupontracker/06-Models.png" alt="Settings explaining optional image checks with Gemma Vision uninstalled" width="1080" height="2400" loading="lazy"></div>
+  </div>
+  <figcaption class="case-study-image-caption">All three ways to add a coupon are available before model setup. The optional download lives in Settings.</figcaption>
+</figure>
 
-- a complete ML training pipeline with orchestration
-- real-time annotation and pre-annotation services
-- a model registry and automated packaging flow
-- a comprehensive evaluation framework
-- MLflow integration for experiment tracking
+In April 2026 I added Gemma Vision to help read unfamiliar layouts. A store review exposed a problem with my onboarding. The reviewer saw a request to install an AI model, then a failed self-test. I had given an optional feature enough prominence to make it look like a requirement.
 
-This turns CouponTracker into a continuously improvable system rather than a fixed app.
+Gemma Vision takes about 3.1 GB to download. I put the decision in Settings and explained what that storage buys. On a complex screenshot, the model can help match an offer to its code. Someone saving a single coupon can skip setup entirely.
 
-### Mobile PWA for offline annotation
+## Inside the Extraction Pipeline
 
-A mobile Progressive Web App designed for offline training workflows:
+I used Claude, Cursor and Codex to help implement the app in Kotlin and Jetpack Compose. My job was to define what each stage could decide, design the interaction when it was uncertain and test those decisions on a working build.
 
-- touch-based annotation for mobile devices
-- offline storage using IndexedDB
-- service worker support for full offline capability
-- installable PWA behavior
-- drag-and-drop upload workflows
+1. **Find the boundaries.** The app uses text positions and visual edges to separate complete coupons. A fragment at the top of a screenshot can contain a perfectly readable code with no identifiable owner.
+2. **Read each region.** On-device OCR supplies text and coordinates. Rules use that evidence to propose a store, offer, code and expiry for the selected coupon.
+3. **Check disagreements.** The harness coordinates the rules and the optional vision model. It checks suggestions against the image region and its text. If two readings disagree on a digit, the review screen gives the user the decision.
+4. **Save locally.** The editable form feeds a duplicate check before writing to Room. A second read of the same coupon should never overwrite a correction someone has already made.
 
-Instead of assuming all model improvement work happens on desktop, the product adds a mobile-first annotation path that can operate offline.
+### What the Harness Asks the Model
 
-## 6. Key Design Decisions
+My early approach asked a model for a completed coupon. It was hard to diagnose a wrong offer. Had it picked the wrong card, misread the price or mistaken a minimum spend for the discount?
 
-### On-device intelligence over cloud dependency
+I split the questions. A layout check gets numbered regions and classifies each one by its visible edges. A field check can point to a particular OCR line. For instance, if the app already has a store and needs to verify the offer on line S2, it can ask “Does S2 show the offer?” without reopening the store decision.
 
-This is the central architectural decision. Rather than calling a cloud API for every extraction, the app downloads and runs models locally. This removes server costs, eliminates latency, preserves user privacy, and makes the app work without internet. As models continue to shrink and improve, this approach will only get stronger.
+These are excerpts from two prompts in the Android build.
 
-### Layered extraction instead of single-engine dependence
+**Checking a proposed reading**
 
-The fallback chain — LLM → model-based → pattern matching → ML Kit OCR — is the right approach for messy coupon content, where screenshot quality, visual design, and text structure vary heavily. A single engine would be fragile. A layered approach improves resilience.
+> For visibility questions use JSON true, false, or null if unreadable. Do not copy a code, date, or field text. No extra keys.
 
-### Preview-before-save workflow
+**Checking an expiry**
 
-The deferred persistence approach lets users preview outcomes before save, reducing incorrect records and maintaining data quality.
+> If the readable card shows no expiry date or countdown, return `{"expiry":"NOT_VISIBLE"}`. If the card or a possible expiry is unreadable, return `{"expiry":"UNKNOWN"}`.
 
-### WhatsApp as the sharing layer
+That last distinction affects the interface. A clear card without a date can be saved with the date empty. Blurred small print calls for a closer look. The harness gives the model a way to express uncertainty, and the review screen gives the person a way to resolve it.
 
-Coupons are social — people share deals with family and friends. Rather than building a sharing system from scratch, the app uses WhatsApp, which is where most sharing already happens in India. Meet users where they are.
+### How I Tested the Decisions
 
-### Closed-loop learning system
+I used Android WorkManager for background processing and ML Kit for local text recognition. I checked the stages separately. Did the app find the right rectangle? Did the right text stay inside it? Did the stored record still match the reviewed fields after a restart? A passing OCR test alone could miss a failure at either end.
 
-By combining annotation tools, orchestration, evaluation, registry, and deployment flows, the project supports continuous model improvement rather than static release-based upgrades.
+[Explore the extraction example on the project site](https://chetank2.github.io/coupontracker/#developers)
 
-## 7. Architecture
+## One Date, Two Answers
 
-The system is composed of end-user experiences, model infrastructure, and deployment tooling.
+On December 17, Vault said a coupon expired in three days. Opening it immediately changed the answer to two. Both screens had the same December 20 expiry stored in the database.
 
-### Core pipeline
+Vault counted calendar dates. Details counted complete 24-hour periods. By the evening of December 17, fewer than 72 hours remained until midnight on December 20. Both calculations made sense in isolation. Only one matched the date printed on the coupon.
 
-- `coupon_scraper.py` for coupon data collection
-- `image_processor.py` for image preprocessing and enhancement
-- `coupon_annotator.py` for field detection and annotation
-- `coupon_trainer_cli.py` for training workflows
-- `update_app.py` for Android app model deployment
+I made both screens use the same local calendar calculation and display label. I also separated the warning colour from the countdown so dates beyond a week stayed visible.
 
-### Technical stack
+- **December 18** changed from “Expires today” in Details to “Expires tomorrow” on both screens.
+- **December 20** went from two days to three.
+- **December 25** went from seven days to eight, outside the warning window.
 
-- **Android:** Kotlin, Jetpack Compose, Room DB, ML Kit
-- **Backend and tooling:** Python, Flask, MLflow, PyTorch
-- **Models:** YOLOv8, custom OCR models, TensorFlow Lite
-- **Frontend and offline tooling:** PWA, IndexedDB, Service Workers
-- **Infrastructure:** Docker, Gradle, Git LFS
+I verified all three after upgrading the signed build on an Android emulator. The stored dates stayed intact. This bug changed how I think about design systems. Two screens can share typography, spacing and components and still disagree about what a day means.
 
-## 8. Execution Evolution
+## What the Release Test Exposed
 
-### Phase 1 — Screenshot extraction concept
+<figure class="case-study-media ct-demo">
+  <div class="ct-device">
+    <img src="/assets/coupontracker/recover-still.png" data-motion="/assets/coupontracker/recover.gif" alt="Android photo picker, reading progress, a boundary failure and the fallback form after tapping Enter manually" width="396" height="880" loading="lazy">
+  </div>
+  <figcaption class="case-study-image-caption">The app found text on this sample image but could not establish a complete coupon boundary.</figcaption>
+</figure>
 
-The project began with the basic need to extract coupon details from screenshots and organize them into a retrieval flow.
+I tested the signed 1.1.30 release on a clean Android emulator with 16 KB memory pages. I switched on airplane mode before installing it. I used no account and downloaded no model. The four-offer screenshot reached review. On a separate sample image, ML Kit found 16 text spans. The app could not establish which region owned the offer. I chose manual entry and saved a sample coupon.
 
-### Phase 2 — Structured coupon management
+The app took me back to the failed scan. After restarting, I found the coupon in Vault and opened its details. The save had worked, but the screen gave me a reason to try again.
 
-The schema became clearer: app name, coupon code, cashback, expiry date, plus query-driven retrieval.
+I started by asking how much a phone could read. The failed scan gave me a better test. When the phone gets stuck, can someone finish the job and trust the result?
 
-### Phase 3 — On-device intelligence and multi-coupon handling
+My next change would take people straight to the saved coupon and make the original upload’s status clear.
 
-Recognition stopped being a simple OCR task. The app incorporated on-device models, ROI extraction, quality validation, and two-stage detection for handling multiple coupons in one flow.
+## Changelog
 
-### Phase 4 — Training infrastructure and feedback loop
+**December 2026 · Android 1.1.30**
+I fixed the conflicting expiry countdowns and tested the signed APK in airplane mode. [Download the signed APK](https://github.com/chetank2/coupontracker/releases/download/v1.1.30/CouponTracker-1.1.30-10130-Indus-16KB-universal.apk) or [get its SHA-256 checksum](https://github.com/chetank2/coupontracker/releases/download/v1.1.30/CouponTracker-1.1.30-10130-Indus-16KB-universal.apk.sha256).
 
-The product expanded into tooling for annotation, model training, evaluation, packaging, and deployment. This turned it from a feature into a platform.
+<details class="ct-history">
+<summary>Show earlier milestones</summary>
+<ul>
+<li><strong>December 13–15, 2026.</strong> I brought the prototype’s rules into Android, let the harness check multiple uncertain fields and put code corrections in the field itself.</li>
+<li><strong>August–November 2026.</strong> I tested field extraction on individual crops so I could tell a missed coupon from a misread value.</li>
+<li><strong>June–July 2026.</strong> I updated the wallet and scan flow across versions 1.1.21–1.1.29 and began isolating each coupon before checking its fields.</li>
+<li><strong>April 2026.</strong> I added Gemma Vision, separate review for each offer and a Python harness to replay screenshots on my Mac.</li>
+<li><strong>October 2025.</strong> I tried Qwen2.5 for structured fields and added reminders while editing a coupon in 1.1.2.</li>
+<li><strong>September 2025.</strong> I tested MiniCPM to see whether a language model could read the image on the phone.</li>
+<li><strong>May 2025.</strong> I built a web tool to train and test recognition on sample images.</li>
+<li><strong>April 27, 2025.</strong> Android 1.0 read text with OCR and stored offers locally.</li>
+</ul>
+</details>
 
-### Phase 5 — Production-oriented multi-surface system
-
-CouponTracker is now production-ready, with Android, training web UI, testing workflows, and deployment pathways all represented in the system design.
-
-## 9. Why This Project Is Strong
-
-The strongest part of CouponTracker is not that it recognizes coupons. It is that it represents a product thesis about where AI is going — and builds accordingly.
-
-- on-device-first intelligence instead of cloud dependency
-- a designer-builder shipping a real multi-surface AI product using AI tools
-- robustness through layered recognition strategies
-- data quality through preview-before-save and validation
-- model improvement infrastructure through annotation and training
-- social sharing through WhatsApp instead of building custom infrastructure
-- deployment-ready system thinking rather than prototype-only thinking
-
-## 10. Outcome
-
-CouponTracker now reads as a product platform rather than a narrow feature. It solves the original user problem — turning screenshot-based coupon content into usable structured information — while also establishing the training, validation, and deployment infrastructure needed to keep that system improving over time.
-
-More importantly, it demonstrates that a designer with strong product instincts and AI-assisted building tools can ship production-grade systems. The bottleneck is not coding ability. It is knowing what to build and why.
-
-> The strongest product work starts with a point of view about where things are heading, then builds the system that proves it.
+[Full project changelog with commits and model releases](https://chetank2.github.io/coupontracker/#changelog)

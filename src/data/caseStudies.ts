@@ -11,6 +11,7 @@ export interface CaseStudyPage {
   slug: string;
   title: string;
   tagline: string;
+  description?: string;
   role: string;
   company: string;
   timeline: string;
@@ -58,34 +59,31 @@ export const caseStudies: CaseStudyPage[] = [
   {
     slug: "coupontracker",
     title: "CouponTracker",
-    tagline: "From screenshot scraping to a multi-surface coupon recognition platform",
-    role: "Builder / Product Designer",
+    tagline: "From a crowded screenshot to a code you can trust at checkout",
+    description: "How I designed and built an offline Android coupon wallet, tested four offers in one screenshot and made AI verification optional.",
+    role: "Product Designer & Builder",
     company: "Independent",
     timeline: "2025 - 2026",
     backHref: "/#ai",
     contentFile: "case-study-coupontracker.md",
     brief: {
-      status: "Independent build · Multi-surface product · 2025–2026",
+      status: "Android 1.1.30 · Submitted to Indus Appstore for review",
       problem: [
-        "Coupon details were trapped in screenshots",
-        "Offers were difficult to compare and retrieve",
-        "Expired coupons created avoidable clutter",
+        "Codes get buried in screenshots",
+        "One misread character can spoil a checkout",
       ],
       contribution: [
-        "Defined the on-device product strategy",
-        "Designed review-before-save and multi-coupon flows",
-        "Built the product with AI-assisted development",
+        "Designed the Vault, review and recovery flows",
+        "Built and tested the Android app with AI coding tools",
       ],
       solution: [
-        "Layered on-device coupon extraction",
-        "Preview and correction before saving",
-        "Annotation, evaluation, training, and deployment tools",
+        "Check each offer against its own image",
+        "Let people confirm uncertain fields and save offline",
       ],
-      evidenceLabel: "Current state",
+      evidenceLabel: "Release checks",
       evidence: [
-        "Working Android application",
-        "Web training interface and offline annotation PWA",
-        "Evaluation, model registry, and deployment pipeline",
+        "Saved a reviewed coupon in airplane mode",
+        "Verified matching expiry labels on three saved coupons",
       ],
     },
   },
