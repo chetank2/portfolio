@@ -100,15 +100,21 @@ const projects = tldrProjects;
   .edition { display: flex; align-items: center; gap: 1rem; white-space: nowrap; }
   .edition > span { border-bottom: 1px solid currentColor; }
   .intro { margin-bottom: 3rem; }
-  .employer {
+  .intro-statements .employer {
     white-space: nowrap;
     color: inherit;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-    text-underline-offset: .16em;
+    text-decoration: none;
   }
-  .employer:hover, .employer:focus-visible { text-decoration-color: currentColor; }
-  .employer img { display: inline-block; vertical-align: -.14em; margin-inline-end: .32em; width: 1em; height: 1em; border-radius: .2em; }
+  .employer:hover { opacity: .75; }
+  .employer:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .employer img {
+    display: inline-block;
+    vertical-align: middle;
+    margin-inline: .2em .44em;
+    width: 1em;
+    height: 1em;
+    border-radius: .2em;
+  }
   .intro-statements span { text-wrap: pretty; }
   .intro-statements { display: grid; gap: .5rem; margin: 2rem 0; font-size: var(--type-body); line-height: var(--leading-body); letter-spacing: .005em; }
   .contact-links { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: var(--type-support); font-weight: 500; }
