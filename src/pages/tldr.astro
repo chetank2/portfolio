@@ -25,8 +25,8 @@ const projects = tldrProjects;
       <div class="intro-statements">
         <span>Senior Product Designer &amp; Design Engineer with six years of experience.</span>
         <span>Most of my work is in complex enterprise software, operational tools, and design systems.</span>
-        <span>Currently at Generalmind, designing AI-assisted enterprise workflows.</span>
-        <span>Previously at Freight Tiger, designing logistics products.</span>
+        <span>Currently at <a class="employer" href="https://www.generalmind.com/" target="_blank" rel="noopener noreferrer"><img src="/assets/employers/generalmind.svg" alt="" width="20" height="20" />Generalmind</a>, designing AI-assisted enterprise workflows.</span>
+        <span>Previously at <a class="employer" href="https://freighttiger.com/" target="_blank" rel="noopener noreferrer"><img src="/assets/employers/freight-tiger.png" alt="" width="20" height="20" />Freight Tiger</a>, designing logistics products.</span>
       </div>
       <nav class="contact-links" aria-label="Contact and resume">
         <a href={resume} target="_blank" rel="noopener noreferrer">Resume</a>
@@ -100,6 +100,15 @@ const projects = tldrProjects;
   .edition { display: flex; align-items: center; gap: 1rem; white-space: nowrap; }
   .edition > span { border-bottom: 1px solid currentColor; }
   .intro { margin-bottom: 3rem; }
+  .employer {
+    white-space: nowrap;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: .16em;
+  }
+  .employer:hover, .employer:focus-visible { text-decoration-color: currentColor; }
+  .employer img { display: inline-block; vertical-align: -.14em; margin-inline-end: .32em; width: 1em; height: 1em; border-radius: .2em; }
   .intro-statements span { text-wrap: pretty; }
   .intro-statements { display: grid; gap: .5rem; margin: 2rem 0; font-size: var(--type-body); line-height: var(--leading-body); letter-spacing: .005em; }
   .contact-links { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: var(--type-support); font-weight: 500; }
