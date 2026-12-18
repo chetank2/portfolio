@@ -99,6 +99,11 @@ Gemma Vision takes about 3.1 GB to download. I put the decision in Settings and 
 
 I used Claude, Cursor and Codex to help implement the app in Kotlin and Jetpack Compose. My job was to define what each stage could decide, design the interaction when it was uncertain and test those decisions on a working build.
 
+<figure class="case-study-media" style="max-width: 480px; margin: 24px auto">
+  <img style="border: 0" src="/assets/coupontracker/coupon-pipeline.svg" width="480" height="1060" alt="A screenshot enters In queue. The app isolates each coupon, reads its text and checks each field. Optional AI suggestions return to verification. You review and save each coupon locally." loading="lazy">
+  <figcaption class="case-study-image-caption">Each coupon gets its own review. If the app can’t isolate one, you can retry the scan or enter the details yourself.</figcaption>
+</figure>
+
 1. **Find the boundaries.** The app uses text positions and visual edges to separate complete coupons. A fragment at the top of a screenshot can contain a perfectly readable code with no identifiable owner.
 2. **Read each region.** On-device OCR supplies text and coordinates. Rules use that evidence to propose a store, offer, code and expiry for the selected coupon.
 3. **Check disagreements.** The harness coordinates the rules and the optional vision model. It checks suggestions against the image region and its text. If two readings disagree on a digit, the review screen gives the user the decision.
