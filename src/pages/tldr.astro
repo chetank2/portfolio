@@ -60,8 +60,42 @@ const projects = tldrProjects;
       <h2 class="section-label" id="builds">Things I build</h2>
       <p>I also build tools to explore how design decisions hold up in working software.</p>
       <div class="builds">
-        <a href="/work/coupontracker"><h3>CouponTracker</h3><p>Turning coupon screenshots into structured information, with review and correction built into the extraction workflow.</p></a>
-        <a href="/work/designqa"><h3>Design QA</h3><p>Checking design-to-code differences without an LLM, to help catch interface drift before release.</p></a>
+        <a href="/work/coupontracker">
+          <span class="build-preview devices">
+            <img src="/assets/coupontracker/vault-light.png" alt="" loading="lazy" width="1080" height="2400" />
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="/assets/coupontracker/vault-still.png" />
+              <img src="/assets/coupontracker/vault.gif" alt="Vault, coupon details and reminder options" loading="lazy" width="468" height="1040" />
+            </picture>
+          </span>
+          <div><h3>CouponTracker</h3><p>Turning coupon screenshots into structured information, with review and correction built into the extraction workflow.</p></div>
+        </a>
+        <a href="/work/designqa">
+          <span class="build-preview">
+            <svg viewBox="0 0 220 190" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Illustration comparing a Figma button with its misaligned web version">
+              <defs>
+                <g id="qa-window">
+                  <path d="M2 5Q2 1 8 1L83 2Q89 2 89 7L88 109Q88 114 84 114L5 113Q0 113 1 107Z M2 17Q34 16 88 18"/>
+                  <path d="M10 9h.5m6 0h.5m6 0h.5" stroke-width="3"/>
+                  <path d="M12 33l36 -1" stroke-width="5"/>
+                  <path d="M12 46l64 1M12 54l56 1M12 63l35 -1"/>
+                </g>
+                <path id="qa-button" d="M0 2Q0 -1 5 0L41 1Q45 1 45 5L44 17Q44 20 40 20L3 19Q-1 19 0 15Z" fill="currentColor"/>
+              </defs>
+              <g transform="translate(12 34) rotate(-3 45 57)">
+                <use href="#qa-window"/><use href="#qa-button" x="12" y="77"/>
+              </g>
+              <g transform="translate(119 35) rotate(3 45 57)">
+                <use href="#qa-window"/><use href="#qa-button" x="31" y="77"/>
+              </g>
+              <g stroke="#dc6235" stroke-width="2.7">
+                <path class="qa-ring" pathLength="1" d="M199 109C177 99 139 105 138 122S205 152 206 124Q205 111 188 108"/>
+                <path d="M128 164Q154 163 160 143M150 148l11 -6 2 11"/>
+              </g>
+            </svg>
+          </span>
+          <div><h3>Design QA</h3><p>Checking design-to-code differences without an LLM, to help catch interface drift before release.</p></div>
+        </a>
       </div>
     </section>
     <section class="section approach" aria-labelledby="approach">
@@ -134,7 +168,20 @@ const projects = tldrProjects;
   .project-points strong { font-weight: 500; }
   .detail-link { font-size: var(--type-support); font-weight: 500; text-decoration: underline; }
   .section { margin-top: 3rem; }
-  .builds a { display: block; padding: 1rem 0; border-bottom: 1px solid var(--color-border); text-decoration: none; }
+  .builds a { display: grid; grid-template-columns: 30% 1fr; gap: clamp(1rem, 4vw, 2rem); align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--color-border); text-decoration: none; }
+  .build-preview { position: relative; display: grid; align-items: center; aspect-ratio: 1; }
+  .build-preview svg { width: 100%; }
+  .devices img { width: 44%; position: absolute; border: 2px solid #181818; border-radius: 14% / 7%; box-shadow: 0 3px 6px #0002; }
+  .devices > img { left: 6%; transform: rotate(-6deg) scale(.92); }
+  .devices picture img { right: 7%; top: 0; transform: rotate(5deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .qa-ring { stroke-dasharray: 1; animation: mark-difference 4s ease-in-out infinite; }
+    @keyframes mark-difference { 0%, 12% { stroke-dashoffset: 1; } 42%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+  }
+  @media (max-width: 520px) {
+    .builds a { grid-template-columns: 1fr; }
+    .build-preview { width: 55%; justify-self: center; }
+  }
   .builds a:hover h3 { text-decoration: underline; }
   .builds a:last-child { border-bottom: 0; padding-bottom: 0; }
   .builds h3 { font: 600 var(--type-subheading)/1.3 var(--font-body); margin: 0 0 .5rem; }
