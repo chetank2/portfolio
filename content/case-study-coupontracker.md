@@ -30,11 +30,23 @@ That distinction shaped the ticket in Vault. I kept the type size consistent acr
   <figcaption class="case-study-image-caption">Save, find and copy. Recorded on the signed Android build with sample data.</figcaption>
 </figure>
 
-### Four Fields Were Harder Than They Looked
+## The Web App I Built to Train the Reader
+
+Take the line “₹500 off orders above ₹1,499.” A reader can get every digit right and still tell someone they’ll save ₹1,499. I needed to see which number the reader had picked and where it came from.
+
+In May 2025 I built a training tool in Flask. On the **training screen**, I could upload a batch of screenshots, choose a label and draw a box around the relevant text. I gave the amount its own label so I could mark ₹500 separately and keep the spending condition in the description.
+
+On the **testing screen**, I could try a different screenshot and compare the highlighted regions with the extracted text. If the box covered the wrong price, I needed to fix how the reader selected a region. If the box was right but a digit was wrong, I knew to investigate text recognition.
+
+Drawing those boxes was useful for me as the builder. Asking someone to do the same work every time they saved a coupon would defeat the point. That’s why the Android app finds the boundaries and lets people check the result.
+
+[Training screen source](https://github.com/chetank2/coupontracker/blob/1a346dc3922f56aa832b5b5601ab9c8632886b04/coupon-training/web_ui/templates/training.html) · [Testing screen source](https://github.com/chetank2/coupontracker/blob/1a346dc3922f56aa832b5b5601ab9c8632886b04/coupon-training/web_ui/templates/testing.html)
+
+## Four Fields Were Harder Than They Looked
 
 In September I tried MiniCPM on Android. In October I moved from Qwen2 to Qwen2.5 to get a more consistent answer for the store, offer, code and expiry. A tidy response could still put the minimum spend where the discount belonged. I needed a way to trace each answer back to the image.
 
-I tried structuring each screenshot as a record. That fell apart as soon as one screenshot contained several offers. I built annotation tools to mark coupon boundaries and compare readings. Working through those examples changed two decisions in the app.
+I tried structuring each screenshot as a record. That fell apart as soon as one screenshot contained several offers. Comparing those images in the web tool changed two decisions in the app.
 
 - **One card per offer.** A single image can produce several records. Each needs its own store, amount, code and expiry, even when two offers share a brand.
 - **A queue for unfinished work.** An upload can take time or need a decision. I removed the separate attention banner and put pending uploads in one place. The person can leave the screen and return to the same work.
@@ -43,7 +55,7 @@ I tried structuring each screenshot as a record. That fell apart as soon as one 
 
 Saving creates a record in the local database. An unused coupon stays in Active until it expires. A missing date leaves it in Active. Marking it used moves it to History immediately. An unfinished upload stays in the queue, where it can be retried or removed.
 
-I used a spacing scale in multiples of 4 dp in the Android components. The store and expiry sit together because they answer whether I can use this offer. A divider separates the code because copying it is a different action. I kept that grouping across light and dark themes.
+The store and expiry sit together because they answer whether I can use this offer. A divider separates the code because copying it is a different action. I kept that grouping across light and dark themes.
 
 ## Four Coupons in One Screenshot
 
@@ -75,6 +87,13 @@ After I saved, the review screen showed three remaining offers. I restarted the 
 In April 2026 I added Gemma Vision to help read unfamiliar layouts. A store review exposed a problem with my onboarding. The reviewer saw a request to install an AI model, then a failed self-test. I had given an optional feature enough prominence to make it look like a requirement.
 
 Gemma Vision takes about 3.1 GB to download. I put the decision in Settings and explained what that storage buys. On a complex screenshot, the model can help match an offer to its code. Someone saving a single coupon can skip setup entirely.
+
+<figure class="case-study-media ct-demo">
+  <div class="ct-device">
+    <img src="/assets/coupontracker/recover-still.png" data-motion="/assets/coupontracker/recover.gif" alt="Android photo picker, reading progress, a boundary failure and the fallback form after tapping Enter manually" width="396" height="880" loading="lazy">
+  </div>
+  <figcaption class="case-study-image-caption">When the reader can’t isolate a coupon, I can enter the details myself.</figcaption>
+</figure>
 
 ## Inside the Extraction Pipeline
 
@@ -122,23 +141,6 @@ I made both screens use the same local calendar calculation and display label. I
 - **December 25** went from seven days to eight, outside the warning window.
 
 I verified all three after upgrading the signed build on an Android emulator. The stored dates stayed intact. This bug changed how I think about design systems. Two screens can share typography, spacing and components and still disagree about what a day means.
-
-## What the Release Test Exposed
-
-<figure class="case-study-media ct-demo">
-  <div class="ct-device">
-    <img src="/assets/coupontracker/recover-still.png" data-motion="/assets/coupontracker/recover.gif" alt="Android photo picker, reading progress, a boundary failure and the fallback form after tapping Enter manually" width="396" height="880" loading="lazy">
-  </div>
-  <figcaption class="case-study-image-caption">The app found text on this sample image but could not establish a complete coupon boundary.</figcaption>
-</figure>
-
-I tested the signed 1.1.30 release on a clean Android emulator with 16 KB memory pages. I switched on airplane mode before installing it. I used no account and downloaded no model. The four-offer screenshot reached review. On a separate sample image, ML Kit found 16 text spans. The app could not establish which region owned the offer. I chose manual entry and saved a sample coupon.
-
-The app took me back to the failed scan. After restarting, I found the coupon in Vault and opened its details. The save had worked, but the screen gave me a reason to try again.
-
-I started by asking how much a phone could read. The failed scan gave me a better test. When the phone gets stuck, can someone finish the job and trust the result?
-
-My next change would take people straight to the saved coupon and make the original upload’s status clear.
 
 ## Changelog
 
