@@ -370,6 +370,34 @@ const structuredDataJson = JSON.stringify([...baseStructuredData, ...inferredPag
         });
       })();
     </script>
-    {import.meta.env.PROD && <Analytics />}
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline>
+          (() => {
+            const storageKey = "portfolio-analytics-opt-out";
+            const url = new URL(window.location.href);
+            const preference = url.searchParams.get("analytics");
+            let optedOut = preference === "off";
+
+            try {
+              if (preference === "off" || preference === "on") {
+                if (optedOut) window.localStorage.setItem(storageKey, "true");
+                else window.localStorage.removeItem(storageKey);
+
+                url.searchParams.delete("analytics");
+                window.history.replaceState(window.history.state, "", url);
+              } else {
+                optedOut = window.localStorage.getItem(storageKey) === "true";
+              }
+            } catch {
+              // Honor an explicit preference for this page even if storage is blocked.
+            }
+
+            if (optedOut) window.webAnalyticsBeforeSend = () => null;
+          })();
+        </script>
+        <Analytics />
+      </>
+    )}
   </body>
 </html>
