@@ -147,7 +147,7 @@ I verified all three after upgrading the signed build on an Android emulator. Th
 ## Changelog
 
 **December 2026 · Android 1.1.30**
-I fixed the conflicting expiry countdowns and tested the signed APK in airplane mode. [Download the signed APK](https://github.com/chetank2/coupontracker/releases/download/v1.1.30/CouponTracker-1.1.30-10130-Indus-16KB-universal.apk) or [get its SHA-256 checksum](https://github.com/chetank2/coupontracker/releases/download/v1.1.30/CouponTracker-1.1.30-10130-Indus-16KB-universal.apk.sha256).
+CouponTracker is available on [PhonePe Appstore](https://www.phonepeappstore.com/apps/tools/coupon-tracker/com.example.coupontracker/). I fixed the conflicting expiry countdowns and tested the signed APK in airplane mode. [Download the signed APK](https://github.com/chetank2/coupontracker/releases/download/v1.1.30/CouponTracker-1.1.30-10130-Indus-16KB-universal.apk) or [get its SHA-256 checksum](https://github.com/chetank2/coupontracker/releases/download/v1.1.30/CouponTracker-1.1.30-10130-Indus-16KB-universal.apk.sha256).
 
 <details class="ct-history">
 <summary>Show earlier milestones</summary>

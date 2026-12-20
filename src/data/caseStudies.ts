@@ -67,7 +67,7 @@ export const caseStudies: CaseStudyPage[] = [
     backHref: "/#ai",
     contentFile: "case-study-coupontracker.md",
     brief: {
-      status: "Android 1.1.30 · Submitted to Indus Appstore for review",
+      status: "Android 1.1.30 · Available on PhonePe Appstore",
       problem: [
         "Codes get buried in screenshots",
         "One misread character can spoil a checkout",
