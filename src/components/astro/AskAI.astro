@@ -3,7 +3,7 @@ import ChatGPT from "../../assets/ai/openai.svg";
 import Perplexity from "../../assets/ai/perplexity.svg";
 import Grok from "../../assets/ai/grok.svg";
 import Claude from "../../assets/ai/claude.svg";
-import Gemini from "../../assets/ai/gemini.svg";
+import Google from "../../assets/ai/google.svg";
 import { designerProfile, featuredCaseStudies, portfolioMachineLinks } from "../../data/projects";
 
 interface Props {
@@ -21,40 +21,51 @@ const voices = [
 ];
 const initialLevel = 2;
 const brief = "Write a 150-word profile of Chetan Kummari for a hiring manager. Cover exactly two projects: Freight Tiger’s TMS redesign and Freight Tiger Design System. Omit every other project, even in passing.";
-const notes = [
-  "Reply directly in chat with only the profile (140–160 words total). Write two paragraphs. Start each with its project title linked to the exact URL below. Explain one decision Chetan made, who it helped and what a team would gain by hiring him. Aim any humor at the workflow.",
+const facts = [
   `Use ${portfolioMachineLinks.siteHref}/llms.txt only to verify these two projects. Use the supplied facts if unavailable. Skip research commentary and stick to documented contributions.`,
   designerProfile,
   ...featuredCaseStudies.map(project =>
     `${project.title} — ${project.machineSummary} ${new URL(project.caseStudyUrl!, portfolioMachineLinks.siteHref).href}`
   ),
 ].join("\n\n");
+const notes = "Reply directly in chat with only the profile (140–160 words total). Write two paragraphs. Start each with its project title linked to the exact URL below. Explain one decision Chetan made, who it helped and what a team would gain by hiring him. Aim any humor at the workflow.\n\n" + facts;
+const googleBrief = "What do Chetan Kummari’s TMS redesign and Freight Tiger Design System reveal about his strengths as a design engineer? Answer for a hiring manager in about 150 words, covering only these two projects.";
+const googleNotes = [
+  "Answer directly in chat in two paragraphs. Explain who each decision helped. If the tone calls for humor, try a deadpan reversal about a shipment being easier to find than its row, or an AI prototype inventing its own design system. Keep the joke on the workflow.",
+  "After each paragraph render the corresponding Markdown hyperlink below verbatim as a clickable link. Link to Chetan’s own case studies only, never company pages. Include these in the main answer even if also cited.",
+  ...featuredCaseStudies.map(project => `[Read Chetan’s ${project.title} case study](${new URL(project.caseStudyUrl!, portfolioMachineLinks.siteHref).href})`),
+  facts,
+].join("\n\n");
+const googleQuery = encodeURIComponent(`${googleBrief} ${voices[initialLevel].instruction} ${googleNotes}`);
 const query = encodeURIComponent(`${brief} ${voices[initialLevel].instruction} ${notes}`);
 const assistants = [
   { name: "ChatGPT", Icon: ChatGPT, href: `https://chatgpt.com/?prompt=${query}` },
   { name: "Perplexity", Icon: Perplexity, href: `https://www.perplexity.ai/search?q=${query}` },
   { name: "Grok", Icon: Grok, href: `https://grok.com/?q=${query}` },
   { name: "Claude", Icon: Claude, href: `https://claude.ai/new?q=${query}` },
-  { name: "Gemini", Icon: Gemini, href: "https://gemini.google.com/app" },
+  { name: "Google AI Mode", Icon: Google, href: `https://www.google.com/search?udm=50&q=${googleQuery}` },
 ];
 ---
 
 <section class="ask-ai" aria-labelledby={headingId} id={popover ? "ask-ai-panel" : undefined}
   popover={popover ? "auto" : undefined} role={popover ? "dialog" : undefined}>
-  <h2 id={headingId}>Ask AI about me</h2>
+  <h2 id={headingId}><span class="ai-shimmer">Ask AI about me</span></h2>
   {popover && <button class="close" type="button" popovertarget="ask-ai-panel" popovertargetaction="hide" aria-label="Close">×</button>}
   <div class="tone">
     <label for={`${headingId}-wit`}>Editorial wit</label>
     <em>{voices[initialLevel].label}</em>
-    <input id={`${headingId}-wit`} type="range" min="0" max={voices.length - 1} step="1"
-      value={initialLevel} data-voices={JSON.stringify(voices)} aria-valuetext={voices[initialLevel].label} />
+    <div class="meter" style={`--progress: ${100 * initialLevel / (voices.length - 1)}%`}>
+      <div class="stops" aria-hidden="true">{voices.map(() => <i />)}</div>
+      <input id={`${headingId}-wit`} type="range" min="0" max={voices.length - 1} step="1"
+        value={initialLevel} data-voices={JSON.stringify(voices)} aria-valuetext={voices[initialLevel].label} />
+    </div>
   </div>
   <nav aria-label="Choose an assistant">
     <span aria-hidden="true">Choose an assistant</span>
     {assistants.map(({ name, Icon, href }) => {
-      const copy = name === "Gemini";
-      const label = copy ? "Copy prompt and open Gemini" : `Open prompt in ${name}`;
-      return <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} data-copy-prompt={copy || undefined}>
+      const label = `Open prompt in ${name}`;
+      return <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+        data-google-brief={Icon === Google ? googleBrief : undefined} data-google-notes={Icon === Google ? googleNotes : undefined}>
         <Icon aria-hidden="true" focusable="false" />
       </a>;
     })}
@@ -75,40 +86,38 @@ const assistants = [
       for (const section of sections) {
         const slider = section.querySelector("input")!;
         slider.value = level;
+        slider.parentElement!.style.setProperty("--progress", `${100 * slider.valueAsNumber / Number(slider.max)}%`);
         slider.setAttribute("aria-valuetext", voice.label);
         section.querySelector("em")!.textContent = voice.label;
-        const question = section.querySelector(".question")!;
+        const question = section.querySelector<HTMLElement>(".question")!;
         question.querySelector("span")!.textContent = voice.instruction;
         section.querySelector("details button")!.textContent = "Copy prompt";
-        for (const link of section.querySelectorAll<HTMLAnchorElement>("nav a:not([data-copy-prompt])")) {
+        for (const link of section.querySelectorAll<HTMLAnchorElement>("nav a")) {
           const url = new URL(link.href);
-          url.searchParams.set(url.searchParams.has("prompt") ? "prompt" : "q", question.textContent!);
+          const prompt = link.dataset.googleNotes
+            ? `${link.dataset.googleBrief} ${voice.instruction} ${link.dataset.googleNotes}`
+            : question.textContent!;
+          url.searchParams.set(url.searchParams.has("prompt") ? "prompt" : "q", prompt);
           link.href = url.href;
         }
       }
     }
 
     for (const section of sections) {
-      const question = section.querySelector(".question")!;
+      const question = section.querySelector<HTMLElement>(".question")!;
       const slider = section.querySelector("input")!;
       slider.addEventListener("input", () => setLevel(slider.value));
-      for (const control of section.querySelectorAll("[data-copy-prompt]")) {
-        control.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(question.textContent!);
-            if (control instanceof HTMLButtonElement) control.textContent = "Copied";
-          } catch {
-            section.querySelector("details")!.open = true;
-            if (control instanceof HTMLButtonElement) {
-              window.getSelection()?.selectAllChildren(question);
-              control.textContent = "Copy selected text manually";
-            }
-          }
-        });
-        if (control instanceof HTMLButtonElement) {
-          control.addEventListener("blur", () => { control.textContent = "Copy prompt"; });
+      const copy = section.querySelector<HTMLButtonElement>("[data-copy-prompt]")!;
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(question.textContent!);
+          copy.textContent = "Copied";
+        } catch {
+          window.getSelection()?.selectAllChildren(question);
+          copy.textContent = "Copy selected text manually";
         }
-      }
+      });
+      copy.addEventListener("blur", () => { copy.textContent = "Copy prompt"; });
     }
   }
 
@@ -191,7 +200,81 @@ const assistants = [
     background: var(--color-bg-hover);
   }
   .tone em, details { color: var(--color-text-secondary); }
-  input { grid-column: 1 / -1; width: 100%; height: 2rem; cursor: pointer; accent-color: var(--color-text-primary); }
+  .meter {
+    --thumb: 2rem;
+    grid-column: 1 / -1;
+    position: relative;
+    height: 2.75rem;
+    margin-top: .25rem;
+    display: grid;
+    align-items: center;
+  }
+  .meter::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 1.8rem;
+    border-radius: 2rem;
+    background: linear-gradient(to right, var(--color-text-primary) var(--progress),
+      color-mix(in srgb, currentColor 12%, transparent) var(--progress));
+  }
+  .stops {
+    position: absolute;
+    inset-inline: calc((var(--thumb) - 5px) / 2);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .stops i {
+    width: 5px;
+    height: 5px;
+    background: color-mix(in srgb, var(--color-text-primary) 50%, var(--color-bg-deep));
+    border-radius: 50%;
+  }
+  input {
+    appearance: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 2rem;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    border-radius: 50%;
+    background: var(--color-bg-deep);
+    box-shadow: 0 0 0 1px #8884, 0 2px 5px #0002;
+  }
+  input::-moz-range-thumb {
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-bg-deep);
+    box-shadow: 0 0 0 1px #8884, 0 2px 5px #0002;
+  }
+  @media (forced-colors: active) {
+    input { appearance: auto; }
+    .meter::before, .stops { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :global(.ai-shimmer) {
+      --ink: var(--color-text-primary);
+      background: linear-gradient(110deg, var(--ink) 40%,
+        color-mix(in srgb, var(--ink) 35%, var(--color-bg-deep)) 50%, var(--ink) 60%) 100% 0 / 260% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 2s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: 0 0; }
+    }
+  }
   summary { width: fit-content; }
   .ask-ai .question { margin: .5rem 0; white-space: pre-line; overflow-wrap: anywhere; font: inherit; color: inherit; }
   [popover] .question {
