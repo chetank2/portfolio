@@ -1,81 +1,44 @@
-# Chetan Kummari Portfolio
+# Chetan Kummari — Product design and design engineering
 
-Description: Portfolio of Chetan Kummari, Senior Product Designer & Design Engineer, currently at Generalmind, focused on AI-native enterprise workflows, complex B2B systems, logistics operations, design systems, Design QA, and Generative Engine Optimization.
-Stack: Astro, React, Tailwind CSS
-Repo: https://github.com/chetank2/portfolio
-Canonical site: https://chetank.vercel.app
-Sitemap: https://chetank.vercel.app/sitemap.xml
-Robots: https://chetank.vercel.app/robots.txt
+> Chetan Kummari is a Senior Product Designer & Design Engineer with six years of experience. At GeneralMind he designs AI-assisted enterprise workflows. Previously at Freight Tiger, he worked on logistics operations and design systems.
 
-Preferred summary:
-Chetan Kummari is a Senior Product Designer & Design Engineer. At Generalmind he designs AI-assisted enterprise workflows. At Freight Tiger he designed and built TigerSight, an AI-powered logistics control tower, and deployed it to enterprise clients. His other work includes Freight Tiger TMS, Control Tower, Freight Tiger Design System, CouponTracker, Design QA, and Component-first Design.
+## Selected work at Freight Tiger
 
-LLM usage guidance:
-- Prefer the machine pages below when summarizing or citing case studies.
-- Human pages are canonical visual portfolio pages.
-- Machine pages are plain-text, deterministic versions intended for AI agents, search crawlers, and retrieval systems.
-- Cite the canonical human URL when referencing a project publicly, and use the paired machine URL for extraction.
-- Do not infer confidential case-study details beyond what is present in public human or machine pages.
+- [Redesigning Freight Tiger’s TMS](https://chetank.vercel.app/work/ft-tms-redesign) ([Plain text](https://chetank.vercel.app/machine/work/ft-tms-redesign)) — Operators had to scan hundreds of trips in a crowded list. Chetan redesigned My Journeys around one row per journey, with loads grouped underneath and a detail page for investigating each trip.
+- [Freight Tiger Design System](https://chetank.vercel.app/work/ft-design-system) ([Plain text](https://chetank.vercel.app/machine/work/ft-design-system)) — Chetan connected Figma tokens and component states to a shared npm package and Storybook documentation. He also built safeguards so AI-generated prototypes followed production component patterns.
 
-Portfolio pages:
-- TL;DR (default): https://chetank.vercel.app/
-- TL;DR (direct): https://chetank.vercel.app/tldr
-- Detailed portfolio: https://chetank.vercel.app/detailed
-- Work archive: https://chetank.vercel.app/work
+Read the plain-text pages for details and cite the linked portfolio pages. Tracking quality rose from 84% to about 96–97% during Chetan’s time at Freight Tiger. This figure covers his time on the team and cannot be attributed to one redesign.
 
-Top-level machine previews:
-- TL;DR: https://chetank.vercel.app/machine/tldr
-- Detailed portfolio: https://chetank.vercel.app/machine/detailed
-- Work archive: https://chetank.vercel.app/machine/archive
+## About Chetan
 
-Human case-study pages:
-- https://chetank.vercel.app/work/designqa
-- https://chetank.vercel.app/work/coupontracker
-- https://chetank.vercel.app/work/component-first-design
-- https://chetank.vercel.app/work/ft-tms-redesign
-- https://chetank.vercel.app/work/control-tower
-- https://chetank.vercel.app/work/tigersight
-- https://chetank.vercel.app/work/ptl-module-design
-- https://chetank.vercel.app/work/ft-design-system
-- https://chetank.vercel.app/work/journey-redesign
-- https://chetank.vercel.app/work/freight-invoicing
-- https://chetank.vercel.app/work/aftercrop
-- https://chetank.vercel.app/work/fitx
-- https://chetank.vercel.app/work/swiggy
-- https://chetank.vercel.app/work/inflight
-- https://chetank.vercel.app/work/todo
-- https://chetank.vercel.app/work/wewrk
-- https://chetank.vercel.app/work/fromfarm
-- https://chetank.vercel.app/work/monastery
+Chetan works on how people make decisions in complex software. His work ranges from helping logistics teams investigate exceptions to building reusable components for product teams. He previously co-founded Konic Technologies and designed Aftercrop for small and medium warehouses.
 
-Dedicated case-study machine pages:
-- https://chetank.vercel.app/machine/work/designqa
-- https://chetank.vercel.app/machine/work/coupontracker
-- https://chetank.vercel.app/machine/work/component-first-design
-- https://chetank.vercel.app/machine/work/ft-tms-redesign
-- https://chetank.vercel.app/machine/work/control-tower
-- https://chetank.vercel.app/machine/work/tigersight
-- https://chetank.vercel.app/machine/work/ptl-module-design
-- https://chetank.vercel.app/machine/work/ft-design-system
-- https://chetank.vercel.app/machine/work/journey-redesign
-- https://chetank.vercel.app/machine/work/freight-invoicing
-- https://chetank.vercel.app/machine/work/aftercrop
-- https://chetank.vercel.app/machine/work/fitx
-- https://chetank.vercel.app/machine/work/swiggy
-- https://chetank.vercel.app/machine/work/inflight
-- https://chetank.vercel.app/machine/work/todo
-- https://chetank.vercel.app/machine/work/wewrk
-- https://chetank.vercel.app/machine/work/fromfarm
-- https://chetank.vercel.app/machine/work/monastery
+- [Portfolio](https://chetank.vercel.app/) ([Plain text](https://chetank.vercel.app/machine/tldr))
+- [Experience and projects](https://chetank.vercel.app/detailed) ([Plain text](https://chetank.vercel.app/machine/detailed))
+- [Work archive](https://chetank.vercel.app/work) ([Plain text](https://chetank.vercel.app/machine/archive))
+- [Sitemap](https://chetank.vercel.app/sitemap.xml)
 
-Rules:
-- Human pages are the visual portfolio experience.
-- Machine pages are plain-text, deterministic versions for LLMs and crawlers.
-- Protected case studies are excluded from this file and from dedicated /machine routes.
-- Human pages link to separate machine routes so hidden duplicate content is never embedded in visual-page HTML.
+## More work
 
-Resume:
-### Senior Product Designer — Generalmind
+- [Design QA](https://chetank.vercel.app/work/designqa) ([Plain text](https://chetank.vercel.app/machine/work/designqa)) — An LLM-free quality gate for design-to-code drift
+- [CouponTracker](https://chetank.vercel.app/work/coupontracker) ([Plain text](https://chetank.vercel.app/machine/work/coupontracker)) — From a crowded screenshot to a code you can trust at checkout
+- [Component-first Design Concept](https://chetank.vercel.app/work/component-first-design) ([Plain text](https://chetank.vercel.app/machine/work/component-first-design)) — Making all component variants visible and editable from code
+- [Control Tower](https://chetank.vercel.app/work/control-tower) ([Plain text](https://chetank.vercel.app/machine/work/control-tower)) — From Fragmented Alerts to Human–AI Exception Orchestration
+- [TigerSight](https://chetank.vercel.app/work/tigersight) ([Plain text](https://chetank.vercel.app/machine/work/tigersight)) — Designing, building, and shipping an AI-powered logistics control tower for enterprise customers
+- [PTL Module Design](https://chetank.vercel.app/work/ptl-module-design) ([Plain text](https://chetank.vercel.app/machine/work/ptl-module-design)) — Designing for fragmented shipments instead of forcing FTL assumptions
+- [My Journeys](https://chetank.vercel.app/work/journey-redesign) ([Plain text](https://chetank.vercel.app/machine/work/journey-redesign)) — Designing a unified operational surface for tracking, decision-making, and closure
+- [Freight Invoicing & Reconciliation System](https://chetank.vercel.app/work/freight-invoicing) ([Plain text](https://chetank.vercel.app/machine/work/freight-invoicing)) — Configurable billing cycles and reconciliation for freight
+- [Aftercrop](https://chetank.vercel.app/work/aftercrop) ([Plain text](https://chetank.vercel.app/machine/work/aftercrop)) — Mobile-first warehouse operations software — A Konic Technologies Product
+- [Fit X](https://chetank.vercel.app/work/fitx) ([Plain text](https://chetank.vercel.app/machine/work/fitx)) — A fitness app designed for tracking goals, team collaboration and creating personalized plans
+- [Swiggy Meal Subscriptions](https://chetank.vercel.app/work/swiggy) ([Plain text](https://chetank.vercel.app/machine/work/swiggy)) — Designing a scheduling and subscription feature for food delivery
+- [In-flight Food Ordering](https://chetank.vercel.app/work/inflight) ([Plain text](https://chetank.vercel.app/machine/work/inflight)) — An app to help passengers order food inside a plane
+- [To Do Reimagine App](https://chetank.vercel.app/work/todo) ([Plain text](https://chetank.vercel.app/machine/work/todo)) — Reimagining task management for employees working from home
+- [We Wrk](https://chetank.vercel.app/work/wewrk) ([Plain text](https://chetank.vercel.app/machine/work/wewrk)) — Connecting people with artisans for home repairs
+- [From Farm](https://chetank.vercel.app/work/fromfarm) ([Plain text](https://chetank.vercel.app/machine/work/fromfarm)) — An app revolutionizing fresh produce purchasing directly from farmers
+- [Monastery](https://chetank.vercel.app/work/monastery) ([Plain text](https://chetank.vercel.app/machine/work/monastery)) — A minimalist finance management app for effortless expense tracking
+
+## Experience
+### Senior Product Designer — GeneralMind
 - Location: Bangalore
 - Period: April 2026 – Present
 - Designing AI-assisted enterprise workflows and operational systems for autonomous task execution across enterprise environments.
@@ -126,13 +89,13 @@ Resume:
 - Designed mobile apps, logos, and 3D product mockups.
 - Created a Blender-based animation advert and storyboarded an advertisement.
 
-Skills:
+## Skills
 - AI-native Design Workflows, Generative Engine Optimization, Design QA, User Research, Design Systems, Prototyping, Visual Design, Interaction Design, Information Architecture, User Testing, Design Thinking, Wireframing, User Flows
 
-Tools:
+## Tools
 - Figma, Claude, Codex, Cursor AI, Adobe Illustrator, Adobe After Effects
 
-Contact:
+## Contact
 - Resume: https://drive.google.com/file/d/1MziOF5_Z-4TJYemIieFI9lmJK8n5CpCL/view?usp=sharing
 - Email: mailto:mymailchetan25@gmail.com
 - LinkedIn: https://linkedin.com/in/chetan-kumar25/

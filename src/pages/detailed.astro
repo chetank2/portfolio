@@ -1,4 +1,5 @@
 ---
+import EmployerLink from "../components/astro/EmployerLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/astro/Navigation.astro";
 import ViewModeToggle from "../components/astro/ViewModeToggle.astro";
@@ -129,7 +130,7 @@ const homeStructuredData = {
 
           <!-- Bio with drop cap -->
           <p class="drop-cap">
-            I’m a Senior Product Designer &amp; Design Engineer with six years of experience. At Generalmind, I design AI-assisted enterprise workflows for autonomous task execution. At Freight Tiger, I designed and built logistics software.
+            I’m a Senior Product Designer &amp; Design Engineer with six years of experience. At <EmployerLink company="generalmind" />, I design AI-assisted enterprise workflows for autonomous task execution. At <EmployerLink company="freight-tiger" />, I designed and built logistics software.
           </p>
 
           <p>
@@ -145,8 +146,12 @@ const homeStructuredData = {
               class="project-link project-card"
             >
               <span class="project-card-art">
-                <img class:list={{ "project-card-image--light": "imageDark" in link }} src={link.image} alt="" loading="lazy" />
-                {"imageDark" in link && <img class="project-card-image--dark" src={link.imageDark} alt="" loading="lazy" />}
+                {"imageDark" in link ? (
+                  <>
+                    <img class="project-card-image--light" src={link.image} width="1670" height="941" alt="" loading="lazy" />
+                    <img class="project-card-image--dark" src={link.imageDark} width="1774" height="887" alt="" loading="lazy" />
+                  </>
+                ) : <img src={link.image} alt="" loading="lazy" />}
               </span>
               <span class="project-card-copy">
                 <span class="project-name">{link.name}.{CASE_STUDY_PASSWORD_LOCK_ENABLED && link.protected ? "\u00a0↗" : ""}</span>

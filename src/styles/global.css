@@ -1991,6 +1991,15 @@ html.dark {
   height: auto;
 }
 
+/* Reserve the artwork's space before lazy loading, including on a jump to the footer. */
+.project-card-art img[src^="/assets/home/"] {
+  aspect-ratio: auto 1200 / 785;
+}
+
+.project-card-art img[src="/assets/home/design-system.jpg"] {
+  aspect-ratio: auto 1200 / 786;
+}
+
 .project-card-art .project-card-image--dark {
   display: none;
 }
@@ -2102,6 +2111,7 @@ html.dark .project-card-art .project-card-image--dark {
 
 .contact-mailbox {
   width: clamp(6.5rem, 24vw, 9rem);
+  aspect-ratio: auto 600 / 525;
   height: auto;
   flex: 0 0 auto;
   mix-blend-mode: multiply;

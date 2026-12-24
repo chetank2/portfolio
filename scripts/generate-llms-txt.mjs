@@ -2,10 +2,9 @@ import fs from "node:fs/promises";
 
 import {
   loadMachineCaseStudies,
-  loadMachineCaseStudyContent,
   serializeMachineCaseStudyCollection,
 } from "../src/lib/machine/index.js";
-import { experience, skills, tools, portfolioMachineLinks } from "../src/data/projects.ts";
+import { designerProfile, experience, featuredCaseStudies, skills, tools, portfolioMachineLinks } from "../src/data/projects.ts";
 
 const outputPath = new URL("../public/llms.txt", import.meta.url);
 const siteHref = portfolioMachineLinks.siteHref.replace(/\/$/, "");
@@ -20,14 +19,9 @@ const contactLines = [
 
 async function main() {
   const caseStudies = await loadMachineCaseStudies();
-  const caseStudiesWithContent = await Promise.all(
-    caseStudies.map(async (caseStudy) => ({
-      ...caseStudy,
-      content: await loadMachineCaseStudyContent(caseStudy),
-    }))
-  );
-
-  const baseDocument = serializeMachineCaseStudyCollection(caseStudiesWithContent, { siteHref }).trimEnd();
+  const baseDocument = serializeMachineCaseStudyCollection(caseStudies, {
+    siteHref, designerProfile, featuredCaseStudies,
+  }).trimEnd();
   const resumeLines = experience.flatMap((exp) => [
     `### ${exp.role} — ${exp.company}`,
     `- Location: ${exp.location}`,
@@ -39,15 +33,15 @@ async function main() {
   const document = [
     baseDocument,
     "",
-    "Resume:",
+    "## Experience",
     ...resumeLines,
-    "Skills:",
+    "## Skills",
     `- ${skills.join(", ")}`,
     "",
-    "Tools:",
+    "## Tools",
     `- ${tools.join(", ")}`,
     "",
-    "Contact:",
+    "## Contact",
     ...contactLines,
     "",
   ].join("\n");

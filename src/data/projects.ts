@@ -14,6 +14,9 @@ export const portfolioMachineLinks = {
   linkedInHref: "https://linkedin.com/in/chetan-kumar25/",
 };
 
+export const designerProfile =
+  "Chetan Kummari is a Senior Product Designer & Design Engineer with six years of experience. At GeneralMind he designs AI-assisted enterprise workflows. Previously at Freight Tiger, he worked on logistics operations and design systems.";
+
 export const deepProjects: Project[] = [
   {
     slug: "ft-tms-redesign",
@@ -28,7 +31,7 @@ export const deepProjects: Project[] = [
     cardImageDark: "/assets/home/journeys-dark.png",
     caseStudyUrl: "/work/ft-tms-redesign",
     machineSummary:
-      "Redesigned the trip-state machine from a linear list to a branching workflow; decoupled awareness (TigerSight) from execution (My Journeys); influenced backend architecture; lifted tracking quality from 84% to 96–97% across ~1.5 lakh monthly shipments.",
+      "Operators had to scan hundreds of trips in a crowded list. Chetan redesigned My Journeys around one row per journey, with loads grouped underneath and a detail page for investigating each trip.",
   },
   {
     slug: "control-tower",
@@ -58,6 +61,8 @@ export const deepProjects: Project[] = [
     liveUrl: "https://ftdesignsystem.netlify.app",
     npmUrl: "https://www.npmjs.com/package/ft-design-system",
     caseStudyUrl: "/work/ft-design-system",
+    machineSummary:
+      "Chetan connected Figma tokens and component states to a shared npm package and Storybook documentation. He also built safeguards so AI-generated prototypes followed production component patterns.",
   },
   {
     slug: "aftercrop",
@@ -72,6 +77,10 @@ export const deepProjects: Project[] = [
     caseStudyUrl: "/work/aftercrop",
   },
 ];
+
+export const featuredCaseStudies = deepProjects.filter(
+  project => project.slug === "ft-tms-redesign" || project.slug === "ft-design-system",
+);
 
 export const supportingProjects: Project[] = [
   {
@@ -263,7 +272,7 @@ export const websiteProjects: Project[] = [
 export const experience: Experience[] = [
   {
     role: "Senior Product Designer",
-    company: "Generalmind",
+    company: "GeneralMind",
     location: "Bangalore",
     period: "April 2026 – Present",
     highlights: [

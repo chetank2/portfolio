@@ -21,13 +21,20 @@ const {
   structuredData = [],
 } = Astro.props;
 
-// Compute machine-readable alternate URL for case study pages
+// Pair each portfolio page with its plain-text version.
 const pathname = Astro.url.pathname.replace(/\/$/, "");
 const isCaseStudy = pathname.startsWith("/work/") && pathname !== "/work";
 const siteHref = portfolioMachineLinks.siteHref.replace(/\/$/, "");
 const canonicalPath = pathname === "" ? "/" : pathname;
 const canonicalHref = `${siteHref}${canonicalPath === "/" ? "" : canonicalPath}`;
-const machineAlternateHref = isCaseStudy ? `${siteHref}/machine${pathname}` : null;
+const machinePages: Record<string, string> = {
+  "/": "/machine/tldr",
+  "/tldr": "/machine/tldr",
+  "/detailed": "/machine/detailed",
+  "/work": "/machine/archive",
+};
+const machinePath = isCaseStudy ? `/machine${pathname}` : machinePages[canonicalPath];
+const machineAlternateHref = machinePath ? siteHref + machinePath : null;
 const shareImage = `${siteHref}/chetan-share.png`;
 const llmsHref = `${siteHref}/llms.txt`;
 const baseStructuredData = [
@@ -40,7 +47,7 @@ const baseStructuredData = [
     jobTitle: "Senior Product Designer",
     worksFor: {
       "@type": "Organization",
-      name: "Generalmind",
+      name: "GeneralMind",
     },
     knowsAbout: [
       "AI-native design workflows",

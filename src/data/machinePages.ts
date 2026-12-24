@@ -3,6 +3,7 @@ import {
   appProjects,
   article,
   deepProjects,
+  designerProfile,
   experience,
   findProjectBySlug,
   portfolioMachineLinks,
@@ -71,7 +72,9 @@ function formatProjectLine(project: (typeof deepProjects)[number] | (typeof aiPr
     return `- ${project.title} (protected) — ${project.machineSummary ?? project.tagline} (${href})`;
   }
   if (project.caseStudyUrl?.startsWith("/work/")) {
-    return `- ${project.title} — ${project.tagline} (${project.caseStudyUrl}, /machine${project.caseStudyUrl})`;
+    const url = portfolioMachineLinks.siteHref + project.caseStudyUrl;
+    const textUrl = portfolioMachineLinks.siteHref + "/machine" + project.caseStudyUrl;
+    return `- [${project.title}](${url}) — ${project.machineSummary ?? project.tagline} ([Plain text](${textUrl}))`;
   }
   return `- ${project.title} — ${project.tagline} (${href})`;
 }
@@ -92,7 +95,7 @@ export const tldrMachineText = [
   "",
   "## Profile",
   "- Most of my work is in complex enterprise software, operational tools, and design systems.",
-  "- Currently at Generalmind, designing AI-assisted enterprise workflows.",
+  "- Currently at GeneralMind, designing AI-assisted enterprise workflows.",
   "- Previously at Freight Tiger, designing logistics products.",
   "",
   "## Selected work",
@@ -100,8 +103,8 @@ export const tldrMachineText = [
     `### ${project.name}`,
     `> ${project.title}`,
     ...project.points.map((point) => `- ${point.label}: ${point.text}`),
-    `- Case study: ${project.href}`,
-    `- Machine case study: /machine${project.href}`,
+    `- Case study: ${portfolioMachineLinks.siteHref}${project.href}`,
+    `- Machine case study: ${portfolioMachineLinks.siteHref}/machine${project.href}`,
     "",
   ]),
   "## Things I build",
@@ -112,7 +115,7 @@ export const tldrMachineText = [
   "I look for the problem beneath the screen, then work through structure and interactions with engineers. I make deliberate tradeoffs about what to simplify and what users need to control.",
   "",
   "## Experience",
-  "- Generalmind: AI-assisted enterprise workflows and operational systems.",
+  "- GeneralMind: AI-assisted enterprise workflows and operational systems.",
   "- Freight Tiger: Transportation management, exception handling, and design systems.",
   "- Previously: Konic Technologies and Versatile Mobitech.",
   "",
@@ -124,7 +127,7 @@ export const tldrMachineText = [
 
 export const detailedMachineText = [
   "# Chetan Kummari",
-  "> Senior Product Designer & Design Engineer focused on AI-native enterprise workflows, complex B2B systems, and design systems. Currently at Generalmind.",
+  `> ${designerProfile}`,
   "",
   "Human page: /detailed",
   "TL;DR: /",

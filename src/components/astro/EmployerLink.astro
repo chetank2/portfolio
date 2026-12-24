@@ -1,0 +1,20 @@
+---
+interface Props {
+  company: "generalmind" | "freight-tiger";
+}
+
+const employers = {
+  generalmind: { name: "GeneralMind", href: "https://www.generalmind.com/" },
+  "freight-tiger": { name: "Freight Tiger", href: "https://freighttiger.com/" },
+};
+const { company } = Astro.props;
+const { name, href } = employers[company];
+---
+
+<a class="employer" href={href} target="_blank" rel="noopener noreferrer"
+  style="font: inherit; color: inherit; white-space: nowrap; text-decoration: underline dotted var(--employer-line, color-mix(in srgb, currentColor 38%, transparent)) 1px; text-underline-offset: .2em;">{name}</a>
+
+<style>
+  .employer:is(:hover, :focus-visible) { --employer-line: currentColor; }
+  .employer:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
