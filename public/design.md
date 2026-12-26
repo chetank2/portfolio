@@ -1,226 +1,126 @@
 ---
-version: alpha
-name: Chetan Portfolio Design System
-description: Design tokens and visual language for the redesign/minimal-homepage branch.
+name: Chetan Kummari Portfolio
+description: Design tokens and implementation guidance for the portfolio.
 themes:
   light:
-    color:
-      background: "#ffffff"
-      surface: "#fafafa"
-      elevated: "#ffffff"
-      hover: "#f4f4f5"
-      textPrimary: "#0a0a0a"
-      textSecondary: "#71717a"
-      accent: "#18181b"
-      border: "#e4e4e7"
-      borderHover: "#d4d4d8"
-      destructive: "#ef4444"
-    effects:
-      headerBackground: "rgba(255, 255, 255, 0.82)"
-      headerBorder: "rgba(10, 10, 10, 0.08)"
-      grainOpacity: 0.018
-      selection: "rgba(24, 24, 27, 0.12)"
-      cardShadowHover: "0 12px 32px rgba(24, 24, 27, 0.04), 0 8px 16px rgba(24, 24, 27, 0.06)"
-      modalBackdrop: "rgba(255, 255, 255, 0.88)"
+    background: "#ffffff"
+    surface: "#fafafa"
+    popover: "#ffffff"
+    hover: "#f4f4f5"
+    textPrimary: "#0a0a0a"
+    textSecondary: "#71717a"
+    accent: "#18181b"
+    border: "#e4e4e7"
+    borderHover: "#d4d4d8"
   dark:
-    color:
-      background: "#0a0a0a"
-      surface: "#171717"
-      elevated: "#0a0a0a"
-      hover: "#27272a"
-      textPrimary: "#fafafa"
-      textSecondary: "#a1a1aa"
-      accent: "#fafafa"
-      border: "#27272a"
-      borderHover: "#52525b"
-      destructive: "#7f1d1d"
-    effects:
-      headerBackground: "rgba(10, 10, 10, 0.85)"
-      headerBorder: "rgba(255, 255, 255, 0.08)"
-      grainOpacity: 0.035
-      selection: "rgba(250, 250, 250, 0.18)"
-      cardShadowHover: "0 12px 40px rgba(250, 250, 250, 0.02), 0 2px 8px rgba(0, 0, 0, 0.4)"
-      modalBackdrop: "rgba(10, 10, 10, 0.90)"
+    background: "#0a0a0a"
+    surface: "#171717"
+    popover: "#0a0a0a"
+    hover: "#27272a"
+    textPrimary: "#fafafa"
+    textSecondary: "#a1a1aa"
+    accent: "#fafafa"
+    border: "#27272a"
+    borderHover: "#52525b"
   machine:
-    color:
-      background: "#0b0a08"
-      surface: "#13120e"
-      elevated: "#1b1a14"
-      hover: "#23221a"
-      textPrimary: "#f0ebe0"
-      textSecondary: "#8c8577"
-      textTertiary: "#56524a"
-      accent: "#c8a555"
-      accentSoft: "rgba(200, 165, 85, 0.10)"
-      accentBorder: "rgba(200, 165, 85, 0.20)"
-      border: "#252318"
-      borderHover: "#353225"
+    background: "#0b0a08"
+    surface: "#13120e"
+    elevated: "#1b1a14"
+    hover: "#23221a"
+    textPrimary: "#f0ebe0"
+    textSecondary: "#8c8577"
+    accent: "#c8a555"
+    border: "#252318"
+    borderHover: "#353225"
 typography:
-  display:
-    family: "Libre Baskerville, EB Garamond, ui-serif, Georgia, serif"
-    use: "Quiet editorial headings, case-study titles, and portfolio section titles."
-  body:
-    family: "EB Garamond, ui-serif, Georgia, Cambria, Times New Roman, Times, serif"
-    use: "Longform reading, captions, metadata, and restrained navigation."
-  mono:
-    family: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace"
-    use: "Inline technical terms, code, and machine-readable labels."
+  display: "Libre Baskerville, EB Garamond, ui-serif, Georgia, serif"
+  body: "EB Garamond, ui-serif, Georgia, Cambria, Times New Roman, Times, serif"
+  mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace"
 typeScale:
-  title:
-    size: "1.875–2.375rem"
-    lineHeight: 1.2
-    weight: 400
-    letterSpacing: "-0.025em"
-  sectionTitle:
-    size: "1.375–1.625rem"
-    lineHeight: 1.35
-    weight: 400
-  subsectionTitle:
-    size: "1.25–1.375rem"
-    lineHeight: 1.3
-    weight: 600
-  body:
-    size: "1.125–1.1875rem"
-    lineHeight: 1.6
-    weight: 400
-  supporting:
-    size: "1.0625rem"
-  meta:
-    size: "0.9375rem"
-    weight: 500
-  small:
-    size: "0.875rem"
-    weight: 500
-  sectionLabel:
-    size: "0.875rem"
-    weight: 600
+  title: "1.875–2.375rem"
+  section: "1.375–1.625rem"
+  subheading: "1.25–1.375rem"
+  body: "1.125–1.1875rem"
+  support: "1.0625rem"
+  meta: "0.9375rem"
+  label: "0.875rem"
 radii:
-  base: "0.625rem"
   sm: "0.375rem"
   md: "0.625rem"
   lg: "0.875rem"
   xl: "1.25rem"
 layout:
-  editorialContainer:
-    maxWidth: "600px"
-    paddingX: "1.5rem"
-    desktopPaddingX: "2rem"
-  minimalPage:
-    maxWidth: "600px"
-    padding: "5rem 1.5rem 6rem"
-    desktopPadding: "7rem 2rem 8rem"
-  wideCaseStudy:
-    maxWidth: "900px"
-    readingWidth: "600px"
-navigation:
-  portfolioVersion:
-    placement: "Header, immediately before the theme toggle"
-    options:
-      tldr: "/"
-      detailed: "/detailed"
-    activeState: "1px underline using currentColor"
-pageVariants:
-  tldr:
-    route: "/"
-    directRoute: "/tldr"
-    purpose: "Fast hiring-manager scan with concise profile, selected work, evidence points, experience, and contact links."
-  detailed:
-    route: "/detailed"
-    purpose: "Long-form editorial biography, broader project index, writing, and supporting work."
-  machine:
-    routes: "/machine/tldr, /machine/detailed, /machine/archive, and /machine/work/:slug"
-    purpose: "Separate deterministic plain-text pages for agents, crawlers, copying, and retrieval."
+  editorialWidth: "600px"
+  pagePadding: "5rem 1.5rem 6rem"
+  pagePaddingFrom640px: "7rem 2rem 8rem"
 motion:
   sectionReveal:
-    initialOpacity: 0.72
-    initialTransform: "translateY(18px)"
-    opacityDuration: "720ms"
-    transformDuration: "760ms"
-    easing: "cubic-bezier(0.22, 1, 0.36, 1)"
-  reducedMotion:
-    opacity: 1
-    transform: none
-    transition: none
-components:
-  backLink:
-    typography: "body, 0.9rem, italic"
-    color: "textTertiary"
-    markerWidth: "1rem"
-    hoverMarkerWidth: "1.5rem"
-  stickyBackRow:
-    background: "color-mix(in srgb, background 82%, transparent)"
-    backdropFilter: "blur(16px)"
-    padding: "0.85rem max(1.5rem, 50vw - 300px)"
-  projectLink:
-    typography: "body, 1.125–1.1875rem, 1.6 line-height"
-    padding: "0.6rem 0"
-    border: "1px solid color-mix(in srgb, textPrimary 8%, transparent)"
-  tldrProjectSummary:
-    artwork: "Borderless image with 8px radius"
-    spacing: "1rem from artwork to copy; 0.5rem between evidence points"
-    content: "Italic project title, supporting description, three labeled evidence points, and an underlined case-study link"
-    divider: "Hairline rule between projects"
-  caseStudyBrief:
-    label: "At a glance"
-    content: "Status plus Problem, My contribution, Key solution, and Evidence groups"
-    desktopLayout: "Four equal columns"
-    mobileLayout: "Single-column labeled lists"
-    placement: "After case-study metadata and before the contents or long-form body"
-  machinePage:
-    content: "Plain deterministic text with canonical human-page links and contextual machine-page links"
-    controls: "The fixed human/machine control navigates between separate routes; machine content is never hidden in human-page HTML"
+    startOpacity: 0.85
+    startOffset: "8px"
+    duration: "240ms"
+    opacityEasing: "ease-out"
+    transformEasing: "cubic-bezier(0.23, 1, 0.32, 1)"
+  askAiShimmer:
+    duration: "2s"
+    easing: "linear"
+    repeat: "infinite"
 ---
 
-# Chetan Portfolio Design System
+# Portfolio design system
 
-## Principles
+This is the portfolio’s public design reference. Designers can use it to understand the choices behind the site. Developers and coding agents can use it to extend the existing components and tokens. For Chetan’s experience, projects and supporting evidence, use the [portfolio index](/llms.txt).
 
-The interface is intentionally editorial: generous white space, serif typography, low-chroma surfaces, and quiet interaction states. The design should feel like a portfolio meant for reading, not a dashboard or marketing site.
+## Editorial principles
 
-Use contrast through type, rhythm, and spacing before adding color. The palette stays nearly monochrome in light and dark modes, with the machine mode reserved for AI-readable surfaces and alternate system views.
+Give readers a consistent column, generous space between subjects and a clear path from a project summary to its evidence. Serif type sets the reading rhythm, while muted supporting copy and hairline rules help readers scan. Use the nearly monochrome human themes to give project imagery room. Warm graphite, muted gold and monospace identify the browser’s machine view.
 
-## Color
+Use the existing theme and type variables in `src/styles/global.css`. The scale above describes shared tokens. Individual components set their own line height and weight. TL;DR section labels, for example, are uppercase at `0.875rem`, weight 600 and `0.06em` tracking.
 
-Use `background`, `surface`, and `elevated` as the page structure. Use `textPrimary` for reading content, `textSecondary` for supporting copy, and `border` for subtle separation. Accent color should be sparse and mostly typographic.
+## Layout and navigation
 
-Machine mode uses warm graphite and muted gold. It should feel distinct from the human portfolio without becoming decorative.
+- **Reading column.** The main editorial content has a 600px maximum content width. The header and footer share its alignment. The `1.5rem` horizontal gutters grow to `2rem` from 640px. Case studies can widen supporting visuals where their template allows.
+- **Header.** TL;DR and Detailed sit next to the light/dark control. An underline identifies the current page. The theme choice is stored locally.
+- **TL;DR.** [Home](/) and [the direct TL;DR route](/tldr) offer a quick scan of the profile, work, experience and contact options. [Detailed](/detailed) expands the biography, project list and writing.
+- **Human and machine views.** The floating switch links to a separate [browser machine view](/view/machine/tldr). Plain-text resources are available at [TL;DR text](/machine/tldr), [Detailed text](/machine/detailed), [Archive text](/machine/archive) and `/machine/work/:slug`.
 
-## Typography
+## Work and case-study components
 
-Display and body type both use serif families. Headings should remain calm and literary, with minimal letter-spacing changes. Body copy should keep the longform rhythm: large enough to read, loose enough to breathe, and never compressed into dense product-copy blocks.
+| Component | Structure and behavior |
+| --- | --- |
+| Selected work on TL;DR | Linked artwork with an 8px radius, semibold project title, one supporting line, three labeled evidence points and an underlined case-study link. A hairline separates projects. |
+| Project index rows | Text-led rows with a bottom rule. Hover strengthens the rule and changes the text tone. |
+| At a glance | When a brief is available, show its status and four labeled evidence groups before the full body. Above 640px each group puts the label and bullets side by side. At 640px and below, stack the title and status, then place each label above its bullets. The plain-text case study carries the same brief. |
+| Case-study back link | Italic serif text with a short line that extends on hover. The sticky row uses an 82% page background and 16px blur when visible. |
 
-Use monospace only for code, technical labels, and machine-readable phrases.
+For a new TL;DR entry, use a concise decision such as “One row per journey, with loads grouped underneath,” followed by the case-study link. Keep a long process narrative in the case study and attribute metrics at the scope supported by the evidence.
 
-## Layout
+## Contact and employer links
 
-The primary reading container is 600px wide. Case studies can use wider image blocks, but longform text should return to the reading width. Avoid nested cards, heavy panels, or decorative containers that interrupt the editorial rhythm.
+The TL;DR contact row starts with **Ask AI about me**, then **Resume**, **Email** and **LinkedIn**. Align the items vertically within the row and let them wrap as space narrows. At 480px and below the column gap drops to `1rem`. The email and LinkedIn controls use 20px outline icons with the same 1.7 stroke width and accessible names. Email opens the visitor’s mail app and LinkedIn opens in a new tab.
 
-## Navigation and page variants
+GeneralMind and Freight Tiger use inline text in the surrounding type and color. A quiet dotted underline becomes stronger on hover or keyboard focus. Both links open their employer sites in a new tab.
 
-The header places `TL;DR` and `Detailed` beside the theme control. The active version uses a quiet underline instead of a filled tab or button. `/` is the default TL;DR route, `/tldr` is its direct route, and `/detailed` contains the long-form portfolio.
+## Ask AI about me
 
-TL;DR is designed for a rapid hiring-manager scan. It keeps the profile, selected work, evidence, experience, and contact information on one editorial page. Detailed preserves the slower biography, broader project index, writing, and supporting work. Their machine equivalents live at `/machine/tldr` and `/machine/detailed` as separate plain-text resources.
+- **Anatomy.** The TL;DR contact button opens a popover with a heading, close button, Editorial wit slider, five provider links and a View prompt disclosure. The footer presents the same controls inline. Its prompt can be copied after expansion.
+- **Placement.** The panel is at most `22rem` wide with `1rem` viewport clearance on either side. With CSS anchor positioning it attaches to the trigger and can sit above or below it according to available space. The fallback centers the panel and constrains it to the viewport.
+- **Expansion.** View prompt grows the panel in its current placement as space allows. The popover scrolls as a single surface when it reaches the available height. The prompt text flows inside it and Copy prompt follows the text.
+- **Editorial wit.** A native range input offers Straight, Light, Wry, Playful and Sharp, with Wry selected initially. All five use the same rounded `1.8rem` rail, `2rem` thumb, fill and stop dots. The written label and accessible value track the selection. Arrow keys adjust the level alongside pointer and touch input.
+- **Providers.** Use the current monochrome brand marks for ChatGPT, Perplexity, Grok, Claude and Google AI Mode. The icon sits on a muted rounded button with a stronger hover and focus surface. At 520px and below, the provider label takes its own line and buttons can narrow to fit. Each link opens a new tab with the selected tone. Google receives its own query format and may ask visitors to confirm the search.
+- **Copy and keyboard access.** The disclosure uses native keyboard behavior. Copy prompt confirms success on the button or selects the text when clipboard access is unavailable. Use a visible focus outline for links, the slider, the disclosure and the copy and close buttons.
 
-Never embed the machine summary as a hidden panel in a human page. The fixed human/machine control navigates between canonical human pages and dedicated machine routes so text extractors receive one representation at a time.
+## Motion and accessibility
 
-## Project summaries
+The section reveal starts at 85% opacity with an 8px offset and settles in 240ms. It applies to designated sections and case-study headings. Reduced motion displays that content immediately.
 
-TL;DR project summaries keep artwork separate from the copy. The image has rounded corners but no enclosing card border. Beneath it, use a semibold title, one supporting sentence, and three labeled points that communicate the challenge, approach, and most important change or evidence. End with a restrained underlined case-study link and separate projects with a hairline rule.
+The **Ask AI about me** trigger and heading use a continuous two-second text shimmer. Reduced motion and forced colors display static text. In forced colors the wit slider uses its native appearance.
 
-Avoid paragraph-length project explanations on TL;DR. The points should be independently understandable and should not claim outcomes that the case study does not support.
+Kalamkari is a decorative line pattern behind the content, shared by layouts that use the base shell. The stationary pattern is revealed locally through a soft mask. The reveal is subdued behind the reading column and fades near the header. Light mode uses a dimmer treatment, while dark and machine views use a faint warm glow.
 
-## Case-study brief
+- **Mouse and pen.** The 230px radius follows pointer movement. The reveal appears over 140ms and fades over 260ms when the pointer leaves or the window loses focus.
+- **Touch.** One finger reveals a radius of `clamp(135px, 40vw, 185px)` with a 70ms fade-in. The reveal follows the finger during native scrolling and fades on lift, cancellation or loss of focus. Starting a multi-touch gesture clears it.
+- **Accessibility.** The pattern receives no pointer events and is hidden from assistive technology. It is disabled for reduced motion and forced colors. Links and controls should stay legible and operable without the decoration.
 
-Every primary case study can include an `At a glance` section immediately after its title metadata. The brief contains status plus four groups: Problem, My contribution, Key solution, and Evidence. Use concise bullets, four columns on wider screens, and a labeled single-column sequence on mobile.
+## Keeping this reference current
 
-The same brief must be serialized before the full body in machine mode and dedicated machine-text routes. Human and machine views should therefore present the same summary before the long-form narrative.
-
-## Motion
-
-Motion is subtle and section-based. Reveals should move content gently into place and never call attention away from reading. Respect reduced-motion preferences by removing transform and transition effects.
-
-## Components
-
-Back links use an understated horizontal mark and italic serif text. Sticky back rows use glass-like blur only after scroll, with enough top and bottom padding to feel intentional.
-
-Project links are text-led rows with hairline borders. Use hover states to improve affordance, not to create a separate visual style.
+Edit `public/design.md` when a portfolio change affects a documented token, component or interaction. Astro publishes it at `/design.md`. Check the shared CSS, the TL;DR and Detailed pages and the corresponding components when updating examples. At narrow widths, check wrapping, prompt expansion and touch scrolling. With a keyboard, check focus, slider changes and disclosure controls. With reduced motion enabled, check that the static layout remains readable.
